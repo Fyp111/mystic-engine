@@ -1,0 +1,3233 @@
+{
+ "generated": "2026-12-06 09:16",
+ "policy": "SVG资产原位保留（代码引用路径不可移动），本清单为编目+去重+云端备份依据",
+ "total": 345,
+ "unique": 203,
+ "duplicate_groups": {
+  "50cd65ce910b": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_falling-star.svg",
+   "mystic-engine/data/daoist/patterns/falling_star.svg",
+   "mystic-engine/assets/daoist/falling_star/falling_star_lines.svg"
+  ],
+  "f32400765705": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/funnel_lines.svg",
+   "handnote-studio/assets/funnel/funnel_lines.svg"
+  ],
+  "89734a7f2740": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-10-wheel-of-fortune.svg",
+   "mystic-engine/data/daoist/patterns/gi_tarot-10-wheel-of-fortune.svg",
+   "mystic-engine/data/daoist/patterns/caro-asercion_tarot-10-wheel-of-fortune.svg",
+   "mystic-engine/assets/daoist/wheel_fortune/wheel_fortune_lines.svg"
+  ],
+  "ad00a390b92a": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/meditation.svg",
+   "mystic-engine/data/daoist/patterns/meditation.svg",
+   "mystic-engine/assets/daoist/meditation/meditation_lines.svg"
+  ],
+  "64e7866b4fed": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-18-the-moon.svg",
+   "mystic-engine/data/daoist/patterns/tarot_moon.svg",
+   "mystic-engine/assets/daoist/tarot_moon/tarot_moon_lines.svg"
+  ],
+  "98f4a081e399": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-09-the-hermit.svg",
+   "mystic-engine/data/daoist/patterns/tarot_hermit.svg",
+   "mystic-engine/assets/daoist/tarot_hermit/tarot_hermit_lines.svg"
+  ],
+  "4b7626268a4f": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/container_lines.svg",
+   "handnote-studio/assets/container/container_lines.svg"
+  ],
+  "3b1471d8890b": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-17-the-star.svg",
+   "mystic-engine/data/daoist/patterns/tarot_star.svg",
+   "mystic-engine/assets/daoist/tarot_star/tarot_star_lines.svg"
+  ],
+  "fb72e23ff079": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_dragon-orb.svg",
+   "mystic-engine/data/daoist/patterns/delapouite_dragon-orb.svg",
+   "mystic-engine/assets/daoist/dragon_orb/dragon_orb_lines.svg"
+  ],
+  "240ff077c651": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/lotus.svg",
+   "mystic-engine/data/daoist/patterns/lorc_lotus.svg",
+   "mystic-engine/assets/daoist/lotus/lotus_lines.svg"
+  ],
+  "4b43221a2453": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_magic-potion.svg",
+   "mystic-engine/data/daoist/patterns/magic_potion.svg",
+   "mystic-engine/assets/daoist/magic_potion/magic_potion_lines.svg"
+  ],
+  "419f3a998201": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_yin-yang.svg",
+   "mystic-engine/data/daoist/patterns/delapouite_yin-yang.svg",
+   "mystic-engine/assets/daoist/yinyang/yinyang_lines.svg"
+  ],
+  "8c0337e0c035": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-19-the-sun.svg",
+   "mystic-engine/data/daoist/patterns/tarot_sun.svg",
+   "mystic-engine/assets/daoist/tarot_sun/tarot_sun_lines.svg"
+  ],
+  "b0ae7b71d778": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_fire-shrine.svg",
+   "mystic-engine/data/daoist/patterns/fire_shrine.svg",
+   "mystic-engine/assets/daoist/fire_shrine/fire_shrine_lines.svg"
+  ],
+  "8cba63a3fd0a": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_floating-ghost.svg",
+   "mystic-engine/data/daoist/patterns/floating_ghost.svg",
+   "mystic-engine/assets/daoist/floating_ghost/floating_ghost_lines.svg"
+  ],
+  "16f064e14430": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_moon-orbit.svg",
+   "mystic-engine/data/daoist/patterns/moon_orbit.svg",
+   "mystic-engine/assets/daoist/moon_orbit/moon_orbit_lines.svg"
+  ],
+  "f5e430e70e5c": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_front_lines.svg",
+   "handnote-studio/assets/meditator-front/meditator_front_lines.svg"
+  ],
+  "20b9109002bc": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_v2_lines.svg",
+   "handnote-studio/assets/meditator-v2/meditator_lines.svg"
+  ],
+  "e67a16fe9fc2": [
+   "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_front_wash.svg",
+   "handnote-studio/assets/meditator-front/meditator_front_wash.svg"
+  ],
+  "d8ddf92c83a4": [
+   "mystic-engine/data/daoist/patterns/luopan.svg",
+   "mystic-engine/assets/daoist/luopan/luopan_lines.svg"
+  ],
+  "868881e93112": [
+   "mystic-engine/data/daoist/patterns/gi_orbital.svg",
+   "mystic-engine/assets/daoist/orbital/orbital_lines.svg"
+  ],
+  "0ce9759005d0": [
+   "mystic-engine/data/daoist/patterns/han67_云纹.svg",
+   "mystic-engine/assets/daoist/cloud_g/cloud_g_lines.svg"
+  ],
+  "d751a13c1df9": [
+   "mystic-engine/data/daoist/patterns/han75_云纹.svg",
+   "mystic-engine/assets/daoist/cloud_m/cloud_m_lines.svg"
+  ],
+  "c1fcdc3e4861": [
+   "mystic-engine/data/daoist/patterns/tied-scroll.svg",
+   "mystic-engine/assets/daoist/tied_scroll/tied_scroll_lines.svg"
+  ],
+  "557f23cbd8c4": [
+   "mystic-engine/data/daoist/patterns/luoshu.svg",
+   "mystic-engine/assets/daoist/luoshu/luoshu_lines.svg"
+  ],
+  "167fad749330": [
+   "mystic-engine/data/daoist/patterns/hexa_pi.svg",
+   "mystic-engine/data/daoist/patterns/hexa_weiji.svg",
+   "mystic-engine/data/daoist/patterns/hexa_jiji.svg",
+   "mystic-engine/data/daoist/patterns/hexa_tai.svg",
+   "mystic-engine/assets/daoist/hexa_pi/hexa_pi_lines.svg",
+   "mystic-engine/assets/daoist/hexa_jiji/hexa_jiji_lines.svg",
+   "mystic-engine/assets/daoist/hexa_weiji/hexa_weiji_lines.svg",
+   "mystic-engine/assets/daoist/hexa_tai/hexa_tai_lines.svg"
+  ],
+  "8716ea2a0fcc": [
+   "mystic-engine/data/daoist/patterns/ripple.svg",
+   "mystic-engine/assets/daoist/ripple/ripple_lines.svg"
+  ],
+  "4ef68ee1036a": [
+   "mystic-engine/data/daoist/patterns/trig_kun.svg",
+   "mystic-engine/data/daoist/patterns/trig_li.svg",
+   "mystic-engine/data/daoist/patterns/trig_kan.svg",
+   "mystic-engine/data/daoist/patterns/trig_gen.svg",
+   "mystic-engine/data/daoist/patterns/trig_dui.svg",
+   "mystic-engine/data/daoist/patterns/trig_zhen.svg",
+   "mystic-engine/data/daoist/patterns/trig_qian.svg",
+   "mystic-engine/data/daoist/patterns/trig_xun.svg",
+   "mystic-engine/assets/daoist/trig_kun/trig_kun_lines.svg",
+   "mystic-engine/assets/daoist/trig_zhen/trig_zhen_lines.svg",
+   "mystic-engine/assets/daoist/trig_li/trig_li_lines.svg",
+   "mystic-engine/assets/daoist/trig_gen/trig_gen_lines.svg",
+   "mystic-engine/assets/daoist/trig_qian/trig_qian_lines.svg",
+   "mystic-engine/assets/daoist/trig_kan/trig_kan_lines.svg",
+   "mystic-engine/assets/daoist/trig_dui/trig_dui_lines.svg",
+   "mystic-engine/assets/daoist/trig_xun/trig_xun_lines.svg"
+  ],
+  "e7c2b587a37f": [
+   "mystic-engine/data/daoist/patterns/night-sky.svg",
+   "mystic-engine/assets/daoist/night_sky/night_sky_lines.svg"
+  ],
+  "96914eab0867": [
+   "mystic-engine/data/daoist/patterns/field.svg",
+   "mystic-engine/assets/daoist/field/field_lines.svg"
+  ],
+  "1c238bf825ba": [
+   "mystic-engine/data/daoist/patterns/peaks.svg",
+   "mystic-engine/assets/daoist/peaks/peaks_lines.svg"
+  ],
+  "ea793633b4d0": [
+   "mystic-engine/data/daoist/patterns/gi_galaxy.svg",
+   "mystic-engine/assets/daoist/galaxy/galaxy_lines.svg"
+  ],
+  "aeaa94ad0bff": [
+   "mystic-engine/data/daoist/patterns/gi_orbit.svg",
+   "mystic-engine/assets/daoist/orbit/orbit_lines.svg"
+  ],
+  "47d05f70c53b": [
+   "mystic-engine/data/daoist/patterns/water_lines.svg",
+   "mystic-engine/assets/daoist/water_lines/water_lines_lines.svg"
+  ],
+  "a280f2682bac": [
+   "mystic-engine/data/daoist/patterns/han47_回字纹.svg",
+   "mystic-engine/assets/daoist/fret_e/fret_e_lines.svg"
+  ],
+  "457f80974ea3": [
+   "mystic-engine/data/daoist/patterns/han15_角点符号.svg",
+   "mystic-engine/assets/daoist/corner_d/corner_d_lines.svg"
+  ],
+  "aebc25415de8": [
+   "mystic-engine/data/daoist/patterns/stone-block.svg",
+   "mystic-engine/assets/daoist/stone_block/stone_block_lines.svg"
+  ],
+  "079efd20b62a": [
+   "mystic-engine/data/daoist/patterns/lotus_line.svg",
+   "mystic-engine/assets/daoist/lotus_line/lotus_line_lines.svg"
+  ],
+  "592ccdadcf7d": [
+   "mystic-engine/data/daoist/patterns/han69_云纹.svg",
+   "mystic-engine/assets/daoist/cloud_k/cloud_k_lines.svg"
+  ],
+  "ff6f74c3dae5": [
+   "mystic-engine/data/daoist/patterns/heavy-rain.svg",
+   "mystic-engine/assets/daoist/heavy_rain/heavy_rain_lines.svg"
+  ],
+  "825bf190bfd3": [
+   "mystic-engine/data/daoist/patterns/stone-tower.svg",
+   "mystic-engine/assets/daoist/stone_tower/stone_tower_lines.svg"
+  ],
+  "66bc6e19efea": [
+   "mystic-engine/data/daoist/patterns/bridge.svg",
+   "mystic-engine/assets/daoist/bridge/bridge_lines.svg"
+  ],
+  "ca8c0b1052ad": [
+   "mystic-engine/data/daoist/patterns/han65_云纹.svg",
+   "mystic-engine/assets/daoist/cloud_j/cloud_j_lines.svg"
+  ],
+  "690d4748326b": [
+   "mystic-engine/data/daoist/patterns/gi_rune-stone.svg",
+   "mystic-engine/assets/daoist/rune_stone/rune_stone_lines.svg"
+  ],
+  "895ee8f27b98": [
+   "mystic-engine/data/daoist/patterns/han37_回字纹.svg",
+   "mystic-engine/assets/daoist/fret_c/fret_c_lines.svg"
+  ],
+  "68a3118eb9e5": [
+   "mystic-engine/data/daoist/patterns/quill-ink.svg",
+   "mystic-engine/assets/daoist/quill_ink/quill_ink_lines.svg"
+  ],
+  "96bbc3ee47b6": [
+   "mystic-engine/data/daoist/patterns/han56_寿字纹.svg",
+   "mystic-engine/assets/daoist/shou/shou_lines.svg"
+  ],
+  "0ba99eeb614c": [
+   "mystic-engine/data/daoist/patterns/han61_云纹.svg",
+   "mystic-engine/assets/daoist/cloud_d/cloud_d_lines.svg"
+  ],
+  "26d1ed01bf3c": [
+   "mystic-engine/data/daoist/patterns/gi_astrolabe.svg",
+   "mystic-engine/assets/daoist/astrolabe/astrolabe_lines.svg"
+  ],
+  "24b289a3e92e": [
+   "mystic-engine/data/daoist/patterns/han55_福字纹.svg",
+   "mystic-engine/assets/daoist/fu/fu_lines.svg"
+  ],
+  "cd6d67d82f93": [
+   "mystic-engine/data/daoist/patterns/wave-crest.svg",
+   "mystic-engine/assets/daoist/wave_crest/wave_crest_lines.svg"
+  ],
+  "41b3b6e710f1": [
+   "mystic-engine/data/daoist/patterns/enlightenment.svg",
+   "mystic-engine/assets/daoist/enlightenment/enlightenment_lines.svg"
+  ],
+  "dbd1db0153f5": [
+   "mystic-engine/data/daoist/patterns/droplets.svg",
+   "mystic-engine/assets/daoist/droplets/droplets_lines.svg"
+  ],
+  "498ce8faf8fa": [
+   "mystic-engine/data/daoist/patterns/han63_云纹.svg",
+   "mystic-engine/assets/daoist/cloud_i/cloud_i_lines.svg"
+  ],
+  "cb5ee0b4ec6d": [
+   "mystic-engine/data/daoist/patterns/gi_multi-directions.svg",
+   "mystic-engine/assets/daoist/multi_directions/multi_directions_lines.svg"
+  ],
+  "e12894844b57": [
+   "mystic-engine/data/daoist/patterns/gi_pentacle.svg",
+   "mystic-engine/assets/daoist/pentacle/pentacle_lines.svg"
+  ],
+  "c3c4c16b1960": [
+   "mystic-engine/data/daoist/patterns/gi_incense.svg",
+   "mystic-engine/assets/daoist/incense/incense_lines.svg"
+  ],
+  "2a3ac94e2f80": [
+   "mystic-engine/data/daoist/patterns/leaf-swirl.svg",
+   "mystic-engine/assets/daoist/leaf_swirl/leaf_swirl_lines.svg"
+  ],
+  "de9a694557ac": [
+   "mystic-engine/data/daoist/patterns/han59_云纹.svg",
+   "mystic-engine/assets/daoist/cloud_b/cloud_b_lines.svg"
+  ],
+  "f150d2fde4cc": [
+   "mystic-engine/data/daoist/patterns/han25_回纹角点.svg",
+   "mystic-engine/assets/daoist/corner_fret_b/corner_fret_b_lines.svg"
+  ],
+  "dd1b329974e8": [
+   "mystic-engine/data/daoist/patterns/gi_radial-balance.svg",
+   "mystic-engine/assets/daoist/radial_balance/radial_balance_lines.svg"
+  ],
+  "744ce3780338": [
+   "mystic-engine/data/daoist/patterns/han36_回字纹.svg",
+   "mystic-engine/assets/daoist/fret_b/fret_b_lines.svg"
+  ],
+  "fadab526ba43": [
+   "mystic-engine/data/daoist/patterns/seedling.svg",
+   "mystic-engine/assets/daoist/seedling/seedling_lines.svg"
+  ],
+  "e23930692e0d": [
+   "mystic-engine/data/daoist/patterns/candle-flame.svg",
+   "mystic-engine/assets/daoist/candle_flame/candle_flame_lines.svg"
+  ],
+  "afe77f1e5c24": [
+   "mystic-engine/data/daoist/patterns/enso.svg",
+   "mystic-engine/assets/daoist/enso/enso_lines.svg"
+  ],
+  "8f4dc3472b45": [
+   "mystic-engine/data/daoist/patterns/han05_角点符号.svg",
+   "mystic-engine/assets/daoist/corner_b/corner_b_lines.svg"
+  ],
+  "85125a22b823": [
+   "mystic-engine/data/daoist/patterns/han57_寿字纹.svg",
+   "mystic-engine/assets/daoist/shou_b/shou_b_lines.svg"
+  ],
+  "7d1341ba0aca": [
+   "mystic-engine/data/daoist/patterns/gi_aztec-calendar-sun.svg",
+   "mystic-engine/assets/daoist/aztec_calendar/aztec_calendar_lines.svg"
+  ],
+  "7fb6acb77cf4": [
+   "mystic-engine/data/daoist/patterns/gourd.svg",
+   "mystic-engine/assets/daoist/gourd/gourd_lines.svg"
+  ],
+  "c5df88e4126d": [
+   "mystic-engine/data/daoist/patterns/ink-swirl.svg",
+   "mystic-engine/assets/daoist/ink_swirl/ink_swirl_lines.svg"
+  ],
+  "4826eda76682": [
+   "mystic-engine/data/daoist/patterns/bamboo.svg",
+   "mystic-engine/assets/daoist/bamboo/bamboo_lines.svg"
+  ],
+  "43c73bcfbf7c": [
+   "mystic-engine/data/daoist/patterns/broadsword.svg",
+   "mystic-engine/assets/daoist/broadsword/broadsword_lines.svg"
+  ],
+  "68cbd70417c0": [
+   "mystic-engine/data/daoist/patterns/gi_pentagram-rose.svg",
+   "mystic-engine/assets/daoist/pentagram_rose/pentagram_rose_lines.svg"
+  ],
+  "e3c6ead6ee57": [
+   "mystic-engine/data/daoist/patterns/bagua.svg",
+   "mystic-engine/assets/daoist/bagua/bagua_lines.svg"
+  ],
+  "1823c2c5527e": [
+   "mystic-engine/data/daoist/patterns/han51_回字纹.svg",
+   "mystic-engine/assets/daoist/fret_f/fret_f_lines.svg"
+  ],
+  "afd56239624a": [
+   "mystic-engine/data/daoist/patterns/gi_sundial.svg",
+   "mystic-engine/assets/daoist/sundial/sundial_lines.svg"
+  ],
+  "b9de47ef459f": [
+   "mystic-engine/data/daoist/patterns/han33_回字纹.svg",
+   "mystic-engine/assets/daoist/fret_a/fret_a_lines.svg"
+  ],
+  "ded71fd5151d": [
+   "mystic-engine/data/daoist/patterns/fork.svg",
+   "mystic-engine/assets/daoist/fork/fork_lines.svg"
+  ],
+  "fcf6ebd5ac4d": [
+   "mystic-engine/data/daoist/patterns/han66_云纹.svg",
+   "mystic-engine/assets/daoist/cloud_f/cloud_f_lines.svg"
+  ],
+  "6eb5ae262417": [
+   "mystic-engine/data/daoist/patterns/gi_orb-direction.svg",
+   "mystic-engine/assets/daoist/orb_direction/orb_direction_lines.svg"
+  ],
+  "81245a5deaf3": [
+   "mystic-engine/data/daoist/patterns/tripod.svg",
+   "mystic-engine/assets/daoist/tripod/tripod_lines.svg"
+  ],
+  "8ff41f62bdb0": [
+   "mystic-engine/data/daoist/patterns/book-cover.svg",
+   "mystic-engine/assets/daoist/book_cover/book_cover_lines.svg"
+  ],
+  "d642b309ee13": [
+   "mystic-engine/data/daoist/patterns/gi_orbital-rays.svg",
+   "mystic-engine/assets/daoist/orbital_rays/orbital_rays_lines.svg"
+  ],
+  "9d3c3305e72a": [
+   "mystic-engine/data/daoist/patterns/scroll-unfurled.svg",
+   "mystic-engine/assets/daoist/scroll_unfurled/scroll_unfurled_lines.svg"
+  ],
+  "0bfde28958ce": [
+   "mystic-engine/data/daoist/patterns/han01_角点符号.svg",
+   "mystic-engine/assets/daoist/corner_a/corner_a_lines.svg"
+  ],
+  "78cc2866df33": [
+   "mystic-engine/data/daoist/patterns/gi_crystal-ball.svg",
+   "mystic-engine/assets/daoist/crystal_ball/crystal_ball_lines.svg"
+  ],
+  "6fae741995cd": [
+   "mystic-engine/data/daoist/patterns/teapot.svg",
+   "mystic-engine/assets/daoist/teapot/teapot_lines.svg"
+  ],
+  "0da39c8922f6": [
+   "mystic-engine/data/daoist/patterns/taiji.svg",
+   "mystic-engine/assets/daoist/taiji/taiji_lines.svg"
+  ],
+  "bfaecbb687fa": [
+   "mystic-engine/data/daoist/patterns/gi_compass.svg",
+   "mystic-engine/assets/daoist/compass/compass_lines.svg"
+  ],
+  "90837196fc9a": [
+   "mystic-engine/data/daoist/patterns/taiji_line.svg",
+   "mystic-engine/assets/daoist/taiji_line/taiji_line_lines.svg"
+  ],
+  "b1c462a6ff6e": [
+   "mystic-engine/data/daoist/patterns/waves.svg",
+   "mystic-engine/assets/daoist/waves/waves_lines.svg"
+  ],
+  "a30be928895e": [
+   "mystic-engine/data/daoist/patterns/gi_polar-star.svg",
+   "mystic-engine/assets/daoist/polar_star/polar_star_lines.svg"
+  ],
+  "3e0af0fa3ac6": [
+   "mystic-engine/data/daoist/patterns/han60_云纹.svg",
+   "mystic-engine/assets/daoist/cloud_c/cloud_c_lines.svg"
+  ],
+  "5beb458e7cd2": [
+   "mystic-engine/data/daoist/patterns/han19_回纹角点.svg",
+   "mystic-engine/assets/daoist/corner_fret_a/corner_fret_a_lines.svg"
+  ],
+  "23d8e53628d9": [
+   "mystic-engine/data/daoist/patterns/sprout.svg",
+   "mystic-engine/assets/daoist/sprout/sprout_lines.svg"
+  ],
+  "c0f71047b8a1": [
+   "mystic-engine/data/daoist/patterns/han72_云纹.svg",
+   "mystic-engine/assets/daoist/cloud_l/cloud_l_lines.svg"
+  ],
+  "15c74eb05c77": [
+   "mystic-engine/data/daoist/patterns/mountain.svg",
+   "mystic-engine/assets/daoist/mountain/mountain_lines.svg"
+  ],
+  "6e05d391fecb": [
+   "mystic-engine/data/daoist/patterns/han42_回字纹.svg",
+   "mystic-engine/assets/daoist/fret_d/fret_d_lines.svg"
+  ],
+  "d687dd860f0e": [
+   "mystic-engine/data/daoist/patterns/han10_角点符号.svg",
+   "mystic-engine/assets/daoist/corner_c/corner_c_lines.svg"
+  ],
+  "058ca5162908": [
+   "mystic-engine/data/daoist/patterns/han78_动物.svg",
+   "mystic-engine/assets/daoist/beast/beast_lines.svg"
+  ],
+  "12654141bf4f": [
+   "mystic-engine/data/daoist/patterns/wind-hole.svg",
+   "mystic-engine/assets/daoist/wind_hole/wind_hole_lines.svg"
+  ],
+  "ee80427baaf4": [
+   "mystic-engine/data/daoist/patterns/mirror-mirror.svg",
+   "mystic-engine/assets/daoist/mirror_mirror/mirror_mirror_lines.svg"
+  ],
+  "11852902f919": [
+   "mystic-engine/data/daoist/patterns/han58_云纹.svg",
+   "mystic-engine/assets/daoist/cloud_a/cloud_a_lines.svg"
+  ],
+  "534b41a605b2": [
+   "mystic-engine/data/daoist/patterns/sunbeams.svg",
+   "mystic-engine/assets/daoist/sunbeams/sunbeams_lines.svg"
+  ],
+  "38e24b90f520": [
+   "mystic-engine/data/daoist/patterns/hetu.svg",
+   "mystic-engine/assets/daoist/hetu/hetu_lines.svg"
+  ],
+  "17fbf2255f16": [
+   "mystic-engine/data/daoist/patterns/han70_云纹.svg",
+   "mystic-engine/assets/daoist/cloud_h/cloud_h_lines.svg"
+  ],
+  "bb0dff4fd138": [
+   "mystic-engine/data/daoist/patterns/han62_云纹.svg",
+   "mystic-engine/assets/daoist/cloud_e/cloud_e_lines.svg"
+  ]
+ },
+ "items": [
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_x_1.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_x_1.svg",
+   "size": 406,
+   "mtime": "2026-12-04",
+   "sha1": "d025a5e530dc"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_gem.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_gem.svg",
+   "size": 425,
+   "mtime": "2026-12-04",
+   "sha1": "4574066bd368"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_ad.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_ad.svg",
+   "size": 711,
+   "mtime": "2026-12-04",
+   "sha1": "f981ddf92902"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_ban.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_ban.svg",
+   "size": 387,
+   "mtime": "2026-12-04",
+   "sha1": "1c9f1cdd6ff1"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_pin.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_pin.svg",
+   "size": 538,
+   "mtime": "2026-12-04",
+   "sha1": "40db8a2ac8e0"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_om.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_om.svg",
+   "size": 835,
+   "mtime": "2026-12-04",
+   "sha1": "9b47e976761c"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_xd.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_xd.svg",
+   "size": 439,
+   "mtime": "2026-12-04",
+   "sha1": "423f892378ad"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_gps.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_gps.svg",
+   "size": 394,
+   "mtime": "2026-12-04",
+   "sha1": "69cfe29a7149"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_at.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_at.svg",
+   "size": 460,
+   "mtime": "2026-12-04",
+   "sha1": "3fb3379296a7"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_hd.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_hd.svg",
+   "size": 440,
+   "mtime": "2026-12-04",
+   "sha1": "5a8f94ea8a97"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_ham.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_ham.svg",
+   "size": 499,
+   "mtime": "2026-12-04",
+   "sha1": "541bf3fc2265"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_bow.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_bow.svg",
+   "size": 956,
+   "mtime": "2026-12-04",
+   "sha1": "834501b71e6d"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_mug.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_mug.svg",
+   "size": 514,
+   "mtime": "2026-12-04",
+   "sha1": "ff8a5698bf00"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_cat.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_cat.svg",
+   "size": 512,
+   "mtime": "2026-12-04",
+   "sha1": "c9192d4f027d"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_tag.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_tag.svg",
+   "size": 396,
+   "mtime": "2026-12-04",
+   "sha1": "ad9638642897"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_eye.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_eye.svg",
+   "size": 360,
+   "mtime": "2026-12-04",
+   "sha1": "2ab1e1307a51"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_map.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_map.svg",
+   "size": 397,
+   "mtime": "2026-12-04",
+   "sha1": "0a3e1682dc9a"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_eye.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_eye.svg",
+   "size": 520,
+   "mtime": "2026-12-04",
+   "sha1": "799f17a89c29"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_id.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_id.svg",
+   "size": 485,
+   "mtime": "2026-12-04",
+   "sha1": "4466988f7070"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_nfc.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_nfc.svg",
+   "size": 406,
+   "mtime": "2026-12-04",
+   "sha1": "cec07cff2c37"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_ad.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_ad.svg",
+   "size": 434,
+   "mtime": "2026-12-04",
+   "sha1": "7c842e2eae1c"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_tv.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_tv.svg",
+   "size": 290,
+   "mtime": "2026-12-04",
+   "sha1": "b91feaf972bc"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_x.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_x.svg",
+   "size": 388,
+   "mtime": "2026-12-04",
+   "sha1": "4bf0bf3c1337"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_bed.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_bed.svg",
+   "size": 317,
+   "mtime": "2026-12-04",
+   "sha1": "1f2d80614f3d"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_x.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_x.svg",
+   "size": 260,
+   "mtime": "2026-12-04",
+   "sha1": "686a1544c0a3"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_can.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_can.svg",
+   "size": 431,
+   "mtime": "2026-12-04",
+   "sha1": "d7c315834c9e"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_dna.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_dna.svg",
+   "size": 614,
+   "mtime": "2026-12-04",
+   "sha1": "357cd84585d9"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_vs.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_vs.svg",
+   "size": 617,
+   "mtime": "2026-12-04",
+   "sha1": "41d74a1fe24b"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_bot.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_bot.svg",
+   "size": 380,
+   "mtime": "2026-12-04",
+   "sha1": "dcc82ce4d519"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_ad_1.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_ad_1.svg",
+   "size": 583,
+   "mtime": "2026-12-04",
+   "sha1": "6ba5bf711739"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_ce.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_ce.svg",
+   "size": 461,
+   "mtime": "2026-12-04",
+   "sha1": "8b8af965a4ee"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_dam.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_dam.svg",
+   "size": 551,
+   "mtime": "2026-12-04",
+   "sha1": "b0ba0a2b56ba"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_pig.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_pig.svg",
+   "size": 746,
+   "mtime": "2026-12-04",
+   "sha1": "ff72a96770c8"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_cpu.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_cpu.svg",
+   "size": 590,
+   "mtime": "2026-12-04",
+   "sha1": "2e9fcc606d6e"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_nut.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_nut.svg",
+   "size": 645,
+   "mtime": "2026-12-04",
+   "sha1": "186d7e43977e"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_rss.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_rss.svg",
+   "size": 315,
+   "mtime": "2026-12-04",
+   "sha1": "35738fa3891b"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_fan.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_fan.svg",
+   "size": 420,
+   "mtime": "2026-12-04",
+   "sha1": "ad23e11cfbef"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_dog.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_dog.svg",
+   "size": 699,
+   "mtime": "2026-12-04",
+   "sha1": "ca1bf90aec5d"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_dot.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_dot.svg",
+   "size": 243,
+   "mtime": "2026-12-04",
+   "sha1": "51fbbf28d5d1"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_key.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_key.svg",
+   "size": 356,
+   "mtime": "2026-12-04",
+   "sha1": "6d0895672f7b"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_bat.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/tabler_bat.svg",
+   "size": 1739,
+   "mtime": "2026-12-04",
+   "sha1": "e9c4213bcf43"
+  },
+  {
+   "category": "workspace-icons",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_pi.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/svg-icons/lucide_pi.svg",
+   "size": 328,
+   "mtime": "2026-12-04",
+   "sha1": "98d6a3c90292"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_all-seeing-eye.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_all-seeing-eye.svg",
+   "size": 2730,
+   "mtime": "2026-12-05",
+   "sha1": "17fdb7371bad"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_falling-star.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_falling-star.svg",
+   "size": 385,
+   "mtime": "2026-12-05",
+   "sha1": "50cd65ce910b"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_chakram.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_chakram.svg",
+   "size": 2420,
+   "mtime": "2026-12-05",
+   "sha1": "402494a42fc9"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_magick-trick.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_magick-trick.svg",
+   "size": 1749,
+   "mtime": "2026-12-05",
+   "sha1": "f27dcd84ae41"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/funnel_lines.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/funnel_lines.svg",
+   "size": 7813,
+   "mtime": "2026-12-05",
+   "sha1": "f32400765705"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-10-wheel-of-fortune.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-10-wheel-of-fortune.svg",
+   "size": 2172,
+   "mtime": "2026-12-05",
+   "sha1": "89734a7f2740"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/meditation.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/meditation.svg",
+   "size": 1562,
+   "mtime": "2026-12-05",
+   "sha1": "ad00a390b92a"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-15-the-devil.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-15-the-devil.svg",
+   "size": 1407,
+   "mtime": "2026-12-05",
+   "sha1": "b2884f780727"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-18-the-moon.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-18-the-moon.svg",
+   "size": 1611,
+   "mtime": "2026-12-05",
+   "sha1": "64e7866b4fed"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-09-the-hermit.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-09-the-hermit.svg",
+   "size": 744,
+   "mtime": "2026-12-05",
+   "sha1": "98f4a081e399"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/container_lines.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/container_lines.svg",
+   "size": 5930,
+   "mtime": "2026-12-05",
+   "sha1": "4b7626268a4f"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_fairy-wings.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_fairy-wings.svg",
+   "size": 2170,
+   "mtime": "2026-12-05",
+   "sha1": "7eff72634d28"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_eye-of-horus.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_eye-of-horus.svg",
+   "size": 3114,
+   "mtime": "2026-12-05",
+   "sha1": "3fe04281ca8f"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_crystal-shrine.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_crystal-shrine.svg",
+   "size": 1359,
+   "mtime": "2026-12-05",
+   "sha1": "5ea8dee2258c"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-17-the-star.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-17-the-star.svg",
+   "size": 1568,
+   "mtime": "2026-12-05",
+   "sha1": "3b1471d8890b"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_dragon-orb.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_dragon-orb.svg",
+   "size": 2258,
+   "mtime": "2026-12-05",
+   "sha1": "fb72e23ff079"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_greek-temple.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_greek-temple.svg",
+   "size": 312,
+   "mtime": "2026-12-05",
+   "sha1": "a997adcc43b5"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/lotus.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/lotus.svg",
+   "size": 1612,
+   "mtime": "2026-12-05",
+   "sha1": "240ff077c651"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_magic-potion.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_magic-potion.svg",
+   "size": 4406,
+   "mtime": "2026-12-05",
+   "sha1": "4b43221a2453"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_yin-yang.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_yin-yang.svg",
+   "size": 558,
+   "mtime": "2026-12-05",
+   "sha1": "419f3a998201"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-19-the-sun.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-19-the-sun.svg",
+   "size": 2455,
+   "mtime": "2026-12-05",
+   "sha1": "8c0337e0c035"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_fire-shrine.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_fire-shrine.svg",
+   "size": 806,
+   "mtime": "2026-12-05",
+   "sha1": "b0ae7b71d778"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_floating-ghost.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_floating-ghost.svg",
+   "size": 1554,
+   "mtime": "2026-12-05",
+   "sha1": "8cba63a3fd0a"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_moon-orbit.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/delapouite_moon-orbit.svg",
+   "size": 1436,
+   "mtime": "2026-12-05",
+   "sha1": "16f064e14430"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-00-the-fool.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/caro-asercion_tarot-00-the-fool.svg",
+   "size": 1598,
+   "mtime": "2026-12-05",
+   "sha1": "a0e8df7c32d2"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/objects/blood_heart/blood_heart_lines.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/objects/blood_heart/blood_heart_lines.svg",
+   "size": 14974,
+   "mtime": "2026-12-06",
+   "sha1": "a9cfbd6860c9"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/objects/blood_heart/blood_heart_wash.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/objects/blood_heart/blood_heart_wash.svg",
+   "size": 55323,
+   "mtime": "2026-12-06",
+   "sha1": "66e990891fd0"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/objects/bloodline_tree/bloodline_tree_wash.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/objects/bloodline_tree/bloodline_tree_wash.svg",
+   "size": 439162,
+   "mtime": "2026-12-06",
+   "sha1": "d22f7b57591f"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/objects/bloodline_tree/bloodline_tree_lines.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/objects/bloodline_tree/bloodline_tree_lines.svg",
+   "size": 120004,
+   "mtime": "2026-12-06",
+   "sha1": "0c9b866e6822"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_ink.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_ink.svg",
+   "size": 9820,
+   "mtime": "2026-12-05",
+   "sha1": "e85aa1d3ea71"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_blueprint.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_blueprint.svg",
+   "size": 9820,
+   "mtime": "2026-12-05",
+   "sha1": "c71fba112d20"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_ink_preview.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_ink_preview.svg",
+   "size": 9867,
+   "mtime": "2026-12-05",
+   "sha1": "09af522b794b"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_violet_preview.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_violet_preview.svg",
+   "size": 9869,
+   "mtime": "2026-12-05",
+   "sha1": "8c64f178e048"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_gold.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_gold.svg",
+   "size": 9820,
+   "mtime": "2026-12-05",
+   "sha1": "13f6594aa35a"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_front_lines.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_front_lines.svg",
+   "size": 34868,
+   "mtime": "2026-12-05",
+   "sha1": "f5e430e70e5c"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_gold_preview.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_gold_preview.svg",
+   "size": 9869,
+   "mtime": "2026-12-05",
+   "sha1": "cb18585f8f39"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_v2_wash.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_v2_wash.svg",
+   "size": 53410,
+   "mtime": "2026-12-05",
+   "sha1": "0e8fe3ece7f6"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_v2_lines.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_v2_lines.svg",
+   "size": 20176,
+   "mtime": "2026-12-05",
+   "sha1": "20b9109002bc"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_front_wash.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_front_wash.svg",
+   "size": 94857,
+   "mtime": "2026-12-05",
+   "sha1": "e67a16fe9fc2"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_blueprint_preview.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_blueprint_preview.svg",
+   "size": 11323,
+   "mtime": "2026-12-05",
+   "sha1": "c54a37954b01"
+  },
+  {
+   "category": "workspace-mystic-deco",
+   "path": "/Users/liu/WorkBuddy/抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_violet.svg",
+   "rel": "抖音收藏夹内容提取/AssetPipeline/cache/mystic-deco/persons/meditator_violet.svg",
+   "size": 9820,
+   "mtime": "2026-12-05",
+   "sha1": "61ce6bbe13c0"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_tarot-10-wheel-of-fortune.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_tarot-10-wheel-of-fortune.svg",
+   "size": 2172,
+   "mtime": "2026-12-06",
+   "sha1": "89734a7f2740"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/luopan.svg",
+   "rel": "mystic-engine/data/daoist/patterns/luopan.svg",
+   "size": 10168,
+   "mtime": "2026-12-06",
+   "sha1": "d8ddf92c83a4"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_orbital.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_orbital.svg",
+   "size": 1816,
+   "mtime": "2026-12-06",
+   "sha1": "868881e93112"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han67_云纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han67_云纹.svg",
+   "size": 12839,
+   "mtime": "2026-12-06",
+   "sha1": "0ce9759005d0"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/magic_potion.svg",
+   "rel": "mystic-engine/data/daoist/patterns/magic_potion.svg",
+   "size": 4406,
+   "mtime": "2026-12-06",
+   "sha1": "4b43221a2453"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han75_云纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han75_云纹.svg",
+   "size": 11249,
+   "mtime": "2026-12-06",
+   "sha1": "d751a13c1df9"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/tied-scroll.svg",
+   "rel": "mystic-engine/data/daoist/patterns/tied-scroll.svg",
+   "size": 2612,
+   "mtime": "2026-12-06",
+   "sha1": "c1fcdc3e4861"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/luoshu.svg",
+   "rel": "mystic-engine/data/daoist/patterns/luoshu.svg",
+   "size": 3257,
+   "mtime": "2026-12-06",
+   "sha1": "557f23cbd8c4"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/hexa_pi.svg",
+   "rel": "mystic-engine/data/daoist/patterns/hexa_pi.svg",
+   "size": 408,
+   "mtime": "2026-12-06",
+   "sha1": "167fad749330"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/ripple.svg",
+   "rel": "mystic-engine/data/daoist/patterns/ripple.svg",
+   "size": 470,
+   "mtime": "2026-12-06",
+   "sha1": "8716ea2a0fcc"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/trig_kun.svg",
+   "rel": "mystic-engine/data/daoist/patterns/trig_kun.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/lorc_lotus.svg",
+   "rel": "mystic-engine/data/daoist/patterns/lorc_lotus.svg",
+   "size": 1612,
+   "mtime": "2026-12-06",
+   "sha1": "240ff077c651"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/hexa_weiji.svg",
+   "rel": "mystic-engine/data/daoist/patterns/hexa_weiji.svg",
+   "size": 408,
+   "mtime": "2026-12-06",
+   "sha1": "167fad749330"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/night-sky.svg",
+   "rel": "mystic-engine/data/daoist/patterns/night-sky.svg",
+   "size": 2330,
+   "mtime": "2026-12-06",
+   "sha1": "e7c2b587a37f"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/field.svg",
+   "rel": "mystic-engine/data/daoist/patterns/field.svg",
+   "size": 2482,
+   "mtime": "2026-12-06",
+   "sha1": "96914eab0867"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/peaks.svg",
+   "rel": "mystic-engine/data/daoist/patterns/peaks.svg",
+   "size": 684,
+   "mtime": "2026-12-06",
+   "sha1": "1c238bf825ba"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_galaxy.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_galaxy.svg",
+   "size": 2771,
+   "mtime": "2026-12-06",
+   "sha1": "ea793633b4d0"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_orbit.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_orbit.svg",
+   "size": 1206,
+   "mtime": "2026-12-06",
+   "sha1": "aeaa94ad0bff"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/trig_li.svg",
+   "rel": "mystic-engine/data/daoist/patterns/trig_li.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/trig_kan.svg",
+   "rel": "mystic-engine/data/daoist/patterns/trig_kan.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/water_lines.svg",
+   "rel": "mystic-engine/data/daoist/patterns/water_lines.svg",
+   "size": 457,
+   "mtime": "2026-12-06",
+   "sha1": "47d05f70c53b"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/caro-asercion_tarot-10-wheel-of-fortune.svg",
+   "rel": "mystic-engine/data/daoist/patterns/caro-asercion_tarot-10-wheel-of-fortune.svg",
+   "size": 2172,
+   "mtime": "2026-12-06",
+   "sha1": "89734a7f2740"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han47_回字纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han47_回字纹.svg",
+   "size": 563,
+   "mtime": "2026-12-06",
+   "sha1": "a280f2682bac"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han15_角点符号.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han15_角点符号.svg",
+   "size": 278,
+   "mtime": "2026-12-06",
+   "sha1": "457f80974ea3"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/stone-block.svg",
+   "rel": "mystic-engine/data/daoist/patterns/stone-block.svg",
+   "size": 662,
+   "mtime": "2026-12-06",
+   "sha1": "aebc25415de8"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/lotus_line.svg",
+   "rel": "mystic-engine/data/daoist/patterns/lotus_line.svg",
+   "size": 645,
+   "mtime": "2026-12-06",
+   "sha1": "079efd20b62a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han69_云纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han69_云纹.svg",
+   "size": 9984,
+   "mtime": "2026-12-06",
+   "sha1": "592ccdadcf7d"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/heavy-rain.svg",
+   "rel": "mystic-engine/data/daoist/patterns/heavy-rain.svg",
+   "size": 783,
+   "mtime": "2026-12-06",
+   "sha1": "ff6f74c3dae5"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/stone-tower.svg",
+   "rel": "mystic-engine/data/daoist/patterns/stone-tower.svg",
+   "size": 685,
+   "mtime": "2026-12-06",
+   "sha1": "825bf190bfd3"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/bridge.svg",
+   "rel": "mystic-engine/data/daoist/patterns/bridge.svg",
+   "size": 443,
+   "mtime": "2026-12-06",
+   "sha1": "66bc6e19efea"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han65_云纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han65_云纹.svg",
+   "size": 13635,
+   "mtime": "2026-12-06",
+   "sha1": "ca8c0b1052ad"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/meditation.svg",
+   "rel": "mystic-engine/data/daoist/patterns/meditation.svg",
+   "size": 1562,
+   "mtime": "2026-12-06",
+   "sha1": "ad00a390b92a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/trig_gen.svg",
+   "rel": "mystic-engine/data/daoist/patterns/trig_gen.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_rune-stone.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_rune-stone.svg",
+   "size": 1170,
+   "mtime": "2026-12-06",
+   "sha1": "690d4748326b"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han37_回字纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han37_回字纹.svg",
+   "size": 486,
+   "mtime": "2026-12-06",
+   "sha1": "895ee8f27b98"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/quill-ink.svg",
+   "rel": "mystic-engine/data/daoist/patterns/quill-ink.svg",
+   "size": 742,
+   "mtime": "2026-12-06",
+   "sha1": "68a3118eb9e5"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han56_寿字纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han56_寿字纹.svg",
+   "size": 1743,
+   "mtime": "2026-12-06",
+   "sha1": "96bbc3ee47b6"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/falling_star.svg",
+   "rel": "mystic-engine/data/daoist/patterns/falling_star.svg",
+   "size": 385,
+   "mtime": "2026-12-06",
+   "sha1": "50cd65ce910b"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han61_云纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han61_云纹.svg",
+   "size": 28707,
+   "mtime": "2026-12-06",
+   "sha1": "0ba99eeb614c"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_astrolabe.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_astrolabe.svg",
+   "size": 3833,
+   "mtime": "2026-12-06",
+   "sha1": "26d1ed01bf3c"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han55_福字纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han55_福字纹.svg",
+   "size": 1624,
+   "mtime": "2026-12-06",
+   "sha1": "24b289a3e92e"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/wave-crest.svg",
+   "rel": "mystic-engine/data/daoist/patterns/wave-crest.svg",
+   "size": 3446,
+   "mtime": "2026-12-06",
+   "sha1": "cd6d67d82f93"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/moon_orbit.svg",
+   "rel": "mystic-engine/data/daoist/patterns/moon_orbit.svg",
+   "size": 1436,
+   "mtime": "2026-12-06",
+   "sha1": "16f064e14430"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/enlightenment.svg",
+   "rel": "mystic-engine/data/daoist/patterns/enlightenment.svg",
+   "size": 1104,
+   "mtime": "2026-12-06",
+   "sha1": "41b3b6e710f1"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/droplets.svg",
+   "rel": "mystic-engine/data/daoist/patterns/droplets.svg",
+   "size": 1678,
+   "mtime": "2026-12-06",
+   "sha1": "dbd1db0153f5"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han63_云纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han63_云纹.svg",
+   "size": 8174,
+   "mtime": "2026-12-06",
+   "sha1": "498ce8faf8fa"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_multi-directions.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_multi-directions.svg",
+   "size": 627,
+   "mtime": "2026-12-06",
+   "sha1": "cb5ee0b4ec6d"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_pentacle.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_pentacle.svg",
+   "size": 1110,
+   "mtime": "2026-12-06",
+   "sha1": "e12894844b57"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_incense.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_incense.svg",
+   "size": 1780,
+   "mtime": "2026-12-06",
+   "sha1": "c3c4c16b1960"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/leaf-swirl.svg",
+   "rel": "mystic-engine/data/daoist/patterns/leaf-swirl.svg",
+   "size": 2054,
+   "mtime": "2026-12-06",
+   "sha1": "2a3ac94e2f80"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han59_云纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han59_云纹.svg",
+   "size": 15380,
+   "mtime": "2026-12-06",
+   "sha1": "de9a694557ac"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han25_回纹角点.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han25_回纹角点.svg",
+   "size": 927,
+   "mtime": "2026-12-06",
+   "sha1": "f150d2fde4cc"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_radial-balance.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_radial-balance.svg",
+   "size": 1689,
+   "mtime": "2026-12-06",
+   "sha1": "dd1b329974e8"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han36_回字纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han36_回字纹.svg",
+   "size": 661,
+   "mtime": "2026-12-06",
+   "sha1": "744ce3780338"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/seedling.svg",
+   "rel": "mystic-engine/data/daoist/patterns/seedling.svg",
+   "size": 1948,
+   "mtime": "2026-12-06",
+   "sha1": "fadab526ba43"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/candle-flame.svg",
+   "rel": "mystic-engine/data/daoist/patterns/candle-flame.svg",
+   "size": 1319,
+   "mtime": "2026-12-06",
+   "sha1": "e23930692e0d"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/tarot_sun.svg",
+   "rel": "mystic-engine/data/daoist/patterns/tarot_sun.svg",
+   "size": 2455,
+   "mtime": "2026-12-06",
+   "sha1": "8c0337e0c035"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/enso.svg",
+   "rel": "mystic-engine/data/daoist/patterns/enso.svg",
+   "size": 368,
+   "mtime": "2026-12-06",
+   "sha1": "afe77f1e5c24"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han05_角点符号.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han05_角点符号.svg",
+   "size": 713,
+   "mtime": "2026-12-06",
+   "sha1": "8f4dc3472b45"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/hexa_jiji.svg",
+   "rel": "mystic-engine/data/daoist/patterns/hexa_jiji.svg",
+   "size": 408,
+   "mtime": "2026-12-06",
+   "sha1": "167fad749330"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/fire_shrine.svg",
+   "rel": "mystic-engine/data/daoist/patterns/fire_shrine.svg",
+   "size": 806,
+   "mtime": "2026-12-06",
+   "sha1": "b0ae7b71d778"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han57_寿字纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han57_寿字纹.svg",
+   "size": 2995,
+   "mtime": "2026-12-06",
+   "sha1": "85125a22b823"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_aztec-calendar-sun.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_aztec-calendar-sun.svg",
+   "size": 2362,
+   "mtime": "2026-12-06",
+   "sha1": "7d1341ba0aca"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gourd.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gourd.svg",
+   "size": 537,
+   "mtime": "2026-12-06",
+   "sha1": "7fb6acb77cf4"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/ink-swirl.svg",
+   "rel": "mystic-engine/data/daoist/patterns/ink-swirl.svg",
+   "size": 1082,
+   "mtime": "2026-12-06",
+   "sha1": "c5df88e4126d"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/bamboo.svg",
+   "rel": "mystic-engine/data/daoist/patterns/bamboo.svg",
+   "size": 2034,
+   "mtime": "2026-12-06",
+   "sha1": "4826eda76682"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/broadsword.svg",
+   "rel": "mystic-engine/data/daoist/patterns/broadsword.svg",
+   "size": 1314,
+   "mtime": "2026-12-06",
+   "sha1": "43c73bcfbf7c"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_pentagram-rose.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_pentagram-rose.svg",
+   "size": 2603,
+   "mtime": "2026-12-06",
+   "sha1": "68cbd70417c0"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/bagua.svg",
+   "rel": "mystic-engine/data/daoist/patterns/bagua.svg",
+   "size": 2972,
+   "mtime": "2026-12-06",
+   "sha1": "e3c6ead6ee57"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/trig_dui.svg",
+   "rel": "mystic-engine/data/daoist/patterns/trig_dui.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han51_回字纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han51_回字纹.svg",
+   "size": 9215,
+   "mtime": "2026-12-06",
+   "sha1": "1823c2c5527e"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_sundial.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_sundial.svg",
+   "size": 1716,
+   "mtime": "2026-12-06",
+   "sha1": "afd56239624a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han33_回字纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han33_回字纹.svg",
+   "size": 377,
+   "mtime": "2026-12-06",
+   "sha1": "b9de47ef459f"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/fork.svg",
+   "rel": "mystic-engine/data/daoist/patterns/fork.svg",
+   "size": 541,
+   "mtime": "2026-12-06",
+   "sha1": "ded71fd5151d"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han66_云纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han66_云纹.svg",
+   "size": 2581,
+   "mtime": "2026-12-06",
+   "sha1": "fcf6ebd5ac4d"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_orb-direction.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_orb-direction.svg",
+   "size": 690,
+   "mtime": "2026-12-06",
+   "sha1": "6eb5ae262417"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/delapouite_dragon-orb.svg",
+   "rel": "mystic-engine/data/daoist/patterns/delapouite_dragon-orb.svg",
+   "size": 2258,
+   "mtime": "2026-12-06",
+   "sha1": "fb72e23ff079"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/tripod.svg",
+   "rel": "mystic-engine/data/daoist/patterns/tripod.svg",
+   "size": 830,
+   "mtime": "2026-12-06",
+   "sha1": "81245a5deaf3"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/book-cover.svg",
+   "rel": "mystic-engine/data/daoist/patterns/book-cover.svg",
+   "size": 1951,
+   "mtime": "2026-12-06",
+   "sha1": "8ff41f62bdb0"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/hexa_tai.svg",
+   "rel": "mystic-engine/data/daoist/patterns/hexa_tai.svg",
+   "size": 408,
+   "mtime": "2026-12-06",
+   "sha1": "167fad749330"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_orbital-rays.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_orbital-rays.svg",
+   "size": 2525,
+   "mtime": "2026-12-06",
+   "sha1": "d642b309ee13"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/scroll-unfurled.svg",
+   "rel": "mystic-engine/data/daoist/patterns/scroll-unfurled.svg",
+   "size": 1967,
+   "mtime": "2026-12-06",
+   "sha1": "9d3c3305e72a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han01_角点符号.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han01_角点符号.svg",
+   "size": 768,
+   "mtime": "2026-12-06",
+   "sha1": "0bfde28958ce"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_crystal-ball.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_crystal-ball.svg",
+   "size": 1351,
+   "mtime": "2026-12-06",
+   "sha1": "78cc2866df33"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/teapot.svg",
+   "rel": "mystic-engine/data/daoist/patterns/teapot.svg",
+   "size": 2536,
+   "mtime": "2026-12-06",
+   "sha1": "6fae741995cd"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/trig_zhen.svg",
+   "rel": "mystic-engine/data/daoist/patterns/trig_zhen.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/tarot_moon.svg",
+   "rel": "mystic-engine/data/daoist/patterns/tarot_moon.svg",
+   "size": 1611,
+   "mtime": "2026-12-06",
+   "sha1": "64e7866b4fed"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/taiji.svg",
+   "rel": "mystic-engine/data/daoist/patterns/taiji.svg",
+   "size": 411,
+   "mtime": "2026-12-06",
+   "sha1": "0da39c8922f6"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_compass.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_compass.svg",
+   "size": 1528,
+   "mtime": "2026-12-06",
+   "sha1": "bfaecbb687fa"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/trig_qian.svg",
+   "rel": "mystic-engine/data/daoist/patterns/trig_qian.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/taiji_line.svg",
+   "rel": "mystic-engine/data/daoist/patterns/taiji_line.svg",
+   "size": 479,
+   "mtime": "2026-12-06",
+   "sha1": "90837196fc9a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/waves.svg",
+   "rel": "mystic-engine/data/daoist/patterns/waves.svg",
+   "size": 898,
+   "mtime": "2026-12-06",
+   "sha1": "b1c462a6ff6e"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/gi_polar-star.svg",
+   "rel": "mystic-engine/data/daoist/patterns/gi_polar-star.svg",
+   "size": 900,
+   "mtime": "2026-12-06",
+   "sha1": "a30be928895e"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han60_云纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han60_云纹.svg",
+   "size": 4364,
+   "mtime": "2026-12-06",
+   "sha1": "3e0af0fa3ac6"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han19_回纹角点.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han19_回纹角点.svg",
+   "size": 643,
+   "mtime": "2026-12-06",
+   "sha1": "5beb458e7cd2"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/sprout.svg",
+   "rel": "mystic-engine/data/daoist/patterns/sprout.svg",
+   "size": 1066,
+   "mtime": "2026-12-06",
+   "sha1": "23d8e53628d9"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han72_云纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han72_云纹.svg",
+   "size": 1377,
+   "mtime": "2026-12-06",
+   "sha1": "c0f71047b8a1"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/delapouite_yin-yang.svg",
+   "rel": "mystic-engine/data/daoist/patterns/delapouite_yin-yang.svg",
+   "size": 558,
+   "mtime": "2026-12-06",
+   "sha1": "419f3a998201"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/trig_xun.svg",
+   "rel": "mystic-engine/data/daoist/patterns/trig_xun.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/floating_ghost.svg",
+   "rel": "mystic-engine/data/daoist/patterns/floating_ghost.svg",
+   "size": 1554,
+   "mtime": "2026-12-06",
+   "sha1": "8cba63a3fd0a"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/mountain.svg",
+   "rel": "mystic-engine/data/daoist/patterns/mountain.svg",
+   "size": 541,
+   "mtime": "2026-12-06",
+   "sha1": "15c74eb05c77"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han42_回字纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han42_回字纹.svg",
+   "size": 671,
+   "mtime": "2026-12-06",
+   "sha1": "6e05d391fecb"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han10_角点符号.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han10_角点符号.svg",
+   "size": 1282,
+   "mtime": "2026-12-06",
+   "sha1": "d687dd860f0e"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/tarot_star.svg",
+   "rel": "mystic-engine/data/daoist/patterns/tarot_star.svg",
+   "size": 1568,
+   "mtime": "2026-12-06",
+   "sha1": "3b1471d8890b"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han78_动物.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han78_动物.svg",
+   "size": 7575,
+   "mtime": "2026-12-06",
+   "sha1": "058ca5162908"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/tarot_hermit.svg",
+   "rel": "mystic-engine/data/daoist/patterns/tarot_hermit.svg",
+   "size": 744,
+   "mtime": "2026-12-06",
+   "sha1": "98f4a081e399"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/wind-hole.svg",
+   "rel": "mystic-engine/data/daoist/patterns/wind-hole.svg",
+   "size": 1464,
+   "mtime": "2026-12-06",
+   "sha1": "12654141bf4f"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/mirror-mirror.svg",
+   "rel": "mystic-engine/data/daoist/patterns/mirror-mirror.svg",
+   "size": 589,
+   "mtime": "2026-12-06",
+   "sha1": "ee80427baaf4"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han58_云纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han58_云纹.svg",
+   "size": 2397,
+   "mtime": "2026-12-06",
+   "sha1": "11852902f919"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/sunbeams.svg",
+   "rel": "mystic-engine/data/daoist/patterns/sunbeams.svg",
+   "size": 1860,
+   "mtime": "2026-12-06",
+   "sha1": "534b41a605b2"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/hetu.svg",
+   "rel": "mystic-engine/data/daoist/patterns/hetu.svg",
+   "size": 3391,
+   "mtime": "2026-12-06",
+   "sha1": "38e24b90f520"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han70_云纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han70_云纹.svg",
+   "size": 1512,
+   "mtime": "2026-12-06",
+   "sha1": "17fbf2255f16"
+  },
+  {
+   "category": "mystic-patterns",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/data/daoist/patterns/han62_云纹.svg",
+   "rel": "mystic-engine/data/daoist/patterns/han62_云纹.svg",
+   "size": 1637,
+   "mtime": "2026-12-06",
+   "sha1": "bb0dff4fd138"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/bagua/bagua_lines.svg",
+   "rel": "mystic-engine/assets/daoist/bagua/bagua_lines.svg",
+   "size": 2972,
+   "mtime": "2026-12-06",
+   "sha1": "e3c6ead6ee57"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/dragon_orb/dragon_orb_lines.svg",
+   "rel": "mystic-engine/assets/daoist/dragon_orb/dragon_orb_lines.svg",
+   "size": 2258,
+   "mtime": "2026-12-06",
+   "sha1": "fb72e23ff079"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/water_lines/water_lines_lines.svg",
+   "rel": "mystic-engine/assets/daoist/water_lines/water_lines_lines.svg",
+   "size": 457,
+   "mtime": "2026-12-06",
+   "sha1": "47d05f70c53b"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/sundial/sundial_lines.svg",
+   "rel": "mystic-engine/assets/daoist/sundial/sundial_lines.svg",
+   "size": 1716,
+   "mtime": "2026-12-06",
+   "sha1": "afd56239624a"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/corner_d/corner_d_lines.svg",
+   "rel": "mystic-engine/assets/daoist/corner_d/corner_d_lines.svg",
+   "size": 278,
+   "mtime": "2026-12-06",
+   "sha1": "457f80974ea3"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/fork/fork_lines.svg",
+   "rel": "mystic-engine/assets/daoist/fork/fork_lines.svg",
+   "size": 541,
+   "mtime": "2026-12-06",
+   "sha1": "ded71fd5151d"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/corner_c/corner_c_lines.svg",
+   "rel": "mystic-engine/assets/daoist/corner_c/corner_c_lines.svg",
+   "size": 1282,
+   "mtime": "2026-12-06",
+   "sha1": "d687dd860f0e"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/meditation/meditation_lines.svg",
+   "rel": "mystic-engine/assets/daoist/meditation/meditation_lines.svg",
+   "size": 1562,
+   "mtime": "2026-12-06",
+   "sha1": "ad00a390b92a"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/moon_orbit/moon_orbit_lines.svg",
+   "rel": "mystic-engine/assets/daoist/moon_orbit/moon_orbit_lines.svg",
+   "size": 1436,
+   "mtime": "2026-12-06",
+   "sha1": "16f064e14430"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/orbit/orbit_lines.svg",
+   "rel": "mystic-engine/assets/daoist/orbit/orbit_lines.svg",
+   "size": 1206,
+   "mtime": "2026-12-06",
+   "sha1": "aeaa94ad0bff"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/trig_kun/trig_kun_lines.svg",
+   "rel": "mystic-engine/assets/daoist/trig_kun/trig_kun_lines.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/corner_b/corner_b_lines.svg",
+   "rel": "mystic-engine/assets/daoist/corner_b/corner_b_lines.svg",
+   "size": 713,
+   "mtime": "2026-12-06",
+   "sha1": "8f4dc3472b45"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/peaks/peaks_lines.svg",
+   "rel": "mystic-engine/assets/daoist/peaks/peaks_lines.svg",
+   "size": 684,
+   "mtime": "2026-12-06",
+   "sha1": "1c238bf825ba"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/fire_shrine/fire_shrine_lines.svg",
+   "rel": "mystic-engine/assets/daoist/fire_shrine/fire_shrine_lines.svg",
+   "size": 806,
+   "mtime": "2026-12-06",
+   "sha1": "b0ae7b71d778"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/wave_crest/wave_crest_lines.svg",
+   "rel": "mystic-engine/assets/daoist/wave_crest/wave_crest_lines.svg",
+   "size": 3446,
+   "mtime": "2026-12-06",
+   "sha1": "cd6d67d82f93"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/beast/beast_lines.svg",
+   "rel": "mystic-engine/assets/daoist/beast/beast_lines.svg",
+   "size": 7575,
+   "mtime": "2026-12-06",
+   "sha1": "058ca5162908"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/rune_stone/rune_stone_lines.svg",
+   "rel": "mystic-engine/assets/daoist/rune_stone/rune_stone_lines.svg",
+   "size": 1170,
+   "mtime": "2026-12-06",
+   "sha1": "690d4748326b"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/ink_swirl/ink_swirl_lines.svg",
+   "rel": "mystic-engine/assets/daoist/ink_swirl/ink_swirl_lines.svg",
+   "size": 1082,
+   "mtime": "2026-12-06",
+   "sha1": "c5df88e4126d"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/tied_scroll/tied_scroll_lines.svg",
+   "rel": "mystic-engine/assets/daoist/tied_scroll/tied_scroll_lines.svg",
+   "size": 2612,
+   "mtime": "2026-12-06",
+   "sha1": "c1fcdc3e4861"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/stone_block/stone_block_lines.svg",
+   "rel": "mystic-engine/assets/daoist/stone_block/stone_block_lines.svg",
+   "size": 662,
+   "mtime": "2026-12-06",
+   "sha1": "aebc25415de8"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/corner_fret_a/corner_fret_a_lines.svg",
+   "rel": "mystic-engine/assets/daoist/corner_fret_a/corner_fret_a_lines.svg",
+   "size": 643,
+   "mtime": "2026-12-06",
+   "sha1": "5beb458e7cd2"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/tarot_sun/tarot_sun_lines.svg",
+   "rel": "mystic-engine/assets/daoist/tarot_sun/tarot_sun_lines.svg",
+   "size": 2455,
+   "mtime": "2026-12-06",
+   "sha1": "8c0337e0c035"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/incense/incense_lines.svg",
+   "rel": "mystic-engine/assets/daoist/incense/incense_lines.svg",
+   "size": 1780,
+   "mtime": "2026-12-06",
+   "sha1": "c3c4c16b1960"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/taiji_line/taiji_line_lines.svg",
+   "rel": "mystic-engine/assets/daoist/taiji_line/taiji_line_lines.svg",
+   "size": 479,
+   "mtime": "2026-12-06",
+   "sha1": "90837196fc9a"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/floating_ghost/floating_ghost_lines.svg",
+   "rel": "mystic-engine/assets/daoist/floating_ghost/floating_ghost_lines.svg",
+   "size": 1554,
+   "mtime": "2026-12-06",
+   "sha1": "8cba63a3fd0a"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/sunbeams/sunbeams_lines.svg",
+   "rel": "mystic-engine/assets/daoist/sunbeams/sunbeams_lines.svg",
+   "size": 1860,
+   "mtime": "2026-12-06",
+   "sha1": "534b41a605b2"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/leaf_swirl/leaf_swirl_lines.svg",
+   "rel": "mystic-engine/assets/daoist/leaf_swirl/leaf_swirl_lines.svg",
+   "size": 2054,
+   "mtime": "2026-12-06",
+   "sha1": "2a3ac94e2f80"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/tarot_hermit/tarot_hermit_lines.svg",
+   "rel": "mystic-engine/assets/daoist/tarot_hermit/tarot_hermit_lines.svg",
+   "size": 744,
+   "mtime": "2026-12-06",
+   "sha1": "98f4a081e399"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/cloud_h/cloud_h_lines.svg",
+   "rel": "mystic-engine/assets/daoist/cloud_h/cloud_h_lines.svg",
+   "size": 1512,
+   "mtime": "2026-12-06",
+   "sha1": "17fbf2255f16"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/hexa_pi/hexa_pi_lines.svg",
+   "rel": "mystic-engine/assets/daoist/hexa_pi/hexa_pi_lines.svg",
+   "size": 408,
+   "mtime": "2026-12-06",
+   "sha1": "167fad749330"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/trig_zhen/trig_zhen_lines.svg",
+   "rel": "mystic-engine/assets/daoist/trig_zhen/trig_zhen_lines.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/night_sky/night_sky_lines.svg",
+   "rel": "mystic-engine/assets/daoist/night_sky/night_sky_lines.svg",
+   "size": 2330,
+   "mtime": "2026-12-06",
+   "sha1": "e7c2b587a37f"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/cloud_f/cloud_f_lines.svg",
+   "rel": "mystic-engine/assets/daoist/cloud_f/cloud_f_lines.svg",
+   "size": 2581,
+   "mtime": "2026-12-06",
+   "sha1": "fcf6ebd5ac4d"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/cloud_a/cloud_a_lines.svg",
+   "rel": "mystic-engine/assets/daoist/cloud_a/cloud_a_lines.svg",
+   "size": 2397,
+   "mtime": "2026-12-06",
+   "sha1": "11852902f919"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/fret_f/fret_f_lines.svg",
+   "rel": "mystic-engine/assets/daoist/fret_f/fret_f_lines.svg",
+   "size": 9215,
+   "mtime": "2026-12-06",
+   "sha1": "1823c2c5527e"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/bridge/bridge_lines.svg",
+   "rel": "mystic-engine/assets/daoist/bridge/bridge_lines.svg",
+   "size": 443,
+   "mtime": "2026-12-06",
+   "sha1": "66bc6e19efea"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/multi_directions/multi_directions_lines.svg",
+   "rel": "mystic-engine/assets/daoist/multi_directions/multi_directions_lines.svg",
+   "size": 627,
+   "mtime": "2026-12-06",
+   "sha1": "cb5ee0b4ec6d"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/fret_a/fret_a_lines.svg",
+   "rel": "mystic-engine/assets/daoist/fret_a/fret_a_lines.svg",
+   "size": 377,
+   "mtime": "2026-12-06",
+   "sha1": "b9de47ef459f"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/taiji/taiji_lines.svg",
+   "rel": "mystic-engine/assets/daoist/taiji/taiji_lines.svg",
+   "size": 411,
+   "mtime": "2026-12-06",
+   "sha1": "0da39c8922f6"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/enso/enso_lines.svg",
+   "rel": "mystic-engine/assets/daoist/enso/enso_lines.svg",
+   "size": 368,
+   "mtime": "2026-12-06",
+   "sha1": "afe77f1e5c24"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/cloud_g/cloud_g_lines.svg",
+   "rel": "mystic-engine/assets/daoist/cloud_g/cloud_g_lines.svg",
+   "size": 12839,
+   "mtime": "2026-12-06",
+   "sha1": "0ce9759005d0"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/trig_li/trig_li_lines.svg",
+   "rel": "mystic-engine/assets/daoist/trig_li/trig_li_lines.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/sprout/sprout_lines.svg",
+   "rel": "mystic-engine/assets/daoist/sprout/sprout_lines.svg",
+   "size": 1066,
+   "mtime": "2026-12-06",
+   "sha1": "23d8e53628d9"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/trig_gen/trig_gen_lines.svg",
+   "rel": "mystic-engine/assets/daoist/trig_gen/trig_gen_lines.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/book_cover/book_cover_lines.svg",
+   "rel": "mystic-engine/assets/daoist/book_cover/book_cover_lines.svg",
+   "size": 1951,
+   "mtime": "2026-12-06",
+   "sha1": "8ff41f62bdb0"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/cloud_i/cloud_i_lines.svg",
+   "rel": "mystic-engine/assets/daoist/cloud_i/cloud_i_lines.svg",
+   "size": 8174,
+   "mtime": "2026-12-06",
+   "sha1": "498ce8faf8fa"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/hetu/hetu_lines.svg",
+   "rel": "mystic-engine/assets/daoist/hetu/hetu_lines.svg",
+   "size": 3391,
+   "mtime": "2026-12-06",
+   "sha1": "38e24b90f520"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/lotus/lotus_lines.svg",
+   "rel": "mystic-engine/assets/daoist/lotus/lotus_lines.svg",
+   "size": 1612,
+   "mtime": "2026-12-06",
+   "sha1": "240ff077c651"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/heavy_rain/heavy_rain_lines.svg",
+   "rel": "mystic-engine/assets/daoist/heavy_rain/heavy_rain_lines.svg",
+   "size": 783,
+   "mtime": "2026-12-06",
+   "sha1": "ff6f74c3dae5"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/broadsword/broadsword_lines.svg",
+   "rel": "mystic-engine/assets/daoist/broadsword/broadsword_lines.svg",
+   "size": 1314,
+   "mtime": "2026-12-06",
+   "sha1": "43c73bcfbf7c"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/mirror_mirror/mirror_mirror_lines.svg",
+   "rel": "mystic-engine/assets/daoist/mirror_mirror/mirror_mirror_lines.svg",
+   "size": 589,
+   "mtime": "2026-12-06",
+   "sha1": "ee80427baaf4"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/astrolabe/astrolabe_lines.svg",
+   "rel": "mystic-engine/assets/daoist/astrolabe/astrolabe_lines.svg",
+   "size": 3833,
+   "mtime": "2026-12-06",
+   "sha1": "26d1ed01bf3c"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/ripple/ripple_lines.svg",
+   "rel": "mystic-engine/assets/daoist/ripple/ripple_lines.svg",
+   "size": 470,
+   "mtime": "2026-12-06",
+   "sha1": "8716ea2a0fcc"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/tarot_star/tarot_star_lines.svg",
+   "rel": "mystic-engine/assets/daoist/tarot_star/tarot_star_lines.svg",
+   "size": 1568,
+   "mtime": "2026-12-06",
+   "sha1": "3b1471d8890b"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/orbital_rays/orbital_rays_lines.svg",
+   "rel": "mystic-engine/assets/daoist/orbital_rays/orbital_rays_lines.svg",
+   "size": 2525,
+   "mtime": "2026-12-06",
+   "sha1": "d642b309ee13"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/galaxy/galaxy_lines.svg",
+   "rel": "mystic-engine/assets/daoist/galaxy/galaxy_lines.svg",
+   "size": 2771,
+   "mtime": "2026-12-06",
+   "sha1": "ea793633b4d0"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/field/field_lines.svg",
+   "rel": "mystic-engine/assets/daoist/field/field_lines.svg",
+   "size": 2482,
+   "mtime": "2026-12-06",
+   "sha1": "96914eab0867"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/scroll_unfurled/scroll_unfurled_lines.svg",
+   "rel": "mystic-engine/assets/daoist/scroll_unfurled/scroll_unfurled_lines.svg",
+   "size": 1967,
+   "mtime": "2026-12-06",
+   "sha1": "9d3c3305e72a"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/trig_qian/trig_qian_lines.svg",
+   "rel": "mystic-engine/assets/daoist/trig_qian/trig_qian_lines.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/radial_balance/radial_balance_lines.svg",
+   "rel": "mystic-engine/assets/daoist/radial_balance/radial_balance_lines.svg",
+   "size": 1689,
+   "mtime": "2026-12-06",
+   "sha1": "dd1b329974e8"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/luoshu/luoshu_lines.svg",
+   "rel": "mystic-engine/assets/daoist/luoshu/luoshu_lines.svg",
+   "size": 3257,
+   "mtime": "2026-12-06",
+   "sha1": "557f23cbd8c4"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/droplets/droplets_lines.svg",
+   "rel": "mystic-engine/assets/daoist/droplets/droplets_lines.svg",
+   "size": 1678,
+   "mtime": "2026-12-06",
+   "sha1": "dbd1db0153f5"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/corner_a/corner_a_lines.svg",
+   "rel": "mystic-engine/assets/daoist/corner_a/corner_a_lines.svg",
+   "size": 768,
+   "mtime": "2026-12-06",
+   "sha1": "0bfde28958ce"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/wheel_fortune/wheel_fortune_lines.svg",
+   "rel": "mystic-engine/assets/daoist/wheel_fortune/wheel_fortune_lines.svg",
+   "size": 2172,
+   "mtime": "2026-12-06",
+   "sha1": "89734a7f2740"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/bamboo/bamboo_lines.svg",
+   "rel": "mystic-engine/assets/daoist/bamboo/bamboo_lines.svg",
+   "size": 2034,
+   "mtime": "2026-12-06",
+   "sha1": "4826eda76682"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/candle_flame/candle_flame_lines.svg",
+   "rel": "mystic-engine/assets/daoist/candle_flame/candle_flame_lines.svg",
+   "size": 1319,
+   "mtime": "2026-12-06",
+   "sha1": "e23930692e0d"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/corner_fret_b/corner_fret_b_lines.svg",
+   "rel": "mystic-engine/assets/daoist/corner_fret_b/corner_fret_b_lines.svg",
+   "size": 927,
+   "mtime": "2026-12-06",
+   "sha1": "f150d2fde4cc"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/orbital/orbital_lines.svg",
+   "rel": "mystic-engine/assets/daoist/orbital/orbital_lines.svg",
+   "size": 1816,
+   "mtime": "2026-12-06",
+   "sha1": "868881e93112"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/pentagram_rose/pentagram_rose_lines.svg",
+   "rel": "mystic-engine/assets/daoist/pentagram_rose/pentagram_rose_lines.svg",
+   "size": 2603,
+   "mtime": "2026-12-06",
+   "sha1": "68cbd70417c0"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/enlightenment/enlightenment_lines.svg",
+   "rel": "mystic-engine/assets/daoist/enlightenment/enlightenment_lines.svg",
+   "size": 1104,
+   "mtime": "2026-12-06",
+   "sha1": "41b3b6e710f1"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/hexa_jiji/hexa_jiji_lines.svg",
+   "rel": "mystic-engine/assets/daoist/hexa_jiji/hexa_jiji_lines.svg",
+   "size": 408,
+   "mtime": "2026-12-06",
+   "sha1": "167fad749330"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/tarot_moon/tarot_moon_lines.svg",
+   "rel": "mystic-engine/assets/daoist/tarot_moon/tarot_moon_lines.svg",
+   "size": 1611,
+   "mtime": "2026-12-06",
+   "sha1": "64e7866b4fed"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/waves/waves_lines.svg",
+   "rel": "mystic-engine/assets/daoist/waves/waves_lines.svg",
+   "size": 898,
+   "mtime": "2026-12-06",
+   "sha1": "b1c462a6ff6e"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/wind_hole/wind_hole_lines.svg",
+   "rel": "mystic-engine/assets/daoist/wind_hole/wind_hole_lines.svg",
+   "size": 1464,
+   "mtime": "2026-12-06",
+   "sha1": "12654141bf4f"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/shou_b/shou_b_lines.svg",
+   "rel": "mystic-engine/assets/daoist/shou_b/shou_b_lines.svg",
+   "size": 2995,
+   "mtime": "2026-12-06",
+   "sha1": "85125a22b823"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/gourd/gourd_lines.svg",
+   "rel": "mystic-engine/assets/daoist/gourd/gourd_lines.svg",
+   "size": 537,
+   "mtime": "2026-12-06",
+   "sha1": "7fb6acb77cf4"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/falling_star/falling_star_lines.svg",
+   "rel": "mystic-engine/assets/daoist/falling_star/falling_star_lines.svg",
+   "size": 385,
+   "mtime": "2026-12-06",
+   "sha1": "50cd65ce910b"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/trig_kan/trig_kan_lines.svg",
+   "rel": "mystic-engine/assets/daoist/trig_kan/trig_kan_lines.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/aztec_calendar/aztec_calendar_lines.svg",
+   "rel": "mystic-engine/assets/daoist/aztec_calendar/aztec_calendar_lines.svg",
+   "size": 2362,
+   "mtime": "2026-12-06",
+   "sha1": "7d1341ba0aca"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/fret_b/fret_b_lines.svg",
+   "rel": "mystic-engine/assets/daoist/fret_b/fret_b_lines.svg",
+   "size": 661,
+   "mtime": "2026-12-06",
+   "sha1": "744ce3780338"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/seedling/seedling_lines.svg",
+   "rel": "mystic-engine/assets/daoist/seedling/seedling_lines.svg",
+   "size": 1948,
+   "mtime": "2026-12-06",
+   "sha1": "fadab526ba43"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/fret_e/fret_e_lines.svg",
+   "rel": "mystic-engine/assets/daoist/fret_e/fret_e_lines.svg",
+   "size": 563,
+   "mtime": "2026-12-06",
+   "sha1": "a280f2682bac"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/compass/compass_lines.svg",
+   "rel": "mystic-engine/assets/daoist/compass/compass_lines.svg",
+   "size": 1528,
+   "mtime": "2026-12-06",
+   "sha1": "bfaecbb687fa"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/shou/shou_lines.svg",
+   "rel": "mystic-engine/assets/daoist/shou/shou_lines.svg",
+   "size": 1743,
+   "mtime": "2026-12-06",
+   "sha1": "96bbc3ee47b6"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/trig_dui/trig_dui_lines.svg",
+   "rel": "mystic-engine/assets/daoist/trig_dui/trig_dui_lines.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/cloud_l/cloud_l_lines.svg",
+   "rel": "mystic-engine/assets/daoist/cloud_l/cloud_l_lines.svg",
+   "size": 1377,
+   "mtime": "2026-12-06",
+   "sha1": "c0f71047b8a1"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/magic_potion/magic_potion_lines.svg",
+   "rel": "mystic-engine/assets/daoist/magic_potion/magic_potion_lines.svg",
+   "size": 4406,
+   "mtime": "2026-12-06",
+   "sha1": "4b43221a2453"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/cloud_k/cloud_k_lines.svg",
+   "rel": "mystic-engine/assets/daoist/cloud_k/cloud_k_lines.svg",
+   "size": 9984,
+   "mtime": "2026-12-06",
+   "sha1": "592ccdadcf7d"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/fu/fu_lines.svg",
+   "rel": "mystic-engine/assets/daoist/fu/fu_lines.svg",
+   "size": 1624,
+   "mtime": "2026-12-06",
+   "sha1": "24b289a3e92e"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/cloud_b/cloud_b_lines.svg",
+   "rel": "mystic-engine/assets/daoist/cloud_b/cloud_b_lines.svg",
+   "size": 15380,
+   "mtime": "2026-12-06",
+   "sha1": "de9a694557ac"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/polar_star/polar_star_lines.svg",
+   "rel": "mystic-engine/assets/daoist/polar_star/polar_star_lines.svg",
+   "size": 900,
+   "mtime": "2026-12-06",
+   "sha1": "a30be928895e"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/cloud_e/cloud_e_lines.svg",
+   "rel": "mystic-engine/assets/daoist/cloud_e/cloud_e_lines.svg",
+   "size": 1637,
+   "mtime": "2026-12-06",
+   "sha1": "bb0dff4fd138"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/luopan/luopan_lines.svg",
+   "rel": "mystic-engine/assets/daoist/luopan/luopan_lines.svg",
+   "size": 10168,
+   "mtime": "2026-12-06",
+   "sha1": "d8ddf92c83a4"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/quill_ink/quill_ink_lines.svg",
+   "rel": "mystic-engine/assets/daoist/quill_ink/quill_ink_lines.svg",
+   "size": 742,
+   "mtime": "2026-12-06",
+   "sha1": "68a3118eb9e5"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/lotus_line/lotus_line_lines.svg",
+   "rel": "mystic-engine/assets/daoist/lotus_line/lotus_line_lines.svg",
+   "size": 645,
+   "mtime": "2026-12-06",
+   "sha1": "079efd20b62a"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/crystal_ball/crystal_ball_lines.svg",
+   "rel": "mystic-engine/assets/daoist/crystal_ball/crystal_ball_lines.svg",
+   "size": 1351,
+   "mtime": "2026-12-06",
+   "sha1": "78cc2866df33"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/hexa_weiji/hexa_weiji_lines.svg",
+   "rel": "mystic-engine/assets/daoist/hexa_weiji/hexa_weiji_lines.svg",
+   "size": 408,
+   "mtime": "2026-12-06",
+   "sha1": "167fad749330"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/fret_d/fret_d_lines.svg",
+   "rel": "mystic-engine/assets/daoist/fret_d/fret_d_lines.svg",
+   "size": 671,
+   "mtime": "2026-12-06",
+   "sha1": "6e05d391fecb"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/mountain/mountain_lines.svg",
+   "rel": "mystic-engine/assets/daoist/mountain/mountain_lines.svg",
+   "size": 541,
+   "mtime": "2026-12-06",
+   "sha1": "15c74eb05c77"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/fret_c/fret_c_lines.svg",
+   "rel": "mystic-engine/assets/daoist/fret_c/fret_c_lines.svg",
+   "size": 486,
+   "mtime": "2026-12-06",
+   "sha1": "895ee8f27b98"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/orb_direction/orb_direction_lines.svg",
+   "rel": "mystic-engine/assets/daoist/orb_direction/orb_direction_lines.svg",
+   "size": 690,
+   "mtime": "2026-12-06",
+   "sha1": "6eb5ae262417"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/cloud_d/cloud_d_lines.svg",
+   "rel": "mystic-engine/assets/daoist/cloud_d/cloud_d_lines.svg",
+   "size": 28707,
+   "mtime": "2026-12-06",
+   "sha1": "0ba99eeb614c"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/cloud_c/cloud_c_lines.svg",
+   "rel": "mystic-engine/assets/daoist/cloud_c/cloud_c_lines.svg",
+   "size": 4364,
+   "mtime": "2026-12-06",
+   "sha1": "3e0af0fa3ac6"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/yinyang/yinyang_lines.svg",
+   "rel": "mystic-engine/assets/daoist/yinyang/yinyang_lines.svg",
+   "size": 558,
+   "mtime": "2026-12-06",
+   "sha1": "419f3a998201"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/cloud_j/cloud_j_lines.svg",
+   "rel": "mystic-engine/assets/daoist/cloud_j/cloud_j_lines.svg",
+   "size": 13635,
+   "mtime": "2026-12-06",
+   "sha1": "ca8c0b1052ad"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/cloud_m/cloud_m_lines.svg",
+   "rel": "mystic-engine/assets/daoist/cloud_m/cloud_m_lines.svg",
+   "size": 11249,
+   "mtime": "2026-12-06",
+   "sha1": "d751a13c1df9"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/hexa_tai/hexa_tai_lines.svg",
+   "rel": "mystic-engine/assets/daoist/hexa_tai/hexa_tai_lines.svg",
+   "size": 408,
+   "mtime": "2026-12-06",
+   "sha1": "167fad749330"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/stone_tower/stone_tower_lines.svg",
+   "rel": "mystic-engine/assets/daoist/stone_tower/stone_tower_lines.svg",
+   "size": 685,
+   "mtime": "2026-12-06",
+   "sha1": "825bf190bfd3"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/pentacle/pentacle_lines.svg",
+   "rel": "mystic-engine/assets/daoist/pentacle/pentacle_lines.svg",
+   "size": 1110,
+   "mtime": "2026-12-06",
+   "sha1": "e12894844b57"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/teapot/teapot_lines.svg",
+   "rel": "mystic-engine/assets/daoist/teapot/teapot_lines.svg",
+   "size": 2536,
+   "mtime": "2026-12-06",
+   "sha1": "6fae741995cd"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/tripod/tripod_lines.svg",
+   "rel": "mystic-engine/assets/daoist/tripod/tripod_lines.svg",
+   "size": 830,
+   "mtime": "2026-12-06",
+   "sha1": "81245a5deaf3"
+  },
+  {
+   "category": "mystic-assets",
+   "path": "/Users/liu/WorkBuddy/mystic-engine/assets/daoist/trig_xun/trig_xun_lines.svg",
+   "rel": "mystic-engine/assets/daoist/trig_xun/trig_xun_lines.svg",
+   "size": 250,
+   "mtime": "2026-12-06",
+   "sha1": "4ef68ee1036a"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/meditator-front/meditator_front_lines.svg",
+   "rel": "handnote-studio/assets/meditator-front/meditator_front_lines.svg",
+   "size": 34868,
+   "mtime": "2026-12-05",
+   "sha1": "f5e430e70e5c"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/meditator-front/meditator_front_wash.svg",
+   "rel": "handnote-studio/assets/meditator-front/meditator_front_wash.svg",
+   "size": 94857,
+   "mtime": "2026-12-05",
+   "sha1": "e67a16fe9fc2"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/meditator-v2/trace_ink.svg",
+   "rel": "handnote-studio/assets/meditator-v2/trace_ink.svg",
+   "size": 20146,
+   "mtime": "2026-12-05",
+   "sha1": "2de1645e17b5"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/meditator-v2/meditator_wash.svg",
+   "rel": "handnote-studio/assets/meditator-v2/meditator_wash.svg",
+   "size": 53290,
+   "mtime": "2026-12-05",
+   "sha1": "1a0d8c9b8edf"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/meditator-v2/meditator_lines.svg",
+   "rel": "handnote-studio/assets/meditator-v2/meditator_lines.svg",
+   "size": 20176,
+   "mtime": "2026-12-05",
+   "sha1": "20b9109002bc"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/meditator-v2/trace_raw.svg",
+   "rel": "handnote-studio/assets/meditator-v2/trace_raw.svg",
+   "size": 53488,
+   "mtime": "2026-12-05",
+   "sha1": "1ea8a03b8a11"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/meditator-v2/demo_gold.svg",
+   "rel": "handnote-studio/assets/meditator-v2/demo_gold.svg",
+   "size": 20338,
+   "mtime": "2026-12-05",
+   "sha1": "7d112dd6e405"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/meditator-v2/demo_violet.svg",
+   "rel": "handnote-studio/assets/meditator-v2/demo_violet.svg",
+   "size": 20338,
+   "mtime": "2026-12-05",
+   "sha1": "6ea7f72b8c7f"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/meditator-v2/meditator_color.svg",
+   "rel": "handnote-studio/assets/meditator-v2/meditator_color.svg",
+   "size": 56624,
+   "mtime": "2026-12-05",
+   "sha1": "5cc5ac138157"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/container/container_wash.svg",
+   "rel": "handnote-studio/assets/container/container_wash.svg",
+   "size": 31062,
+   "mtime": "2026-12-05",
+   "sha1": "a0f7fc67fee4"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/container/container_lines.svg",
+   "rel": "handnote-studio/assets/container/container_lines.svg",
+   "size": 5930,
+   "mtime": "2026-12-05",
+   "sha1": "4b7626268a4f"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/u2_studying.svg",
+   "rel": "handnote-studio/assets/teacher_svg/u2_studying.svg",
+   "size": 26856,
+   "mtime": "2026-12-06",
+   "sha1": "fa1f7785f62e"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/o2_teacher_dress.svg",
+   "rel": "handnote-studio/assets/teacher_svg/o2_teacher_dress.svg",
+   "size": 37776,
+   "mtime": "2026-12-06",
+   "sha1": "3d29100d5eff"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/s2_teacher_skin.svg",
+   "rel": "handnote-studio/assets/teacher_svg/s2_teacher_skin.svg",
+   "size": 15872,
+   "mtime": "2026-12-06",
+   "sha1": "3599b4a74a91"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/s1_female_teacher.svg",
+   "rel": "handnote-studio/assets/teacher_svg/s1_female_teacher.svg",
+   "size": 13,
+   "mtime": "2026-12-06",
+   "sha1": "b6c16797f691"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/u1_presentation.svg",
+   "rel": "handnote-studio/assets/teacher_svg/u1_presentation.svg",
+   "size": 17986,
+   "mtime": "2026-12-06",
+   "sha1": "2920c590c116"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/o1_teacher_chalkboard.svg",
+   "rel": "handnote-studio/assets/teacher_svg/o1_teacher_chalkboard.svg",
+   "size": 46096,
+   "mtime": "2026-12-06",
+   "sha1": "03b40ed2f2a5"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/u3_questions.svg",
+   "rel": "handnote-studio/assets/teacher_svg/u3_questions.svg",
+   "size": 24213,
+   "mtime": "2026-12-06",
+   "sha1": "096b2b8f6121"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/peeps/face_Blank.svg",
+   "rel": "handnote-studio/assets/teacher_svg/peeps/face_Blank.svg",
+   "size": 4077,
+   "mtime": "2026-12-06",
+   "sha1": "ef79b538cecc"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/peeps/accessories_Glasses.svg",
+   "rel": "handnote-studio/assets/teacher_svg/peeps/accessories_Glasses.svg",
+   "size": 2384,
+   "mtime": "2026-12-06",
+   "sha1": "d4861b1b9f7c"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/peeps/head_Medium_Straight.svg",
+   "rel": "handnote-studio/assets/teacher_svg/peeps/head_Medium_Straight.svg",
+   "size": 3153,
+   "mtime": "2026-12-06",
+   "sha1": "6e2abce50128"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/peeps/face_Calm.svg",
+   "rel": "handnote-studio/assets/teacher_svg/peeps/face_Calm.svg",
+   "size": 6675,
+   "mtime": "2026-12-06",
+   "sha1": "13d9add0424c"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/peeps/pose_standing_blazer-2.svg",
+   "rel": "handnote-studio/assets/teacher_svg/peeps/pose_standing_blazer-2.svg",
+   "size": 25647,
+   "mtime": "2026-12-06",
+   "sha1": "b6d85608c1d8"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/peeps/pose_standing_blazer-1.svg",
+   "rel": "handnote-studio/assets/teacher_svg/peeps/pose_standing_blazer-1.svg",
+   "size": 25591,
+   "mtime": "2026-12-06",
+   "sha1": "fc2b56722030"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/peeps/head_Bun_2.svg",
+   "rel": "handnote-studio/assets/teacher_svg/peeps/head_Bun_2.svg",
+   "size": 12406,
+   "mtime": "2026-12-06",
+   "sha1": "13bb9730cf16"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/peeps/head_Bun.svg",
+   "rel": "handnote-studio/assets/teacher_svg/peeps/head_Bun.svg",
+   "size": 33985,
+   "mtime": "2026-12-06",
+   "sha1": "e90b712f05bf"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/peeps/face_Smile.svg",
+   "rel": "handnote-studio/assets/teacher_svg/peeps/face_Smile.svg",
+   "size": 3817,
+   "mtime": "2026-12-06",
+   "sha1": "7d73309854a2"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/peeps/face_Explaining.svg",
+   "rel": "handnote-studio/assets/teacher_svg/peeps/face_Explaining.svg",
+   "size": 4756,
+   "mtime": "2026-12-06",
+   "sha1": "c57beb7a9f00"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/peeps/accessories_Glasses_2.svg",
+   "rel": "handnote-studio/assets/teacher_svg/peeps/accessories_Glasses_2.svg",
+   "size": 2077,
+   "mtime": "2026-12-06",
+   "sha1": "ad72700f5a92"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/peeps/head_Long.svg",
+   "rel": "handnote-studio/assets/teacher_svg/peeps/head_Long.svg",
+   "size": 5121,
+   "mtime": "2026-12-06",
+   "sha1": "a16e6d43e651"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/composed/teacher-full-bun-smile.svg",
+   "rel": "handnote-studio/assets/teacher_svg/composed/teacher-full-bun-smile.svg",
+   "size": 63134,
+   "mtime": "2026-12-06",
+   "sha1": "319a35dc07e7"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/composed/teacher-full-bun-glasses.svg",
+   "rel": "handnote-studio/assets/teacher_svg/composed/teacher-full-bun-glasses.svg",
+   "size": 68165,
+   "mtime": "2026-12-06",
+   "sha1": "067f00e5861c"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/composed/teacher-bust-bun-smile.svg",
+   "rel": "handnote-studio/assets/teacher_svg/composed/teacher-bust-bun-smile.svg",
+   "size": 63138,
+   "mtime": "2026-12-06",
+   "sha1": "023c5e315aac"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/composed/teacher-full-long-explain.svg",
+   "rel": "handnote-studio/assets/teacher_svg/composed/teacher-full-long-explain.svg",
+   "size": 37075,
+   "mtime": "2026-12-06",
+   "sha1": "3910de897e2e"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/teacher_svg/composed/teacher-bust-bun-glasses.svg",
+   "rel": "handnote-studio/assets/teacher_svg/composed/teacher-bust-bun-glasses.svg",
+   "size": 65571,
+   "mtime": "2026-12-06",
+   "sha1": "b25a58d6e66e"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/funnel/funnel_lines.svg",
+   "rel": "handnote-studio/assets/funnel/funnel_lines.svg",
+   "size": 7813,
+   "mtime": "2026-12-05",
+   "sha1": "f32400765705"
+  },
+  {
+   "category": "handnote-assets",
+   "path": "/Users/liu/WorkBuddy/handnote-studio/assets/funnel/funnel_wash.svg",
+   "rel": "handnote-studio/assets/funnel/funnel_wash.svg",
+   "size": 63586,
+   "mtime": "2026-12-05",
+   "sha1": "09727d9e2816"
+  }
+ ]
+}
