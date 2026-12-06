@@ -1,6 +1,6 @@
 {
   "title": "气运篇 · 资产版",
-  "header": "修魔说明书 · 气运篇",
+  "header": "玄幻设定拆解局 · 气运篇",
   "duration": 69.5,
   "bpm": 162.0,
   "beat_times": [
@@ -88,20 +88,16 @@
     {
       "t": 0,
       "dur": 5.5,
-      "kind": "gather",
+      "kind": "armillary",
       "color": "gold",
       "seed": 11,
       "text": "气运是什么",
-      "caption": "为什么有人躺着就有机缘送上门？\n气运不是玄学，它像水——\n有容量、有水位、有流速。\n三分钟，讲透气运的底层逻辑。",
+      "caption": "为什么有人躺着就有机缘送上门？\n设定里，气运不是玄学——\n有容量、有水位、有流速。\n三分钟，讲透气运的底层逻辑。",
       "layout": {
-        "gather_funnel_y": 54,
-        "funnel_rim_y": 46,
-        "funnel_tip_y": 112,
-        "funnel_fall_y": 120,
-        "funnel_fw": 38,
-        "gather_person_cy": 192,
-        "gather_person_scale": 0.95,
-        "gather_kw_y": 28
+        "gather_kw_y": 28,
+        "armillary_cy": 196,
+        "armillary_r": 58,
+        "armillary_kw_y": 30
       }
     },
     {
@@ -179,20 +175,16 @@
     {
       "t": 46.0,
       "dur": 6.0,
-      "kind": "gather",
+      "kind": "armillary",
       "color": "gold",
       "seed": 20,
       "text": "运成",
       "caption": "养到极处，天上重新下雨：\n不用抢、不用借，\n气运自己往你身上落。",
       "layout": {
-        "gather_funnel_y": 54,
-        "funnel_rim_y": 46,
-        "funnel_tip_y": 112,
-        "funnel_fall_y": 120,
-        "funnel_fw": 38,
-        "gather_person_cy": 192,
-        "gather_person_scale": 0.95,
-        "gather_kw_y": 28
+        "gather_kw_y": 28,
+        "armillary_cy": 196,
+        "armillary_r": 58,
+        "armillary_kw_y": 30
       }
     },
     {

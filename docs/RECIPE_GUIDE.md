@@ -48,7 +48,26 @@ python -m mystic beats audio/bgm.m4a --bpm 162 --seconds 80 --out /tmp/beats.jso
 1. 定一个反常识论点（钩子），围绕它找 3 个可量化的数据点
 2. 每个论点选一个原语：容量比喻→container，争夺→hook，机制剖面→meridian/overflow，血脉→tree，情感高点→heart
 3. 先写 12 拍的 caption 文案（每拍讲一件事），再回头配 text 关键词
-4. `python -m mystic qc` → 看蒙太奇 → 调 layout → 再 qc
+4. `python tools/content_qc.py --recipe ...` → `python -m mystic qc` → 看蒙太奇 → 调 layout → 再 qc
 5. `python -m mystic make` 出片
 
 模板：复制 recipes/mozong.json 改文本即可。
+
+## 统一与美观（审美 checklist，content_qc 第 7-10 节强制检查）
+
+原则来自 impeccable critique：层级先行、克制重复、色彩有语义、排版有节奏。逐条对照：
+
+1. **同类镜头同基准**：各原语的关键词基准位（`*_kw_y` 等公共 layout 基准）全片必须一致（全部 68），个别拍刻意调才允许覆盖——QC 会比对所有出现值
+2. **动效交给引擎轮换**：金句拍**不要**手写 `kw_variant`，引擎按出现序号自动轮换 frame/ink/column；显式写死同类同款 = 画面雷同，QC 直接告警
+3. **色彩有语义**：暗金为基调（≥80% 拍数）；cyan=虚空/水（「无」系概念）、violet=对立冲突、red=警示（全片 ≤1 拍）。每拍换色 = 基调涣散
+4. **字幕排版**：≤2 行、每行 ≤14 字为佳（22 是硬上限）；引号统一「」古籍风；句末标点同一风格；引原文必须逐字对校（content_qc 自动）
+5. **留白呼吸拍**：全片最多 1 拍无字幕，必须有 `note` 注明是刻意留白——让金句或强动效独立呼吸
+6. **侧注统一**：凡引原文句的拍都标 `side_text`（去标点原文，≤10 字）；总起拍/留白拍可空
+7. **节奏**：单拍 5.7~6.8s 为宜（>9s 偏拖、<1.2s 闪太快）；相邻两拍不同 kind；同类 kind 全片 ≤3 次或靠变体轮换
+8. **钩子**：开场第一句要有问句/悬念标记；经典原文栏目以逐字原文开场视同钩子（content_qc 自动豁免）
+
+## 动效预设（motion.py）
+
+每拍可用 `layout: {"ease": "..."}` 选缓动曲线（Manim rate_functions 同源，确定性不变）：
+`linear / smooth / ease_out_cubic(默认) / rush_from / rush_into / there_and_back / bounce_out / wobble / pulse`。
+常用组合：大字砸落用 `bounce_out`，开闸放水用 `wobble`，强拍一闪用 `pulse`，试探又缩回用 `there_and_back`。

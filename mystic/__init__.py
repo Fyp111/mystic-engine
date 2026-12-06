@@ -7,7 +7,9 @@
   cli.py      流水线层：preview / qc / render / make（QC→渲染）→ MP4
 """
 from .spec import Recipe, Beat, from_json
-from .engine import MysticRenderer, set_canvas, MW, MH
+from .engine import MysticRenderer, set_canvas
 
-__all__ = ["Recipe", "Beat", "from_json", "MysticRenderer", "set_canvas", "MW", "MH"]
+# 注意：不导出 MW/MH——它们是 set_canvas() 会变的全局值，
+# `from mystic import MW` 会拿到过期快照，请统一用 engine.MW。
+__all__ = ["Recipe", "Beat", "from_json", "MysticRenderer", "set_canvas"]
 __version__ = "1.0.0"

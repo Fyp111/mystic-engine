@@ -26,14 +26,17 @@ MYSTIC = {
 }
 
 # 主视觉原语
-KINDS = ("tree", "heart", 
+KINDS = ("cover",    # 封面：宣纸+枯笔圆相+标题逐笔书写（右起竖排）——首拍独占
+    "tree", "heart", 
     "gather",     # 粒子汇聚成焦点（开场钩子）
+    "armillary",  # 浑天仪/罗盘线稿运转（替代粒子雨的钩子，无粒子）
     "container",  # 水池/容器容量比喻（浅池溢走 / 深池积攒）
     "hook",       # 紫色钩子把金线从一人拽向另一人（硬抢）
     "meridian",   # 发光人体经络剖面 + 腰腹空腔（运池）
     "overflow",   # 放大的紫色人体剖面 + 浅池标注（装不下）
     "flow",       # 金色粒子流沿轨迹导流（改道）
     "keyword",    # 纯大字关键词镜头（过渡/金句）
+    "finale",     # 结尾回环拍：81 章位次星盘 + 品牌落款（参考「朝元」）
 )
 
 
@@ -59,6 +62,9 @@ class Recipe:
     beats: list = field(default_factory=list)
     bpm: float = 0.0          # 背景音乐 BPM（用于卡点律动）
     beat_times: list = field(default_factory=list)  # 强拍时间点数组（秒）
+    hud_label: str = ""       # 左侧能量条文字标签（默认无：标签与主体脱节显乱，用户反馈 2026-12-06）
+    side_text: str = ""      # 右侧竖排题款（如「道经·第一章」）：全片统一，引擎自动注入正文拍
+    chapter: int = 0         # 经典章号（道德经第 N 章）：QC 引文溯源校验用，无则跳过
 
     def validate(self):
         if not self.beats:
@@ -88,6 +94,9 @@ def from_json(data):
         beats=beats,
         bpm=float(data.get("bpm", 0.0)),
         beat_times=[float(x) for x in data.get("beat_times", [])],
+        hud_label=str(data.get("hud_label", "")),
+        side_text=str(data.get("side_text", "")),
+        chapter=int(data.get("chapter", 0)),
     )
     r.validate()
     return r

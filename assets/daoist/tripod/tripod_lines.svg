@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- 三足鼎线稿：鼎炉·调元守中（项目自有线稿） -->
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52,70 L52,120 C52,150 70,160 100,160 C130,160 148,150 148,120 L148,70" stroke-width="5.5"/>
+    <path d="M44,70 L156,70" stroke-width="5.5"/>
+    <path d="M62,70 C54,52 74,48 76,64" stroke-width="5.5"/>
+    <path d="M138,70 C146,52 126,48 124,64" stroke-width="5.5"/>
+    <path d="M62,152 C58,166 54,176 50,188" stroke-width="5.5"/>
+    <path d="M100,160 L100,188" stroke-width="5.5"/>
+    <path d="M138,152 C142,166 146,176 150,188" stroke-width="5.5"/>
+    <path d="M52,86 L148,86" stroke-width="5.5" opacity="0.6"/>
+    <path d="M62,100 L138,100" stroke-width="5.5" opacity="0.35"/>
+  </g>
+</svg>

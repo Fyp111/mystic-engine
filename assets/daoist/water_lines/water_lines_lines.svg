@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 90">
+  <!-- 波纹线：水之三叠（项目自有线稿） -->
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M20,25 Q45,10 70,25 T120,25 T170,25 T220,25" stroke-width="5.5"/>
+    <path d="M20,45 Q45,30 70,45 T120,45 T170,45 T220,45" stroke-width="5.5" opacity="0.65"/>
+    <path d="M20,65 Q45,50 70,65 T120,65 T170,65 T220,65" stroke-width="5.5" opacity="0.4"/>
+  </g>
+</svg>

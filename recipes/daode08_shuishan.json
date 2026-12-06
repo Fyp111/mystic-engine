@@ -1,0 +1,117 @@
+{
+  "title": "道德经·八章 上善若水",
+  "header": "道家思想图解 · 道德经八章",
+  "duration": 66.0,
+  "bpm": 162.0,
+  "beats": [
+    {
+      "t": 0,
+      "dur": 5.5,
+      "kind": "cover",
+      "color": "gold",
+      "seed": 11,
+      "text": "道德经",
+      "caption": "道家思想图解，只讲哲学与文化。\n原文只有八个字，\n却讲透了处世的策略。",
+      "layout": {
+        "cover_sub": "第七章 · 上善若水",
+        "cover_seal_text": "上善若水",
+        "cover_enso_dx": 18,
+        "cover_dx": -10
+      }
+    },
+    {
+      "t": 5.5,
+      "dur": 5.5,
+      "kind": "keyword",
+      "color": "gold",
+      "seed": 12,
+      "text": "上善若水",
+      "caption": "原文：上善若水，\n水善利万物而不争。"
+    },
+    {
+      "t": 11,
+      "dur": 6,
+      "kind": "flow",
+      "color": "cyan",
+      "seed": 13,
+      "text": "水往低处",
+      "caption": "水往低处流，\n避开所有硬碰硬的障碍——\n处众人之所恶。"
+    },
+    {
+      "t": 17,
+      "dur": 6,
+      "kind": "container",
+      "color": "gold",
+      "seed": 14,
+      "mode": "deep",
+      "text": "不争之池",
+      "caption": "不争的人像低处的池子：\n所有水都往那儿汇，\n反而装得最多。"
+    },
+    {
+      "t": 23,
+      "dur": 6,
+      "kind": "keyword",
+      "color": "cyan",
+      "seed": 15,
+      "text": "七个善",
+      "caption": "居善地，心善渊，与善仁，\n言善信，政善治，事善能，\n动善时——全是挑位置。"
+    },
+    {
+      "t": 29,
+      "dur": 6,
+      "kind": "overflow",
+      "color": "red",
+      "seed": 16,
+      "text": "争者易溢",
+      "caption": "反过来：处处争高，\n池子口窄水急，\n泼天的水一进来就溢。"
+    },
+    {
+      "t": 35,
+      "dur": 6,
+      "kind": "flow",
+      "color": "gold",
+      "seed": 17,
+      "text": "绕行改道",
+      "caption": "水不硬撞石头，\n绕过去，力气一点没少，\n路还是那条路。"
+    },
+    {
+      "t": 41,
+      "dur": 6,
+      "kind": "tree",
+      "color": "cyan",
+      "seed": 18,
+      "text": "处下生根",
+      "caption": "树争高处枝易折，\n根往低处扎的，\n风来了最先站稳。"
+    },
+    {
+      "t": 47,
+      "dur": 6.5,
+      "kind": "container",
+      "color": "gold",
+      "seed": 19,
+      "mode": "deep",
+      "text": "百谷王",
+      "caption": "江海所以能为百谷王者，\n以其善下之——\n低处，才是最大容量。"
+    },
+    {
+      "t": 53.5,
+      "dur": 6.5,
+      "kind": "keyword",
+      "color": "gold",
+      "seed": 20,
+      "text": "夫唯不争",
+      "caption": "原文收尾：夫唯不争，\n故无尤。"
+    },
+    {
+      "t": 60,
+      "dur": 6,
+      "kind": "keyword",
+      "color": "violet",
+      "seed": 21,
+      "text": "下期·有无相生",
+      "caption": "有和无怎么互相成就？\n关注我，下期用一章讲清。"
+    }
+  ],
+  "hud_label": "道",
+  "chapter": 8
+}

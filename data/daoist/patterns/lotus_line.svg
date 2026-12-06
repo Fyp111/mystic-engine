@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <!-- 莲花·描边线稿版：五瓣扇形 + 底座弧线（项目自有 CC0） -->
+  <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round">
+    <ellipse cx="120" cy="70" rx="20" ry="46"/>
+    <ellipse cx="120" cy="70" rx="20" ry="46" transform="rotate(-32 120 118)"/>
+    <ellipse cx="120" cy="70" rx="20" ry="46" transform="rotate(32 120 118)"/>
+    <ellipse cx="120" cy="70" rx="20" ry="46" transform="rotate(-62 120 118)"/>
+    <ellipse cx="120" cy="70" rx="20" ry="46" transform="rotate(62 120 118)"/>
+    <path d="M52,122 Q120,146 188,122"/>
+  </g>
+</svg>

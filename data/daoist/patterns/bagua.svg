@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <!-- 八卦镜：八角 + 先天八卦位 + 中宫留白（项目自有线稿，示意用） -->
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="221.6,162.1 162.1,221.6 77.9,221.6 18.4,162.1 18.4,77.9 77.9,18.4 162.1,18.4 221.6,77.9" stroke-width="5.5"/>
+    <circle cx="120" cy="120" r="38" stroke-width="5.5"/>
+    <!-- 乾111·上 -->
+    <g transform="translate(120,45)" stroke-width="5.5">
+      <rect x="-17" y="-16.5" width="34" height="7"/><rect x="-17" y="-3.5" width="34" height="7"/><rect x="-17" y="9.5" width="34" height="7"/>
+    </g>
+    <!-- 兑110·右上 -->
+    <g transform="translate(173.1,66.9) rotate(45)" stroke-width="5.5">
+      <rect x="-17" y="-16.5" width="34" height="7"/><rect x="-17" y="-3.5" width="34" height="7"/><rect x="-17" y="9.5" width="13" height="7"/><rect x="4" y="9.5" width="13" height="7"/>
+    </g>
+    <!-- 离101·右 -->
+    <g transform="translate(195,120) rotate(90)" stroke-width="5.5">
+      <rect x="-17" y="-16.5" width="34" height="7"/><rect x="-17" y="-3.5" width="13" height="7"/><rect x="4" y="-3.5" width="13" height="7"/><rect x="-17" y="9.5" width="34" height="7"/>
+    </g>
+    <!-- 震100·右下 -->
+    <g transform="translate(173.1,173.1) rotate(135)" stroke-width="5.5">
+      <rect x="-17" y="-16.5" width="34" height="7"/><rect x="-17" y="-3.5" width="13" height="7"/><rect x="4" y="-3.5" width="13" height="7"/><rect x="-17" y="9.5" width="13" height="7"/><rect x="4" y="9.5" width="13" height="7"/>
+    </g>
+    <!-- 坤000·下 -->
+    <g transform="translate(120,195) rotate(180)" stroke-width="5.5">
+      <rect x="-17" y="-16.5" width="13" height="7"/><rect x="4" y="-16.5" width="13" height="7"/><rect x="-17" y="-3.5" width="13" height="7"/><rect x="4" y="-3.5" width="13" height="7"/><rect x="-17" y="9.5" width="13" height="7"/><rect x="4" y="9.5" width="13" height="7"/>
+    </g>
+    <!-- 艮001·左下 -->
+    <g transform="translate(66.9,173.1) rotate(225)" stroke-width="5.5">
+      <rect x="-17" y="-16.5" width="13" height="7"/><rect x="4" y="-16.5" width="13" height="7"/><rect x="-17" y="-3.5" width="13" height="7"/><rect x="4" y="-3.5" width="13" height="7"/><rect x="-17" y="9.5" width="34" height="7"/>
+    </g>
+    <!-- 坎010·左 -->
+    <g transform="translate(45,120) rotate(270)" stroke-width="5.5">
+      <rect x="-17" y="-16.5" width="13" height="7"/><rect x="4" y="-16.5" width="13" height="7"/><rect x="-17" y="-3.5" width="34" height="7"/><rect x="-17" y="9.5" width="13" height="7"/><rect x="4" y="9.5" width="13" height="7"/>
+    </g>
+    <!-- 巽011·左上 -->
+    <g transform="translate(66.9,66.9) rotate(315)" stroke-width="5.5">
+      <rect x="-17" y="-16.5" width="13" height="7"/><rect x="4" y="-16.5" width="13" height="7"/><rect x="-17" y="-3.5" width="34" height="7"/><rect x="-17" y="9.5" width="34" height="7"/>
+    </g>
+  </g>
+</svg>

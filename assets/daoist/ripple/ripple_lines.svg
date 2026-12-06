@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 100">
+  <!-- 涟漪：话一出口，散成三圈渐远的环（项目自有线稿） -->
+  <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round">
+    <ellipse cx="110" cy="54" rx="100" ry="40" opacity="0.85"/>
+    <ellipse cx="110" cy="52" rx="72" ry="29" opacity="1"/>
+    <ellipse cx="110" cy="50" rx="45" ry="19"/>
+    <circle cx="110" cy="48" r="7" fill="#fff" stroke="none"/>
+  </g>
+</svg>

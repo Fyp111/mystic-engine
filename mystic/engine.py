@@ -10,15 +10,18 @@ V2 升级（2026-12-05）：按原片逐帧细读重做，UI/线稿/特效全面
 不变骨架由引擎提供，配方（mystic_spec）只声明变变量。
 """
 import math
+import json
 import random
 import os
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageFilter
 
 from .spec import MYSTIC
+from .style import STYLE, prim_preset
+from . import motion as _motion
 
 # ===== 画布常量（自包含，不依赖其他引擎）=====
 SCALE = 4     # 逻辑坐标 → 输出像素（480×270 → 1920×1080 / 270×480 → 1080×1920）
-SS = 2        # 超采样倍率（抗锯齿）
+SS = SCALE    # 图层绘制倍率：必须 ≥ SCALE，否则 frame() 末尾的 resize 变成放大、超采样失效
 
 _FALLBACK_FONTS = [
     "/System/Library/Fonts/STHeiti Medium.ttc",
@@ -51,27 +54,8 @@ MW, MH = 480, 270
 
 # 布局参数：每个坐标走 L(key, 横屏默认值)，横屏零风险；竖屏注入覆盖值重排三段式
 # 三段式原则：关键词=顶部 / 人物=中部 / 字幕=底部，从根上消除元素重叠
-PORTRAIT = dict(
-    header_x=14, header_y=10, header_ul_end=104, header_ul_y=26, page_x_off=14, page_y=11,
-    bar_x=22, bar_y0=112, bar_y1=250,          # 竖屏能量条：左侧偏上，缩短
-    sub_size=13, sub_gap=19, sub_bottom=54,     # 字幕：底部留白更多
-    kw_x=None, kw_y=150, kw_size=26,            # 关键词：顶部中央（x=None=居中）
-    gather_funnel_y=86, gather_person_cy=300, gather_person_scale=1.55, gather_kw_y=150, gather_kw_size=24,
-    cont_wave_y=120, cont_rain_y0=126, cont_rain_h=90, cont_rain_spread=118,
-    cont_top=268, cont_bot=320, cont_cw=176, cont_kw_y=150, cont_kw_size=24,
-    pair_off=64, pair_cy=292,                   # 双人间距收窄（竖屏窄）
-    hook_kw_x=None, hook_kw_y=152, hook_kw_size=24,
-    merid_cy=280, merid_scale=1.6, merid_kw_y=152, merid_kw_size=24,
-    overflow_cy=272, overflow_scale=2.15, overflow_kw_y=150, overflow_kw_size=25,
-    person_asset="assets/meditator-front/person_alpha.png",  # 正面打坐线稿资产（vtracer）
-    container_asset="assets/container/container_alpha.png",   # 宽口浅碗容器线稿资产
-    tree_asset="assets/bloodline/bloodline_tree_alpha.png",  # 血脉之树
-    heart_asset="assets/bloodline/blood_heart_alpha.png",    # 心脏
-    funnel_asset="assets/funnel/funnel_alpha.png",            # 青铜漏斗线稿资产
-    flow_kw_y=152, flow_kw_size=24,
-    big_kw_size=38,
-    funnel_fw=56, funnel_sx=84,
-)
+# 数值源=mystic/style.json portrait_layout（风格档唯一真源），这里仅存键名防缺失回退
+PORTRAIT = dict(STYLE["portrait_layout"])
 LAYOUT = {}
 _BEAT_LAYOUT = {}  # 当前拍专属布局（配方 beat.layout 注入，优先级最高）
 def L(key, default):
@@ -97,25 +81,70 @@ RED_L = (255, 170, 160)
 CYAN = (120, 220, 255)
 INK = (245, 240, 228)
 
-# 霞鹜文楷（书法感，配修仙风）
-_FONT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts")
-_KAI = os.path.join(_FONT_DIR, "LXGWWenKai-Medium.ttf")
+# ---------- 素材渲染规范（源自 style.json asset_norms：全项目强制统一，禁止逐拍自定义）----------
+# 线宽：蒙版层基准 22px@1024（构建管线 _outline/线宽归一保证），画面线宽随素材显示尺寸等比缩放
+# 颜色：素材一律金色（GOLD）；GOLD_L 仅限星点/亮头等小面积高光；亮度/深浅由规范常量统一控制
+_NORMS = STYLE["asset_norms"]
+# 素材统一色：按名字解析到引擎色板常量（GOLD 等，保持引擎视觉不变）；
+# 也可直接给 RGB 数组做全局替换（换主题用）
+ASSET_COLOR = (tuple(_NORMS["color"]) if isinstance(_NORMS["color"], list)
+               else GOLD if _NORMS["color"] == "gold" else MYSTIC.get(_NORMS["color"], GOLD))
+ASSET_LINE_A = _NORMS["line_a"]                   # 线稿亮度倍率：不额外提亮（深浅一致）
+ASSET_GLOW_A = _NORMS["glow_a"]                   # 统一光晕强度
+ASSET_TINT_W = _NORMS["tint_w"]                   # 统一高光混白比例（略提亮的手法全库一致）
+ASSET_SLIM_DEFAULT = int(_NORMS["slim"])          # 全库统一目标线宽(px)：中轴骨架化
+
+# 霞鹜文楷 Medium：正文与大字关键词统一用文楷（同族最协调、笔画均匀锐利、辉光下不发糊）
+# 字体路径源自 style.json fonts 节；旧用的马善政毛笔书法已降为回退
+_FONT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "")
+_KAI = os.path.join(_FONT_DIR, STYLE["fonts"]["kai"])
+_BRUSH = os.path.join(_FONT_DIR, STYLE["fonts"]["brush_fallback"])
 _kai_cache = {}
 
 
 def _kai(size):
+    """小字正文用霞鹜文楷（小字号下最清晰锐利）；缺失回退书法体。"""
     key = size
     if key in _kai_cache:
         return _kai_cache[key]
     f = None
-    if os.path.exists(_KAI):
-        try:
-            f = ImageFont.truetype(_KAI, int(size * SS))
-        except OSError:
-            pass
+    for path in (_KAI, _BRUSH):
+        if os.path.exists(path):
+            try:
+                f = ImageFont.truetype(path, int(size * SS))
+                break
+            except OSError:
+                continue
     if f is None:
         f = _fallback_font(size)
     _kai_cache[key] = f
+    return f
+
+
+_brush_cache = {}
+
+
+def _brush_sane(text):
+    """文楷字库「·」(U+00B7) 齐全，无需替换；保留函数以兼容历史调用。"""
+    return text
+
+
+def _brush(size):
+    """关键词/大字字体：霞鹜文楷（与正文同族、最清晰协调）；缺失回退书法体。"""
+    key = size
+    if key in _brush_cache:
+        return _brush_cache[key]
+    f = None
+    for path in (_KAI, _BRUSH):
+        if os.path.exists(path):
+            try:
+                f = ImageFont.truetype(path, int(size * SS))
+                break
+            except OSError:
+                continue
+    if f is None:
+        f = _fallback_font(size)
+    _brush_cache[key] = f
     return f
 
 
@@ -125,8 +154,9 @@ def _mix(c1, c2, t):
 
 
 def ease(p):
-    p = max(0.0, min(1.0, p))
-    return 1 - (1 - p) ** 3
+    """缓动：委托给当前拍的动效预设（motion.py，Manim rate_functions 同源）。
+    配方用 layout: {"ease": "bounce_out"} 按拍选曲线，默认 ease_out_cubic（legacy 行为）。"""
+    return _motion.get(globals().get("_BEAT_RATE"))(p)
 
 
 def col(name, default=None):
@@ -165,15 +195,98 @@ def _bg():
         br = rnd.random()
         c = _mix((20, 18, 26), (150, 140, 130), br * 0.4)
         pd.ellipse((x - 0.6, y - 0.6, x + 0.6, y + 0.6), fill=c)
+    # 金光氛围：中央暖金光晕 + 确定性金色光尘（screen 叠加，璀璨不脏）
+    halo = Image.new("RGB", img.size, (0, 0, 0))
+    hd = ImageDraw.Draw(halo)
+    rnd2 = random.Random(20261206)
+    cx0, cy0 = MW * SS / 2, MH * SS * 0.40
+    hr = MW * SS * 0.72
+    hd.ellipse((cx0 - hr, cy0 - hr * 1.15, cx0 + hr, cy0 + hr * 1.15), fill=(26, 19, 9))
+    for _ in range(12):                      # 金色光尘斑（集中上半屏）
+        bx = rnd2.uniform(0.08, 0.92) * MW * SS
+        by = rnd2.uniform(0.06, 0.55) * MH * SS
+        br_ = rnd2.uniform(8, 26) * SS
+        b = rnd2.uniform(14, 34)
+        hd.ellipse((bx - br_, by - br_, bx + br_, by + br_), fill=(int(b * 1.5), int(b), int(b * 0.45)))
+    halo = halo.filter(ImageFilter.GaussianBlur(18 * SS))
+    img = ImageChops.screen(img, halo)
     return img
 
 
 # ---------- 发光绘制 ----------
-def _glow_text_layer(text, xy, font, color, glow=7):
-    layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+def _paste_bbox(dst, ly):
+    """RGBA 图层按内容 bbox 合成到 RGB 底图上。
+    动效图层大多只占画面一角，全帧 alpha_composite 是逐像素全图 C 循环（实测 34ms/帧），
+    bbox 裁剪后只处理内容区域；paste+mask 的直线混合与对不透明底的 alpha over 数学等价。"""
+    bb = ly.getbbox()
+    if bb is None:
+        return
+    region = ly.crop(bb)
+    dst.paste(region, bb[:2], region)
+
+
+def _scale_alpha(ly, k):
+    """图层整体 alpha 缩放（统一退场用）：k<1 时按比例压暗透明度，k>=1 原样返回。"""
+    if k >= 1.0:
+        return ly
+    ly.putalpha(ly.getchannel("A").point(lambda v: int(v * k)))
+    return ly
+
+
+def _blur_soft(img, radius):
+    """内容感知省算力模糊：只模糊 alpha 内容 bbox 周边（pad=3×radius）的区域，
+    大半径(r≥12)再降采样 4 倍、中半径(≥4 且区域大)降采样 2 倍。
+    实测：PIL 模糊耗时主要由图像尺寸决定（全帧 r=1.2 也要 40ms），
+    而动效图层大多只占画面一小角，裁剪后模糊耗时降为 1/10～1/50。"""
+    bbox = img.getbbox()
+    if bbox is None:
+        return img
+    w, h = img.size
+    pad = int(radius * 3) + 4
+    box = (max(0, bbox[0] - pad), max(0, bbox[1] - pad),
+           min(w, bbox[2] + pad), min(h, bbox[3] + pad))
+    region = img.crop(box)
+    area = region.width * region.height
+    k = 4 if radius >= 12 else (2 if radius >= 4 and area > 400_000 else 1)
+    if k > 1:
+        sw, sh = max(1, region.width // k), max(1, region.height // k)
+        region = region.resize((sw, sh), Image.BILINEAR).filter(
+            ImageFilter.GaussianBlur(radius / k)).resize((region.width, region.height), Image.BILINEAR)
+    else:
+        region = region.filter(ImageFilter.GaussianBlur(radius))
+    out = img.copy()
+    out.paste(region, (box[0], box[1]))
+    return out
+
+
+def _glow_text_layer(text, xy, font, color, glow=7, glow_a=0.9, canvas=None):
+    """辉光字层。canvas=(w,h) 像素画布（默认全画布）；xy 为画布内像素坐标。"""
+    W, H = canvas or (MW * SS, MH * SS)
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    d.text((int(xy[0] * SS), int(xy[1] * SS)), text, font=font, fill=color + (255,), anchor="mm")
+    a = int(255 * glow_a)
+    d.text((int(xy[0]), int(xy[1])), text, font=font, fill=color + (a,), anchor="mm")
     return layer.filter(ImageFilter.GaussianBlur(glow))
+
+
+def _gradient_text_layer(text, xy, font, top_c, bot_c, thick=0.8, canvas=None):
+    """渐变金正文：文字转蒙版后贴竖向渐变；同色加粗笔画（清晰饱满，无外描边）。
+    canvas=(w,h) 像素画布（默认全画布）；xy 为画布内像素坐标。"""
+    size = canvas or (MW * SS, MH * SS)
+    mask = Image.new("L", size, 0)
+    md = ImageDraw.Draw(mask)
+    md.text((int(xy[0]), int(xy[1])), text, font=font, fill=255, anchor="mm",
+            stroke_width=max(0, int(thick * SS)))     # 同色加粗，非异色描边
+    grad = Image.new("RGB", size)
+    gdraw = ImageDraw.Draw(grad)
+    h = size[1]
+    for yy in range(h):
+        t = yy / h
+        gdraw.line([(0, yy), (size[0], yy)],
+                   fill=tuple(int(top_c[i] * (1 - t) + bot_c[i] * t) for i in range(3)))
+    layer = Image.new("RGBA", size, (0, 0, 0, 0))
+    layer.paste(grad, (0, 0), mask)
+    return layer
 
 
 # ---------- 打坐人形（精致版）----------
@@ -196,6 +309,40 @@ def _bezier(p0, p1, p2, p3=None, n=20):
 _PERSON_MASK = {}
 
 
+_CHAR_MASK = {}
+
+
+def _char_mask(text):
+    """把汉字（竖排多字）渲染成 alpha 蒙版，供 gather 聚字等动效使用；带缓存。"""
+    if text in _CHAR_MASK:
+        return _CHAR_MASK[text]
+    f = _brush(200)
+    imgs = []
+    for ch in text:
+        bbox = f.getbbox(ch)
+        w = int(bbox[2] - bbox[0] + 8 * SS)
+        h = int(bbox[3] - bbox[1] + 8 * SS)
+        im = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(im).text((int(4 * SS - bbox[0]), int(4 * SS - bbox[1])), ch, font=f, fill=255)
+        imgs.append(im)
+    W = max(im.width for im in imgs)
+    H = sum(im.height for im in imgs) + int(6 * SS) * (len(imgs) - 1)
+    out = Image.new("L", (W, H), 0)
+    y = 0
+    for im in imgs:
+        out.paste(im, ((W - im.width) // 2, y))
+        y += im.height + int(6 * SS)
+    _CHAR_MASK[text] = out
+    return out
+
+
+def _beat_asset_mask():
+    """当拍聚形蒙版：优先 person_asset 文件，否则 person_text 实时字蒙版。"""
+    if L("person_text", ""):
+        return _char_mask(L("person_text", ""))
+    return _person_mask()
+
+
 def _person_mask():
     """加载人形 alpha 蒙版（未配置或文件缺失 → None 回退程序化人形）。"""
     rel = L("person_asset", "")
@@ -211,25 +358,79 @@ def _person_mask():
     return _PERSON_MASK[key]
 
 
+def _taiji_draw(line, glow, cx, cy, scale, color, p=1.0):
+    """程序化标准太极线稿：正圆 + 竖分 S 弧 + 双鱼眼，发丝线规格。
+    替换骨架化素材（消除圆环毛刺与残缺鱼眼），入场沿用自顶向下描摹式显现。"""
+    th = int(93 * scale * SS)
+    box = th + 4 * SS
+    lay = Image.new("RGBA", (box, box), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    c = box / 2
+    R = th / 2
+    lw = max(1, int(1.6 * SS))
+    col = _mix(color, (255, 255, 255), ASSET_TINT_W) + (int(255 * ASSET_LINE_A),)
+    d.ellipse((c - R, c - R, c + R, c + R), outline=col, width=lw)          # 外圆
+    d.arc((c - R / 2, c - R, c + R / 2, c), 90, 270, fill=col, width=lw)    # S 弧上半（左凸）
+    d.arc((c - R / 2, c, c + R / 2, c + R), 270, 90, fill=col, width=lw)    # S 弧下半（右凸）
+    d.ellipse((c - lw / 2, c - lw / 2, c + lw / 2, c + lw / 2), fill=col)   # 补 S 弧中心衔接
+    er = R * 0.16
+    for ey in (c - R / 2, c + R / 2):                                       # 双鱼眼
+        d.ellipse((c - er, ey - er, c + er, ey + er), outline=col, width=lw)
+    if p < 1.0:
+        lay = lay.crop((0, 0, box, max(2, int(box * ease(p)))))
+    px = int(cx * SS - box / 2)
+    py = int((cy + 37 * scale) * SS) - th
+    line.alpha_composite(lay, (px, py))
+    g = Image.new("RGBA", lay.size, color + (0,))
+    g.putalpha(lay.split()[3].point(lambda v: int(v * ASSET_GLOW_A)))
+    gb = g.filter(ImageFilter.GaussianBlur(2 * SS))    # 光晕外渗：线稿自带发光
+    glow.alpha_composite(gb, (px, py))
+    glow.alpha_composite(g, (px, py))
+
+
+_RESIZE_CACHE = {}
+
+
+def _mask_resized(m, w, h):
+    """蒙版 LANCZOS 缩放缓存：同一拍内尺寸不变，逐帧 resize 是纯重复开销。"""
+    key = (id(m), w, h)
+    hit = _RESIZE_CACHE.get(key)
+    if hit is None:
+        hit = m.resize((w, h), Image.LANCZOS)
+        if len(_RESIZE_CACHE) > 96:                 # 防膨胀：跨拍后旧尺寸淘汰
+            _RESIZE_CACHE.clear()
+        _RESIZE_CACHE[key] = hit
+    return hit
+
+
 def _paste_person_asset(line, glow, cx, cy, scale, color, p=1.0):
     """人形资产按 scale 染色贴入 line/glow 两层；p<1 自顶向下描摹式显现。
 
     与程序化人形垂直对齐：头顶约 cy-56*s，盘腿底 cy+37*s（总高约 93*s）。"""
-    mask = _person_mask()
+    rel = L("person_asset", "")
+    if not L("person_text", "") and "taiji" in rel:      # 太极走程序化几何（聚字拍除外）
+        _taiji_draw(line, glow, cx, cy, scale, color, p)
+        return
+    mask = _beat_asset_mask()
     if mask is None:
         return
     target_h = max(8, int(93 * scale * SS))
     w = max(8, int(mask.width * target_h / mask.height))
-    m = mask.resize((w, target_h), Image.LANCZOS)
+    m = _mask_resized(mask, w, target_h)
+    slim = int(L("asset_slim", 0))                # 目标线宽(px)：中轴骨架化（0=不瘦身；风格档 prim_layouts 按原语给默认）
+    if slim >= 3:
+        m = _slim_thin(m, L("person_asset", "") or "char:" + L("person_text", ""), slim)
     if p < 1.0:
         m = m.crop((0, 0, w, max(2, int(target_h * ease(p)))))
     px = int(cx * SS - w / 2)
     py = int((cy + 37 * scale) * SS) - target_h
-    tint = Image.new("RGBA", m.size, _mix(color, (255, 255, 255), 0.18) + (0,))
-    tint.putalpha(m.point(lambda v: min(255, int(v * 1.2))))
+    tint = Image.new("RGBA", m.size, _mix(color, (255, 255, 255), ASSET_TINT_W) + (0,))
+    tint.putalpha(m.point(lambda v: min(255, int(v * ASSET_LINE_A))))
     line.alpha_composite(tint, (px, py))
     g = Image.new("RGBA", m.size, color + (0,))
-    g.putalpha(m.point(lambda v: int(v * 0.8)))
+    g.putalpha(m.point(lambda v: int(v * ASSET_GLOW_A)))
+    gb = g.filter(ImageFilter.GaussianBlur(2 * SS))   # 光晕外渗：线稿自带发光
+    glow.alpha_composite(gb, (px, py))
     glow.alpha_composite(g, (px, py))
 
 
@@ -247,11 +448,72 @@ def _asset_mask(rel):
     return _PERSON_MASK[key]
 
 
-def _paste_mask(line, glow, mask, rect, color, line_a=1.2, glow_a=0.7, fit="rect", anchor_y="top"):
+_SLIM_CACHE = {}
+
+
+def _slim_thin(m, path_key, target_px):
+    """粗笔画线稿 → 均匀细线（中轴骨架 + 圆盘膨胀），保留原细部与圆点核心。
+    逐帧调用，结果按（素材路径, 尺寸, 目标线宽）缓存，只算一次。"""
+    key = (path_key, m.size, target_px)
+    hit = _SLIM_CACHE.get(key)
+    if hit is not None:
+        return hit
+    import numpy as np
+    from scipy import ndimage
+    from skimage.morphology import medial_axis
+    a = np.array(m) > 100
+    if a.sum() == 0 or a.sum() == a.size:
+        _SLIM_CACHE[key] = m
+        return m
+    try:
+        import numpy as np_
+        lab, n = ndimage.label(a)
+        sizes = ndimage.sum(a, lab, range(1, n + 1)) if n else []
+        # 实心圆点识别（太极鱼眼等）：独立小实心块，按比例缩成小圆点保留
+        dot_keep = np_.zeros_like(a)
+        line_a = a.copy()
+        if n:
+            for i in range(1, n + 1):
+                sl = ndimage.find_objects(lab)[i - 1]
+                bh, bw = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+                if sizes[i - 1] < 800 and sizes[i - 1] / max(1, bh * bw) > 0.55:
+                    comp = lab == i
+                    dot_keep |= comp
+                    line_a &= ~comp
+        if dot_keep.any():
+            edt_dot = ndimage.distance_transform_edt(dot_keep)
+            D = min(12.0, max(7.0, 0.4 * 2 * float(edt_dot.max())))
+            dot_keep &= edt_dot >= D / 2 - 1
+        sk, _ = medial_axis(line_a, return_distance=True)
+        # 剪毛刺：迭代删除只有一个邻居的骨架端点（长≤10px 的短刺）
+        K = np_.ones((3, 3), np_.uint8)
+        K[1, 1] = 0
+        skw = sk.astype(np_.uint8)
+        for _ in range(10):
+            nb = ndimage.convolve(skw, K, mode="constant", cval=0)
+            ends = skw.astype(bool) & (nb <= 1)
+            if not ends.any():
+                break
+            skw[ends] = 0
+        dmap = ndimage.distance_transform_edt(skw == 0)
+        keep = (dmap <= target_px / 2.0) | dot_keep
+        out = Image.fromarray((keep * 255).astype("uint8"))
+    except Exception:
+        out = m                                     # 骨架化失败 → 原样回退
+    _SLIM_CACHE[key] = out
+    return out
+
+
+def _paste_mask(line, glow, mask, rect, color=None, line_a=None, glow_a=None, fit="rect", anchor_y="top", slim=0, slim_key=""):
     """把 alpha 蒙版拉伸到 rect（MW/MH 逻辑坐标）并染色，贴入 line/glow 两层。
+    颜色/亮度/光晕默认走素材渲染规范（ASSET_*）；glow 传 None 表示无光晕层。
+    slim>0：MinFilter 侵蚀减细笔画（设备像素，9≈两侧各减 4px），与发丝线统一。
 
     fit="width"：只取 rect 宽度，高度按蒙版原始比例换算（不压扁）；
     anchor_y 决定 top 对齐 rect 上沿还是 bottom 对齐 rect 下沿。"""
+    color = ASSET_COLOR if color is None else color
+    line_a = ASSET_LINE_A if line_a is None else line_a
+    glow_a = ASSET_GLOW_A if glow_a is None else glow_a
     x0, y0, x1, y1 = rect
     w = max(8, int((x1 - x0) * SS))
     if fit == "width":
@@ -263,22 +525,27 @@ def _paste_mask(line, glow, mask, rect, color, line_a=1.2, glow_a=0.7, fit="rect
     else:
         h = max(8, int((y1 - y0) * SS))
         py = int(y0 * SS)
-    m = mask.resize((w, h), Image.LANCZOS)
+    m = _mask_resized(mask, w, h)
+    if slim >= 3:
+        m = _slim_thin(m, slim_key, slim)           # 笔画瘦身成均匀细线，与全局发丝线协调
     px = int(x0 * SS)
-    tint = Image.new("RGBA", m.size, _mix(color, (255, 255, 255), 0.18) + (0,))
+    tint = Image.new("RGBA", m.size, _mix(color, (255, 255, 255), ASSET_TINT_W) + (0,))
     tint.putalpha(m.point(lambda v: min(255, int(v * line_a))))
     line.alpha_composite(tint, (px, py))
     if glow is not None:
         g = Image.new("RGBA", m.size, color + (0,))
         g.putalpha(m.point(lambda v: int(v * glow_a)))
+        gb = g.filter(ImageFilter.GaussianBlur(2 * SS))   # 光晕外渗：线稿自带发光
+        glow.alpha_composite(gb, (px, py))
         glow.alpha_composite(g, (px, py))
 
 
-def _person_layers(cx, cy, scale, color, core_color, core=0.5, p=1.0, meridian=False, corrupt=False):
-    """打坐人形：优先矢量资产（正面线稿运行时染色+发光），否则回退程序化侧面人形。"""
+def _person_layers(cx, cy, scale, color, core_color, core=0.5, p=1.0, meridian=False, corrupt=False, decor=True):
+    """打坐人形：优先矢量资产（正面线稿运行时染色+发光），否则回退程序化侧面人形。
+    decor=False：跳过脊柱线与运池核装饰（太极/莲花等道家资产不需要人体装置感）。"""
     line = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
     glow = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
-    use_asset = _person_mask() is not None
+    use_asset = _beat_asset_mask() is not None
     if use_asset:
         _paste_person_asset(line, glow, cx, cy, scale, color, p)
     ld, gd = ImageDraw.Draw(line), ImageDraw.Draw(glow)
@@ -323,19 +590,21 @@ def _person_layers(cx, cy, scale, color, core_color, core=0.5, p=1.0, meridian=F
             gd.ellipse(epx, fill=c + (150,))
 
         # ---- 脊柱能量线 ----
-    L(_bezier((cx, cy - 29 * s), (cx + 1 * s, cy - 10 * s), (cx - 1 * s, cy + 10 * s), (cx, cy + 20 * s), 16), c, 0.8)
+    # ---- 脊柱能量线 / 气运核：人体装置感装饰，道家资产模式下跳过 ----
+    if decor:
+        L(_bezier((cx, cy - 29 * s), (cx + 1 * s, cy - 10 * s), (cx - 1 * s, cy + 10 * s), (cx, cy + 20 * s), 16), c, 0.8)
 
-    # ---- 气运核 / 运池（发光椭圆 + 高光 + 中竖线）----
-    r = (5 + 9 * core) * s
-    cyc = cy - 6 * s
-    for k in range(5, 0, -1):
-        gd.ellipse((int((cx - r * (1 + k * 0.35)) * SS), int((cyc - r * 1.15 * (1 + k * 0.35)) * SS),
-                    int((cx + r * (1 + k * 0.35)) * SS), int((cyc + r * 1.15 * (1 + k * 0.35)) * SS)),
-                   fill=core_color + (int(60 / k),))
-    ld.ellipse((int((cx - r) * SS), int((cyc - r * 1.15) * SS), int((cx + r) * SS), int((cyc + r * 1.15) * SS)),
-               fill=core_color + (235,), outline=GOLD_L + (255,), width=max(1, int(SS)))
-    ld.ellipse((int((cx - r * 0.36) * SS), int((cyc - r * 0.8) * SS), int((cx - r * 0.05) * SS), int((cyc + r * 0.3) * SS)), fill=(255, 255, 255, 95))
-    ld.line([(int(cx * SS), int((cyc - r * 0.95) * SS)), (int(cx * SS), int((cyc + r * 0.95) * SS))], fill=(255, 255, 255, 220), width=max(1, int(SS)))
+        # ---- 气运核 / 运池（发光椭圆 + 高光 + 中竖线）----
+        r = (5 + 9 * core) * s
+        cyc = cy - 6 * s
+        for k in range(5, 0, -1):
+            gd.ellipse((int((cx - r * (1 + k * 0.35)) * SS), int((cyc - r * 1.15 * (1 + k * 0.35)) * SS),
+                        int((cx + r * (1 + k * 0.35)) * SS), int((cyc + r * 1.15 * (1 + k * 0.35)) * SS)),
+                       fill=core_color + (int(60 / k),))
+        ld.ellipse((int((cx - r) * SS), int((cyc - r * 1.15) * SS), int((cx + r) * SS), int((cyc + r * 1.15) * SS)),
+                   fill=core_color + (235,), outline=GOLD_L + (255,), width=max(1, int(SS)))
+        ld.ellipse((int((cx - r * 0.36) * SS), int((cyc - r * 0.8) * SS), int((cx - r * 0.05) * SS), int((cyc + r * 0.3) * SS)), fill=(255, 255, 255, 95))
+        ld.line([(int(cx * SS), int((cyc - r * 0.95) * SS)), (int(cx * SS), int((cyc + r * 0.95) * SS))], fill=(255, 255, 255, 220), width=max(1, int(SS)))
 
     if not use_asset:
         # ---- 盘腿 / 莲花座 ----
@@ -360,16 +629,7 @@ def _person_layers(cx, cy, scale, color, core_color, core=0.5, p=1.0, meridian=F
                 bx, by = br[int(f * len(br))]
                 ld.ellipse([int((bx - 1.8) * SS), int((by - 1.8) * SS), int((bx + 1.8) * SS), int((by + 1.8) * SS)], fill=mc + (255,))
 
-    # ---- 漂浮符文（原片：圆圈带横线）----
-    rnd = random.Random(int(cx * 10 + cy))
-    for i in range(4):
-        ang = rnd.uniform(0, 2 * math.pi)
-        rad = (30 + rnd.random() * 20) * s
-        rx, ry = cx + math.cos(ang) * rad, cy - 10 * s + math.sin(ang) * rad * 0.7
-        rr, rc = 3.5 * s, _mix(c, (255, 255, 255), 0.4)
-        gd.ellipse((int((rx - rr) * SS), int((ry - rr) * SS), int((rx + rr) * SS), int((ry + rr) * SS)), outline=c + (140,), width=max(2, int(1.5 * SS)))
-        ld.ellipse((int((rx - rr) * SS), int((ry - rr) * SS), int((rx + rr) * SS), int((ry + rr) * SS)), outline=rc + (200,), width=max(1, int(SS)))
-        ld.line([(int((rx - rr) * SS), int(ry * SS)), (int((rx + rr) * SS), int(ry * SS))], fill=rc + (180,), width=max(1, int(SS)))
+    # ---- 漂浮符文（原片：圆圈带横线）——已按用户要求移除，太极/莲花等资产保持纯净 ----
 
     glow = glow.filter(ImageFilter.GaussianBlur(7))
     return line, glow
@@ -385,7 +645,7 @@ def _bowl_profile(mask, x0, x1, y_bot, H):
 
     mask 顶行=碗口、底行=碗底。返回 (ys, lefts, rights) 等长数组，
     ys 升序（碗口→碗底）。结果按 mask+几何缓存。"""
-    key = (mask.size, round(x1 - x0), round(y_bot), round(H, 2))
+    key = (mask.size, round(x0), round(x1), round(y_bot), round(H, 2))
     if key in _BOWL_PROFILE:
         return _BOWL_PROFILE[key]
     mw, mh = mask.size
@@ -431,9 +691,9 @@ def _funnel_rain(layers, cx, top_y, p, seed, color=GOLD, density=44):
     fall_y = L("funnel_fall_y", top_y + 46) # 粒子落定深度
     fm = _asset_mask(L("funnel_asset", ""))
     if fm is not None:
-        # 漏斗资产：按原始比例贴图（不压扁），宽口顶对齐 rim_y
-        _paste_mask(line, glow, fm, (cx - fw, rim_y, cx + fw, tip_y + 18), color,
-                    glow_a=0.55, fit="width", anchor_y="top")
+        # 漏斗资产：贴进漏斗区域矩形（宽扁云气带，不遮下方文字），宽口顶对齐 rim_y
+        _paste_mask(line, glow, fm, (cx - fw, rim_y, cx + fw, tip_y + 18),
+                    fit="rect", anchor_y="top")
     else:
         funnel = [(cx - fw, rim_y), (cx + fw, rim_y), (cx + 14, tip_y), (cx - 14, tip_y)]
         pxy = [(int(x * SS), int(y * SS)) for x, y in funnel + [funnel[0]]]
@@ -472,9 +732,14 @@ def _funnel_rain(layers, cx, top_y, p, seed, color=GOLD, density=44):
         if rim_y < y < tip_y:               # 锥内粒子贴壁微光
             gd.ellipse((int(x * SS) - 2 * SS, int(y * SS) - 2 * SS, int(x * SS) + 2 * SS, int(y * SS) + 2 * SS), fill=color + (70,))
     layers.append(line)
-    layers.append(glow.filter(ImageFilter.GaussianBlur(4)))
+    layers.append(glow.filter(ImageFilter.GaussianBlur(6)))
 
 
+# ---------- 发光光束 ----------
+# ---------- 爆点 ----------
+# ---------- UI 组件 ----------
+# ---------- 原语 ----------
+# ---------- 仪器线稿（armillary）：浑天仪 / 风水罗盘，替代粒子雨 ----------
 # ---------- 发光光束 ----------
 def _smooth_path(pts, steps=10):
     """Catmull-Rom 样条把折线控制点平滑成连续曲线（消除硬拐角）。"""
@@ -507,7 +772,7 @@ def _beam(layers, pts, p, seed, color=VIOLET, density=28, dots=True):
     n = max(2, int(len(pts) * ease(p)))
     draw_pts = [(int(x * SS), int(y * SS)) for x, y in pts[:n]]
     if len(draw_pts) >= 2:
-        gd.line(draw_pts, fill=color + (110,), width=5 * SS)
+        gd.line(draw_pts, fill=color + (110,), width=3 * SS)
         ld.line(draw_pts, fill=_mix(color, (255, 255, 255), 0.3) + (235,), width=max(1, int(1.5 * SS)))
     if dots and p > 0.2:
         rnd = random.Random(seed)
@@ -541,15 +806,17 @@ def _burst(layers, cx, cy, p, seed, color=VIOLET):
     ld, gd = ImageDraw.Draw(line), ImageDraw.Draw(glow)
     rnd = random.Random(seed)
     e = ease(p)
+    tail = 1.0 - min(1.0, max(0.0, (p - 0.55) / 0.45))   # 拍尾淡出，不再瞬间消失
     r = 4 + 14 * math.sin(p * math.pi)
-    gd.ellipse((int((cx - r) * SS), int((cy - r) * SS), int((cx + r) * SS), int((cy + r) * SS)), fill=color + (160,))
+    gd.ellipse((int((cx - r) * SS), int((cy - r) * SS), int((cx + r) * SS), int((cy + r) * SS)),
+               fill=color + (int(160 * tail),))
     for i in range(44):
         ang = rnd.uniform(0, 2 * math.pi)
         dist = (8 + rnd.random() * 46) * e
         x, y = cx + math.cos(ang) * dist, cy + math.sin(ang) * dist
         cc = _mix(color, GOLD_L, rnd.random() * 0.5)
         ld.line([(int(x * SS), int(y * SS)), (int((x + math.cos(ang) * 4) * SS), int((y + math.sin(ang) * 4) * SS))],
-                fill=cc + (220,), width=max(1, SS))
+                fill=cc + (int(220 * tail),), width=max(1, SS))
     layers.append(line)
     layers.append(glow.filter(ImageFilter.GaussianBlur(5)))
 
@@ -559,7 +826,7 @@ def _ui_header(layers, spec, idx, total):
     layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     hx, hy = L("header_x", 12), L("header_y", 8)
-    d.text((int(hx * SS), int(hy * SS)), spec.header, font=_kai(10), fill=GOLD + (225,))
+    d.text((int(hx * SS), int(hy * SS)), _brush_sane(spec.header), font=_kai(10), fill=GOLD + (225,))
     d.line([(int(hx * SS), int((hy + 15) * SS)), (int(L("header_ul_end", 90) * SS), int((hy + 15) * SS))],
            fill=GOLD + (170,), width=max(1, SS))
     if total:
@@ -568,15 +835,15 @@ def _ui_header(layers, spec, idx, total):
     layers.append(layer)
 
 
-def _ui_energy_bar(layers, value, label="气运"):
-    """右侧流光柱：竖排金字 + 细渐变光条 + 顶部光珠（替代旧卡尺）。"""
+def _ui_energy_bar(layers, value, label=""):
+    """流光柱：细渐变光条 + 顶部光珠。标签默认不显示（反馈：文字标签与主体脱节显乱）。"""
     layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
     glow = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
     d, gd = ImageDraw.Draw(layer), ImageDraw.Draw(glow)
     x = L("bar_x", MW - 18)
     y0, y1 = L("bar_y0", 96), L("bar_y1", 210)
-    # 竖排金色小字
-    for i, ch in enumerate(label):
+    # 竖排金色小字（仅显式传入 label 时绘制）
+    for i, ch in enumerate(_brush_sane(label) if label else []):
         d.text((int(x * SS), int((y0 - 18 + i * 13) * SS)), ch, font=_kai(9),
                fill=GOLD + (215,), anchor="mm")
     # 轨道暗线
@@ -601,46 +868,137 @@ def _ui_energy_bar(layers, value, label="气运"):
     r = 1.6
     d.ellipse((int((x - r) * SS), int((top - r) * SS), int((x + r) * SS), int((top + r) * SS)), fill=GOLD_L + (240,))
     gd.ellipse((int((x - 3) * SS), int((top - 3) * SS), int((x + 3) * SS), int((top + 3) * SS)), fill=GOLD + (130,))
-    layers.append(glow.filter(ImageFilter.GaussianBlur(3)))
+    layers.append(_blur_soft(glow, 3))
     layers.append(layer)
 
 
-def _ui_keyword(layers, text, color=GOLD, x=None, y=None, size=22, pulse=0.0):
+def _ui_keyword(layers, text, color=GOLD, x=None, y=None, size=22, pulse=0.0, scale=1.0, alpha=1.0):
     if not text:
         return
-    # 防溢出：长文本按画布宽自适应缩字号（竖屏 270 宽尤其需要，避免金句被裁）
+    text = _brush_sane(text)
+    # 防溢出：毛笔字实际字宽用 getlength 实测（比字数估算准），超宽自动缩字号
+    size = int(size)
+    font = _brush(size)
     max_w = MW * 0.88
-    est_w = len(text) * size * 1.02          # 中文字宽≈字号，留 2% 余量
-    if est_w > max_w:
-        size = max(12, int(max_w / (len(text) * 1.02)))
-    # 竖屏：x=L("kw_x")=None 时居中；横屏默认右上 MW-84
+    real_w = font.getlength(text) / SS          # 逻辑像素宽
+    if real_w > max_w:
+        size = max(12, int(size * max_w / real_w))
+        font = _brush(size)
+        real_w = font.getlength(text) / SS
+    # 竖屏：未指定 kw_x 时居中；横屏默认右上 MW-84；显式 None/数字分别强制居中/定位
     if x is None:
-        x = MW / 2 if L("kw_x", "default") is None else L("kw_x", MW - 84)
+        kw_x = L("kw_x", "default")
+        if kw_x is None or isinstance(kw_x, (int, float)):
+            x = kw_x if kw_x is not None else MW / 2
+        else:
+            x = MW / 2 if MW <= MH else MW - 84
     if y is None:
-        y = L("kw_y", 66)
+        y = L("kw_y", 68)
     beat_boost = globals().get("_BEAT_PULSE", 0.0)
-    layers.append(_glow_text_layer(text, (x, y), _kai(size), color, glow=7 + 4 * beat_boost))
-    layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    bright = _mix(color, (255, 255, 255), 0.2 + 0.25 * pulse + 0.2 * beat_boost)
-    d.text((int(x * SS), int(y * SS)), text, font=_kai(size), fill=bright + (255,), anchor="mm")
-    layers.append(layer)
+    # 自动入场（Remotion spring 启发）：调用方未显式指定 alpha/scale 时，
+    # 按拍内局部时间给 0.4s 弹性缩放入场 + 0.3s 淡入，消除切镜瞬间的硬蹦。
+    # _p_keyword 等自带入场的调用方会显式传 alpha/scale，不受影响。
+    local = globals().get("_BEAT_LOCAL")
+    if local is not None and alpha >= 1.0 and scale == 1.0:
+        ent = _motion.get("spring")(min(1.0, local / 0.4))
+        alpha = min(1.0, local / 0.3)
+        scale = 0.93 + 0.07 * ent
+    # 文字在独立小画布上渲染（辉光模糊只算小图，快且不糊全画面），再贴回全画布。
+    # 入场缩放绕小画布中心（=字心）进行，避免全画布缩放导致文字漂移。
+    tw = int((real_w + 60) * SS)
+    th = int(size * 2.8 * SS)
+    tc = (tw // 2, th // 2)                  # 字心 = 小画布中心
+    stack = [
+        _glow_text_layer(text, tc, font, color, glow=9 + 4 * beat_boost, glow_a=0.22, canvas=(tw, th)),
+        _glow_text_layer(text, tc, font, _mix(color, (255, 230, 160), 0.4), glow=4 + 2 * beat_boost, glow_a=0.42, canvas=(tw, th)),
+        _gradient_text_layer(text, tc, font, _mix(color, (255, 244, 214), 0.55 + 0.15 * pulse),
+                             _mix(color, (120, 78, 20), 0.35), thick=0, canvas=(tw, th)),
+    ]
+    flat = stack[0]
+    for l in stack[1:]:
+        flat = Image.alpha_composite(flat, l)
+    if alpha < 1.0:
+        flat.putalpha(flat.getchannel("A").point(lambda v: int(v * alpha)))
+    if scale != 1.0:
+        fw, fh = max(1, int(tw * scale)), max(1, int(th * scale))
+        flat = flat.resize((fw, fh), Image.LANCZOS)
+    canvas = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    canvas.paste(flat, (int(x * SS - flat.width / 2), int(y * SS - flat.height / 2)), flat)
+    layers.append(canvas)
 
 
-def _ui_subtitle(layers, caption):
+def _ui_side_text(layers, e=1.0):
+    """右侧竖排原文（古籍题款风）：所有拍通用，layout.side_text 启用。
+    逐字浮现 + 整体上浮入场。"""
+    side = L("side_text", "")
+    if not side:
+        return
+    ly = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(ly)
+    sx = L("side_x", MW - 30)
+    sy0 = L("side_y0", 84)
+    drift = (1 - e) * 8                      # 入场上浮
+    for i, ch in enumerate(side):
+        a = int(205 * max(0.0, min(1.0, e * 2.0 - i * 0.07)))
+        if a <= 0:
+            continue
+        sd.text((int(sx * SS), int((sy0 + i * 15 - drift) * SS)), ch, font=_kai(10),
+                fill=GOLD_L + (a,), anchor="mm")
+    sd.line([(int((sx - 9) * SS), int((sy0 - 8 - drift) * SS)),
+             (int((sx - 9) * SS), int((sy0 + len(side) * 15 - drift) * SS))],
+            fill=GOLD + (int(115 * e),), width=max(1, SS))
+    layers.append(ly)
+
+
+def _ui_seal(layers, e, sx, sy, char="道", size=15):
+    """朱红印章（题款落章）：圆角方章 + 白字，落章式入场（快速盖章 + 微缩定）。"""
+    if e <= 0:
+        return
+    a = int(235 * min(1.0, e * 1.4))
+    s_sz = size * (1 + 0.22 * (1 - min(1.0, e)))   # 盖章瞬间略大再收缩
+    half = s_sz / 2
+    ly = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ly)
+    x0, y0 = int((sx - half) * SS), int((sy - half) * SS)
+    x1, y1 = int((sx + half) * SS), int((sy + half) * SS)
+    d.rounded_rectangle((x0, y0, x1, y1), radius=int(2.5 * SS), fill=(168, 32, 32, a))
+    d.rounded_rectangle((x0 + SS, y0 + SS, x1 - SS, y1 - SS), radius=int(1.8 * SS),
+                        outline=(240, 225, 210, min(255, a + 20)), width=max(1, SS // 2))
+    d.text((int(sx * SS), int(sy * SS)), _brush_sane(char), font=_brush(size * 0.78),
+           fill=(246, 238, 226, min(255, a + 15)), anchor="mm")
+    layers.append(ly)
+
+
+def _ui_subtitle(layers, caption, enter=1.0, exit_=1.0):
+    """底部字幕。enter/exit∈[0,1]：拍首淡入、拍尾淡出（消除切镜硬切突现）。
+    enter<1 时字幕从下方 3px 滑入就位（位移+透明度组合，Remotion stagger 启发）。"""
     if not caption:
+        return
+    a = min(enter, exit_)
+    if a <= 0.01:
         return
     lines = caption.split("\n")
     layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     f = _kai(L("sub_size", 12))
     gap = L("sub_gap", 16)
-    y0 = MH - L("sub_bottom", 34) - (len(lines) - 1) * gap
+    y0 = MH - L("sub_bottom", 92) - (len(lines) - 1) * gap   # 三行字幕整体收进金框内（框底 MH-72）
+    y_off = 3.0 * (1.0 - enter)
+    local = globals().get("_BEAT_LOCAL")                     # 逐行 stagger：释义行比原文行晚 0.12s 淡入
     for i, ln in enumerate(lines):
-        x, y = MW / 2, y0 + i * gap
-        d.text((int(x * SS), int(y * SS)), ln, font=f, fill=(4, 4, 8, 210), anchor="mm",
-               stroke_width=int(3 * SS), stroke_fill=(4, 4, 8, 230))
-        d.text((int(x * SS), int(y * SS)), ln, font=f, fill=INK + (245,), anchor="mm")
+        x, y = MW / 2, y0 + i * gap + y_off
+        la = a
+        if local is not None and local < 1.2:
+            la *= min(1.0, max(0.0, (local - i * 0.12) / 0.35))
+        # § 前缀 = 原文句（金色），其余 = 释义句（乳白）：每帧「一句原文+一句解释」配对呈现
+        orig = ln.startswith("\u00a7")
+        if orig:
+            ln = ln[1:]
+        ln = _brush_sane(ln)
+        _sub = STYLE["subtitle"]
+        col_ln = tuple(_sub["original_color"]) if orig else tuple(_sub["gloss_color"])
+        # 单层浅色字，无描边无加粗：深色底上最清晰（旧的双层深色描边导致发糊）
+        d.text((int(x * SS), int(y * SS)), ln, font=f, fill=col_ln + (int(245 * la),), anchor="mm")
     layers.append(layer)
 
 
@@ -648,8 +1006,10 @@ def _ui_wave_divider(layers, y, seed):
     layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     rnd = random.Random(seed)
+    # 避让两侧 HUD：左让开能量条（x<34）、右让开题款列（x>MW-46），分隔线不压 UI
+    x0, x1 = (34 if MW <= MH else 0), (MW - 46 if MW <= MH else MW)
     pts = []
-    for x in range(0, MW + 1, 8):
+    for x in range(int(x0), int(x1) + 1, 8):
         yy = y + math.sin(x * 0.08 + rnd.random() * 0.1) * 3
         pts.append((int(x * SS), int(yy * SS)))
     d.line(pts, fill=GOLD + (105,), width=max(1, SS))
@@ -657,106 +1017,206 @@ def _ui_wave_divider(layers, y, seed):
 
 
 # ---------- 原语 ----------
+def _center_halo(layers, cx, cy, r, e, color=None):
+    """中心舞台光晕：主体背后的呼吸金光垫层（全片中心动画统一的光效语言）。
+    e∈[0,1] 控制亮度入场，r 为主体视觉半径（晕圈扩到 1.5r）。"""
+    color = color or GOLD
+    h = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(h)
+    # 轻微呼吸：统一动效语言（motion.breathe，基准频率 style.json motion.breathe_hz）
+    _local_h = globals().get("_BEAT_LOCAL") or 0.0
+    breathe = _motion.breathe(_local_h, amp=0.05)
+    steps = 6
+    for i in range(steps, 0, -1):
+        f = i / steps                                    # 1=最外圈
+        rr = r * (1.5 - 0.5 * f) * breathe
+        a = int((6 + 26 * (1 - f)) * e)
+        hd.ellipse((int((cx - rr) * SS), int((cy - rr) * SS),
+                    int((cx + rr) * SS), int((cy + rr) * SS)), fill=color + (a,))
+    layers.append(_blur_soft(h, 5 * SS))
+
+
+def _fx_starfield(layers, beat, p):
+    """星空底纹（3D 拍统一母题）：确定性星点 + 缓慢漂移 + 呼吸闪烁（motion 统一频率）。"""
+    import numpy as np
+    _local = globals().get("_BEAT_LOCAL") or 0.0
+    ly = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ly)
+    rng = np.random.default_rng(beat.seed * 7 + 11)
+    n = 150
+    xs = rng.random(n) * MW
+    ys = rng.random(n) * (MH - 150) + 42          # 避开页眉与字幕区
+    tw = rng.random(n)                            # 亮度相位（兼作漂移速度差）
+    drift = _local * 2.2
+    for i in range(n):
+        xx = (xs[i] + drift * (0.4 + 0.6 * tw[i])) % MW
+        a = int((30 + 66 * tw[i]) * (0.55 + 0.45 * math.sin(2 * math.pi * 0.5 * _local + tw[i] * 6.28)))
+        if a <= 6:
+            continue
+        s = 1 if tw[i] < 0.82 else 2
+        col = GOLD_L if tw[i] > 0.9 else GOLD
+        d.ellipse((int(xx * SS) - s * SS, int(ys[i] * SS) - s * SS,
+                   int(xx * SS) + s * SS, int(ys[i] * SS) + s * SS), fill=col + (min(200, a),))
+    layers.append(ly)
+
+
 def _p_gather(layers, beat, p):
+    """星核动效（3D 粒子）：深空粒子汇聚成自转天体，按同类出现序号轮换三变体：
+    星核球体 / 倾斜星环 / 双星互绕。替换旧聚字线稿动效（用户反馈：不要都写字，
+    线条动效要科技感；多方比较后选 numpy 点云 + 透视投影，见 effects3d.py）。"""
+    import numpy as np
+    from . import effects3d as fx3d
     cx = MW / 2
-    _funnel_rain(layers, cx, L("gather_funnel_y", 60), p, beat.seed)
-    pcy = L("gather_person_cy", 150)
-    line, glow = _person_layers(cx, pcy, L("gather_person_scale", 1.2), GOLD, GOLD, core=0.3 + 0.3 * ease(p), p=p)
-    layers += [glow, line]
-    _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=MW / 2, y=L("gather_kw_y", 108),
-                size=L("gather_kw_size", 19), pulse=p)
+    pcy = L("gather_person_cy", 205)
+    _center_halo(layers, cx, pcy, 95, ease(p))
+    _fx_starfield(layers, beat, p)
+    _local = globals().get("_BEAT_LOCAL") or 0.0
+    occ = int(L("_occ", 0)) % 3
+    layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    alpha = min(1.0, p * 3.0)
+    if occ == 0:
+        # 星核球体：粒子从 2.6R 深空带 stagger 汇聚到斐波那契球面，缓倾自转
+        pts0, lum = fx3d.fibonacci_sphere(500, r=1.0, jitter=0.02, seed=beat.seed)
+        R = 76
+        phase = min(1.0, p / 0.55)
+        delay = np.random.default_rng(beat.seed + 5).random(len(pts0)) * 0.45
+        k = np.clip((phase - delay) / (1.0 - delay), 0, 1)
+        ek = (1 - (1 - k) ** 3)[:, None]
+        starts = pts0 * R * 1.9 + np.random.default_rng(beat.seed + 9).normal(0, 20, pts0.shape)
+        cur = starts + (pts0 * R - starts) * ek
+        cur = fx3d.rotate(cur, _local * 0.85 + p * 1.2, 0.28)
+        sx, sy, dep, _ = fx3d.project(cur, cx, pcy, scale=R)
+        # 轮廓环（球体剪影）：没有 rim 时点云投影呈盘状、看不出球形
+        rim_r = R * 1.03
+        d.ellipse((int((cx - rim_r) * SS), int((pcy - rim_r) * SS),
+                   int((cx + rim_r) * SS), int((pcy + rim_r) * SS)),
+                  outline=(255, 232, 168, int(150 * alpha)), width=max(1, int(1.8 * SS)))
+        fx3d.draw_cloud(d, sx, sy, dep, lum, SS=SS, base_size=1.7, alpha=alpha)
+        # 核心亮斑
+        core_r = int(10 * SS)
+        d.ellipse((int((cx - core_r * 2.2) * SS), int((pcy - core_r * 2.2) * SS),
+                   int((cx + core_r * 2.2) * SS), int((pcy + core_r * 2.2) * SS)),
+                  fill=(255, 232, 168, int(60 * alpha)))
+        d.ellipse((int((cx - core_r) * SS), int((pcy - core_r) * SS),
+                   int((cx + core_r) * SS), int((pcy + core_r) * SS)),
+                  fill=(255, 244, 214, int(240 * alpha)))
+    elif occ == 1:
+        # 倾斜星环：土星环式粒子带绕中心亮星旋转
+        pts0, lum = fx3d.ring_cloud(340, r=1.0, thickness=0.07, seed=beat.seed + 3)
+        R = 84
+        cur = fx3d.rotate(pts0, _local * 0.62, 0.42)
+        sx, sy, dep, _ = fx3d.project(cur, cx, pcy, scale=R)
+        fx3d.draw_cloud(d, sx, sy, dep, lum, SS=SS, base_size=2.1, alpha=alpha)
+        d.ellipse((int((cx - 9) * SS), int((pcy - 9) * SS), int((cx + 9) * SS), int((pcy + 9) * SS)),
+                  fill=(255, 240, 200, int(225 * alpha)))
+    else:
+        # 双星互绕：两团星核左右分离（固定布局防重叠），各自反向自转 + 同步上下浮动
+        # （亮度对齐球体/星环变体：粒子量、辉光、能量桥同步加强，历史反馈：双星偏暗）
+        orb = 58
+        rng = np.random.default_rng(beat.seed + 21)
+        for sgn_i, sgn in enumerate((0.0, math.pi)):
+            ang = _local * 0.5 + sgn
+            ox = cx + math.cos(ang) * orb * 0.12 + (orb - 26) * (1 if sgn_i else -1)
+            oy = pcy + math.sin(ang * 1.3 + sgn_i * 1.1) * 9
+            pts0, lum = fx3d.fibonacci_sphere(230, r=0.34, seed=beat.seed + (3 if sgn_i else 0))
+            cur = fx3d.rotate(pts0, _local * 1.1 + sgn, 0.35)
+            sx, sy, dep, _ = fx3d.project(cur, ox, oy, scale=34)
+            fx3d.draw_cloud(d, sx, sy, dep, lum, SS=SS, base_size=2.0, alpha=alpha)
+            # 星核亮斑 + 外圈柔光晕
+            d.ellipse((int((ox - 11) * SS), int((oy - 11) * SS), int((ox + 11) * SS), int((oy + 11) * SS)),
+                      fill=(255, 232, 168, int(70 * alpha)))
+            d.ellipse((int((ox - 5) * SS), int((oy - 5) * SS), int((ox + 5) * SS), int((oy + 5) * SS)),
+                      fill=(255, 244, 214, int(245 * alpha)))
+        # 双星之间：能量桥（辉光双层线）+ 少量轨道尘
+        d.line([(int((cx - 26) * SS), int(pcy * SS)), (int((cx + 26) * SS), int(pcy * SS))],
+               fill=(255, 232, 168, int(60 * alpha)), width=max(1, int(3.2 * SS)))
+        d.line([(int((cx - 26) * SS), int(pcy * SS)), (int((cx + 26) * SS), int(pcy * SS))],
+               fill=(255, 240, 200, int(150 * alpha)), width=max(1, int(1.2 * SS)))
+        for i in range(20):
+            a2 = rng.random() * 6.283 + _local * 0.3
+            d.ellipse((int((cx + math.cos(a2) * (orb + 24)) * SS) - SS,
+                       int((pcy + math.sin(a2) * (orb + 24) * 0.4) * SS) - SS,
+                       int((cx + math.cos(a2) * (orb + 24)) * SS) + SS,
+                       int((pcy + math.sin(a2) * (orb + 24) * 0.4) * SS) + SS),
+                      fill=GOLD + (int(130 * alpha),))
+    layers.append(layer)
+    _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=None, y=L("kw_y", 68),
+                size=L("kw_size", 22), pulse=p)
 
 
 def _p_container(layers, beat, p):
+    """星系动效（3D 粒子）：普通=对数螺旋星系自中心涌出差速旋转（万物生发）；
+    deep=黑洞吸积盘坍缩 + 光子环（玄，深不可测）。
+    替换旧碗容器线稿（用户反馈：碗去掉，换效果好的三维动效）。kind 名保留，剧本零改动。"""
+    import numpy as np
+    from . import effects3d as fx3d
     deep = beat.mode == "deep"
-    _ui_wave_divider(layers, L("cont_wave_y", 58), beat.seed)
-    rnd = random.Random(beat.seed)
+    cx = MW / 2
+    pcy = (L("cont_top", 150) + L("cont_bot", 186)) / 2
+    _center_halo(layers, cx, pcy, 120 if deep else 100, ease(p))
+    _fx_starfield(layers, beat, p)
+    _local = globals().get("_BEAT_LOCAL") or 0.0
     layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    rain_y0, rain_h, spread = L("cont_rain_y0", 60), L("cont_rain_h", 62), L("cont_rain_spread", 130)
-    for i in range(38):
-        x = rnd.uniform(MW / 2 - spread, MW / 2 + spread)
-        f = ((rnd.random() + p) % 1.0)
-        y = rain_y0 + f * rain_h
-        d.line([(int(x * SS), int(y * SS)), (int(x * SS), int((y + 5) * SS))], fill=GOLD + (180,), width=SS)
+    alpha = min(1.0, p * 3.0)
+    if deep:
+        # 黑洞吸积盘：开普勒角速度（内快外慢），半径随入场坍缩 72%，坠入视界即隐没；
+        # 中心暗核 + GOLD_L 光子环（引力透镜意象）
+        r0, th0, w = fx3d.blackhole_disk(520, rmax=1.0, seed=beat.seed)
+        R = 112
+        shrink = 1.0 - 0.72 * ease(min(1.0, p))
+        r_t = r0 * shrink
+        th = th0 + _local * w * 1.5
+        px = r_t * np.cos(th)
+        pz = r_t * np.sin(th)
+        py = np.zeros_like(px)
+        pts = np.stack([px, py, pz], axis=1)
+        pts = fx3d.rotate(pts, 0.0, 0.66)
+        sx, sy, dep, _ = fx3d.project(pts, cx, pcy, scale=R)
+        vis = (r_t > 0.14).astype(float)              # 视界内隐没
+        lum = np.clip(1.0 - r0 * 0.55, 0.2, 0.95)   # 越靠内越亮
+        # 盘面垫光晕（椭圆随倾斜投影）：先铺一层暗金盘光，粒子在上面才有吸积盘质感
+        d.ellipse((int((cx - R * 0.92) * SS), int((pcy - R * 0.92 * 0.55) * SS),
+                   int((cx + R * 0.92) * SS), int((pcy + R * 0.92 * 0.55) * SS)),
+                  fill=(120, 92, 40, int(70 * alpha)))
+        fx3d.draw_cloud(d, sx, sy, dep, lum, SS=SS, base_size=1.7, alpha=alpha * vis)
+        # 暗核：压暗背景再画光子环
+        core_r = 30 * (0.4 + 0.6 * ease(min(1.0, p)))
+        d.ellipse((int((cx - core_r) * SS), int((pcy - core_r) * SS),
+                   int((cx + core_r) * SS), int((pcy + core_r) * SS)), fill=(6, 5, 9, 235))
+        ring_r = core_r + 4 + _motion.breathe(_local, hz=0.8, amp=1.2) - 1.0
+        d.ellipse((int((cx - ring_r) * SS), int((pcy - ring_r) * SS),
+                   int((cx + ring_r) * SS), int((pcy + ring_r) * SS)),
+                  outline=(255, 240, 200, int(215 * alpha)), width=max(1, int(1.8 * SS)))
+    else:
+        # 对数螺旋星系：粒子自中心涌出（半径扩张 = 万物生发），差速旋转盘
+        pts0, lum0, rr = fx3d.spiral_galaxy(560, arms=2, rmax=1.0, seed=beat.seed)
+        R = 118
+        grow = 1 - (1 - min(1.0, p * 1.6)) ** 3
+        w = 0.28 + 0.30 * (1.0 - rr)                # 小差速：保住旋臂缠绕结构
+        th = _local * w
+        ct, st = np.cos(th), np.sin(th)
+        x, z = pts0[:, 0].copy(), pts0[:, 2].copy()
+        px = x * ct - z * st
+        pz = x * st + z * ct
+        pts = np.stack([px, pts0[:, 1], pz], axis=1)
+        pts = fx3d.rotate(pts, 0.0, 0.62)
+        sx, sy, dep, _ = fx3d.project(pts, cx, pcy, scale=R * grow)
+        fx3d.draw_cloud(d, sx, sy, dep, lum0, SS=SS, base_size=1.55, alpha=alpha)
+        core_r = int(5 * SS)
+        d.ellipse((int((cx - core_r * 1.7) * SS), int((pcy - core_r * 1.7) * SS),
+                   int((cx + core_r * 1.7) * SS), int((pcy + core_r * 1.7) * SS)),
+                  fill=(255, 232, 168, int(65 * alpha)))
+        d.ellipse((int((cx - core_r) * SS), int((pcy - core_r) * SS),
+                   int((cx + core_r) * SS), int((pcy + core_r) * SS)),
+                  fill=(255, 244, 214, int(245 * alpha)))
     layers.append(layer)
-    cw, cx, top, bot = L("cont_cw", 150), MW / 2, L("cont_top", 150), L("cont_bot", 186)
-    cm = _asset_mask(L("container_asset", ""))
-    cl = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
-    cg = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
-    cd = ImageDraw.Draw(cl)
-    if cm is not None:
-        # 池容器资产：按原始比例贴图（不压扁），碗底对齐 bot
-        bowl_rect = (cx - cw / 2 - 6, top - 10, cx + cw / 2 + 6, bot + 2)
-        _paste_mask(cl, cg, cm, bowl_rect, GOLD, fit="width", anchor_y="bottom")
-        bowl_top = bot + 2 - (cw + 12) * cm.height / cm.width  # 实际口沿 y
-        prof = _bowl_profile(cm, bowl_rect[0], bowl_rect[2], bot + 2, bot + 2 - bowl_top)
-    else:
-        prof = None
-        bowl_top = top
-        cont = [(cx - cw / 2, top), (cx - cw / 2, bot - 12), (cx - cw / 2 + 12, bot),
-                (cx + cw / 2 - 12, bot), (cx + cw / 2, bot - 12), (cx + cw / 2, top)]
-        cd.line([(int(x * SS), int(y * SS)) for x, y in cont], fill=GOLD + (205,), width=2 * SS)
-    # 液面：优先实测碗壁（蒙版逐行扫描），水位涨到哪里、水面就贴到哪里
-    level = bot - 10 - (30 if deep else 12) * ease(p)
-    meas = _bowl_width_at(prof, level) if prof else None
-    if meas:
-        lx, rx = meas
-        inset = 2.0                                  # 向内缩：贴内壁、不压碗壁墨线
-        hw = max(8.0, (rx - lx) / 2 - inset)
-        bcx = (lx + rx) / 2                          # 该水位处的碗横向中心
-    else:
-        t = max(0.08, min(1.0, (bot - level) / max(1e-3, (bot - bowl_top))))
-        hw = cw / 2 * (t ** 0.45) * 0.94
-        bcx = cx
-    # 碗内水体：从液面到碗底逐行按实测碗壁填充（水完全贴合碗形）
-    if prof:
-        y = level
-        while y <= bot - 2:
-            row = _bowl_width_at(prof, y)
-            if row:
-                fl, fr = row[0] + 2.0, row[1] - 2.0
-                if fr > fl:
-                    cd.line([(int(fl * SS), int(y * SS)), (int(fr * SS), int(y * SS))],
-                            fill=_mix(GOLD, (255, 240, 200), 0.3) + (26,), width=SS)
-            y += 1.0
-    else:
-        fill_pts = [(bcx - hw, level), (bcx + hw, level), (bcx + hw * 0.55, bot - 3), (bcx - hw * 0.55, bot - 3)]
-        cd.polygon([(int(x * SS), int(y * SS)) for x, y in fill_pts], fill=_mix(GOLD, (255, 240, 200), 0.3) + (26,))
-    # 水面：微波动多段线（随时间轻漾），两端锚在实测碗壁上 + 星光点
-    wl = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
-    wgd = ImageDraw.Draw(wl)
-    seg = max(14, int(hw * 2 * SS / 2))
-    pts = []
-    for i in range(seg + 1):
-        xx = bcx - hw + (2 * hw) * i / seg
-        yy = level + math.sin(i * 0.55 + p * 7.0) * 0.8 + math.sin(i * 1.7 - p * 4.0) * 0.4
-        pts.append((int(xx * SS), int(yy * SS)))
-    wgd.line(pts, fill=GOLD_L + (235,), width=max(1, int(1.6 * SS)))
-    # 水面与碗壁的交接点：小亮斑（水贴壁的视觉提示）
-    for sx in (bcx - hw, bcx + hw):
-        wgd.ellipse((int((sx - 1.5) * SS), int((level - 1.5) * SS), int((sx + 1.5) * SS), int((level + 1.5) * SS)),
-                    fill=(255, 246, 214, 235))
-    for px, py in pts[::4]:  # 水面星光点
-        wgd.ellipse((px - SS, py - SS, px + SS, py + SS), fill=(255, 244, 210, 200))
-    layers.append(cg.filter(ImageFilter.GaussianBlur(5)))
-    layers.append(cl.filter(ImageFilter.GaussianBlur(2)))
-    layers.append(cl)
-    layers.append(wl.filter(ImageFilter.GaussianBlur(1.2)))
-    layers.append(wl)
-    if not deep and p > 0.4:
-        bl = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
-        bd = ImageDraw.Draw(bl)
-        for i in range(16):
-            side = -1 if i % 2 else 1
-            x = cx + side * (hw + (p - 0.4) * 22 * rnd.random())
-            y = level - rnd.random() * 12
-            bd.ellipse((int(x * SS), int(y * SS), int((x + 2) * SS), int((y + 2) * SS)), fill=GOLD + (180,))
-        layers.append(bl)
-    _ui_keyword(layers, beat.text, GOLD, y=L("cont_kw_y", 66), size=L("cont_kw_size", 21), pulse=p)
+    _ui_keyword(layers, beat.text, GOLD, y=L("kw_y", 68), size=L("kw_size", 22), pulse=p)
 
 
-def _person_pair(layers, beat, p, left_core, right_core, left_color=GOLD, right_color=VIOLET, right_corrupt=True):
+
+def _person_pair(layers, beat, p, left_core, right_core, left_color=GOLD, right_color=GOLD, right_corrupt=False):
     off = L("pair_off", 96)
     a, b, cy = MW / 2 - off, MW / 2 + off, L("pair_cy", 142)
     for cx, cc, core, corrupt in ((a, left_color, left_core, False), (b, right_color, right_core, right_corrupt)):
@@ -766,15 +1226,21 @@ def _person_pair(layers, beat, p, left_core, right_core, left_color=GOLD, right_
 
 
 def _p_hook(layers, beat, p):
-    a, b, cy = _person_pair(layers, beat, p, 0.9 * (1 - 0.4 * ease(p)), 0.2 + 0.5 * ease(p))
+    # 色彩统一：默认金色（accent），配方显式给 beat.color 时跟随（魔宗紫保留）——
+    # 历史反馈「色彩搭配统一和谐」：正文原语不得私自引入紫/红等杂色。
+    # 注意按色名判断金色（col('gold') 与引擎 GOLD 常量是两个相近但不同的元组）
+    _cname = (beat.color or "gold").lower()
+    accent = col(beat.color, GOLD)
+    a, b, cy = _person_pair(layers, beat, p, 0.9 * (1 - 0.4 * ease(p)), 0.2 + 0.5 * ease(p),
+                            right_color=accent, right_corrupt=_cname not in ("gold", "gold_dim", "ink"))
     pts = [(a + 8, cy - 14), (a + 36, cy - 36), (MW / 2, cy - 24), (b - 36, cy - 38), (b - 8, cy - 14)]
     _beam(layers, pts, p, beat.seed, color=GOLD, density=26)
     hook = [(b + 18, cy - 56 - 16 * p), (b - 10, cy - 66 - 16 * p), (a + 26, cy - 54 - 8 * p)]
-    _beam(layers, hook, min(1, p * 1.4), beat.seed + 1, color=VIOLET, density=12, dots=False)
+    _beam(layers, hook, min(1, p * 1.4), beat.seed + 1, color=accent, density=12, dots=False)
     if p > 0.55:
-        _burst(layers, b - 6, cy - 30, (p - 0.55) / 0.45, beat.seed + 2, color=VIOLET)
-    _ui_keyword(layers, beat.text, col(beat.color, VIOLET), x=L("hook_kw_x", 96), y=L("hook_kw_y", 60),
-                size=L("hook_kw_size", 21), pulse=p)
+        _burst(layers, b - 6, cy - 30, (p - 0.55) / 0.45, beat.seed + 2, color=accent)
+    _ui_keyword(layers, beat.text, accent, x=None, y=L("kw_y", 68),
+                size=L("kw_size", 22), pulse=p)
 
 
 def _p_meridian(layers, beat, p):
@@ -789,8 +1255,8 @@ def _p_meridian(layers, beat, p):
            fill=VIOLET_L + (165,), width=SS)
     d.text((int((cx + 44) * SS), int((cy - 6) * SS)), L("merid_label", "运池"), font=_kai(10), fill=VIOLET_L + (225,), anchor="lm")
     layers.append(ly)
-    _ui_keyword(layers, beat.text, col(beat.color, RED), x=L("hook_kw_x", 96), y=L("merid_kw_y", 60),
-                size=L("merid_kw_size", 21), pulse=p)
+    _ui_keyword(layers, beat.text, col(beat.color, RED), x=None, y=L("kw_y", 68),
+                size=L("kw_size", 22), pulse=p)
 
 
 def _p_overflow(layers, beat, p):
@@ -812,30 +1278,201 @@ def _p_overflow(layers, beat, p):
     # 紫红魔气从左侧注入
     pts = [(20, cy - 30), (cx - 60, cy - 50), (cx - 30, cy - 10), (cx, core_y)]
     _beam(layers, pts, p, beat.seed, color=VIOLET, density=22)
-    _ui_keyword(layers, beat.text, col(beat.color, CYAN), x=L("hook_kw_x", 90), y=L("overflow_kw_y", 58),
-                size=L("overflow_kw_size", 22), pulse=p)
+    _ui_keyword(layers, beat.text, col(beat.color, CYAN), x=None, y=L("kw_y", 68),
+                size=L("kw_size", 22), pulse=p)
 
 
 def _p_flow(layers, beat, p):
+    style = L("flow_style", "")
+    if style == "rings":
+        # 道家模式·涟漪环：话语出口，一圈圈荡开（不用人物对流）
+        cx = MW / 2
+        cy = L("flow_rings_cy", 150)
+        line = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+        glow = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+        ld, gd = ImageDraw.Draw(line), ImageDraw.Draw(glow)
+        e = ease(p)
+        base = col(beat.color, GOLD)
+        _center_halo(layers, cx, cy, 62, e)      # 涟漪环背后呼吸金光
+        for k in range(4):                       # 四圈渐远，依次荡开
+            t = min(1.0, max(0.0, e * 1.7 - k * 0.26))
+            if t <= 0.02:
+                continue
+            rr = 10 + 104 * t
+            a = int(235 * (1 - t * 0.72))
+            w = max(1, int((1.8 - 0.9 * t) * SS))
+            cc = _mix(base, (255, 255, 255), 0.25)
+            ld.ellipse((int((cx - rr) * SS), int((cy - rr * 0.42) * SS),
+                        int((cx + rr) * SS), int((cy + rr * 0.42) * SS)), outline=cc + (a,), width=w)
+            gd.ellipse((int((cx - rr) * SS), int((cy - rr * 0.42) * SS),
+                        int((cx + rr) * SS), int((cy + rr * 0.42) * SS)), outline=base + (int(a * 0.35),), width=2 * SS)
+            # 圈上星点轨迹：观其徼——沿环散布的小亮点随环荡开（踪迹感）
+            rnd = random.Random(beat.seed * 71 + k)
+            for _ in range(7):
+                ang = rnd.uniform(0, 2 * math.pi)
+                sx = cx + rr * math.cos(ang)
+                sy = cy + rr * 0.42 * math.sin(ang)
+                sa = int(a * 0.8 * rnd.uniform(0.5, 1.0))
+                sr2 = rnd.uniform(0.8, 1.8)
+                ld.ellipse((int((sx - sr2) * SS), int((sy - sr2) * SS),
+                            int((sx + sr2) * SS), int((sy + sr2) * SS)), fill=(255, 246, 214, sa))
+        sr = 3.5 + 2.5 * math.sin(p * math.pi)   # 中心源点：话从这儿出口
+        ld.ellipse((int((cx - sr) * SS), int((cy - sr) * SS), int((cx + sr) * SS), int((cy + sr) * SS)),
+                   fill=(255, 244, 210, 240))
+        gd.ellipse((int((cx - sr - 2) * SS), int((cy - sr - 2) * SS), int((cx + sr + 2) * SS), int((cy + sr + 2) * SS)),
+                   fill=base + (120,))
+        layers.append(line)
+        layers.append(glow.filter(ImageFilter.GaussianBlur(6)))
+        _core_ring(layers, cx, cy, 30, e, rings=2)   # 中心亮核星芒：与罗盘/结尾统一的视觉母题
+        _watermark(layers, beat.text, L("kw_size", 22), ease(p))
+        _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=None, y=L("kw_y", 68),
+                    size=L("kw_size", 22), pulse=p)
+        return
+    if style == "fork":
+        # 道家模式·同出异名：中央太极（描摹入场）+ 左右流光弧线 + 末端涟漪
+        cx = MW / 2
+        src = L("flow_fork_src", 150)
+        drop = L("flow_fork_drop", 90)
+        e = ease(p)
+        line = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+        glow = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+        ld, gd = ImageDraw.Draw(line), ImageDraw.Draw(glow)
+        _center_halo(layers, cx, src, 85, e)     # 太极背后呼吸金光
+        # 中央太极：金色线稿，入场时由小描摹到位（无与有同出一源）
+        ym = _asset_mask("assets/daoist/yinyang/yinyang_alpha.png")
+        taiji_w = 130                                  # 主体规格内收：给涟漪留框内空间
+        if ym is not None:
+            ww = int(taiji_w * (0.72 + 0.28 * e))
+            _paste_mask(line, glow, ym, (cx - ww / 2, src - ww / 2, cx + ww / 2, src + ww / 2),
+                        GOLD, glow_a=0.55, fit="rect", slim=int(L("flow_fork_slim", 0)),
+                        slim_key="assets/daoist/yinyang/yinyang_alpha.png")
+        # 同心涟漪：以太极为心一圈圈荡开（同一池水，荡开两道波——无与有同出而异名）
+        # 椭圆全部同心居中，最远 rx=120 < 框内界 125，绝不溢出线框
+        for k in range(3):                             # 三圈涟漪依次向外传播
+            t = min(1.0, max(0.0, e * 1.7 - k * 0.30))
+            if t <= 0.02:
+                continue
+            rx = 70 + 50 * t                           # 半宽：从太极缘向外铺开（≤120）
+            ry = (22 + 18 * t) * 0.72                  # 扁椭圆贴水面感
+            a = int(225 * (1 - t * 0.5))
+            ld.ellipse((int((cx - rx) * SS), int((src - ry) * SS),
+                        int((cx + rx) * SS), int((src + ry) * SS)),
+                       outline=_mix(GOLD, (255, 244, 210), 0.35) + (a,),
+                       width=max(1, int((2.0 - 0.9 * t) * SS)))
+            gd.ellipse((int((cx - rx) * SS), int((src - ry) * SS),
+                        int((cx + rx) * SS), int((src + ry) * SS)),
+                       outline=GOLD + (int(a * 0.5),), width=2 * SS)
+            # 波前星光点（左右波峰各一颗，克制）
+            for sgn in (-1, 1):
+                ld.ellipse((int((cx + sgn * rx - 1.3) * SS), int((src - 1.3) * SS),
+                            int((cx + sgn * rx + 1.3) * SS), int((src + 1.3) * SS)),
+                           fill=(255, 244, 210, 235))
+        layers.append(line)
+        layers.append(glow.filter(ImageFilter.GaussianBlur(6)))
+        _watermark(layers, beat.text, L("kw_size", 22), ease(p))
+        _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=None, y=L("kw_y", 68),
+                    size=L("kw_size", 22), pulse=p)
+        return
     a, b, cy = _person_pair(layers, beat, p, 0.4 * (1 - ease(p)), 0.9 * ease(p),
                             right_color=GOLD, right_corrupt=False)
     pts = [(a + 8, cy - 14), (a + 34, cy - 42), (MW / 2, cy - 22), (b - 34, cy - 44), (b - 8, cy - 14)]
     _beam(layers, pts, p, beat.seed, color=GOLD, density=34)
-    _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=L("hook_kw_x", 96), y=L("flow_kw_y", 60),
-                size=L("flow_kw_size", 21), pulse=p)
+    _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=None, y=L("kw_y", 68),
+                size=L("kw_size", 22), pulse=p)
+
+
+def _watermark(layers, text, size, e, y=None):
+    """巨幅淡金书法水印（清晰低透明度，垫中段增层次；宽度自适应防裁边）。"""
+    text = _brush_sane(text)
+    cx = MW / 2
+    wm_size = size * 1.8
+    f_wm = _brush(int(wm_size))
+    wpx = f_wm.getlength(text) / SS
+    max_wm = MW - 56
+    if wpx > max_wm:
+        wm_size = max(16.0, wm_size * max_wm / wpx)
+        f_wm = _brush(int(wm_size))
+    wm = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    wd = ImageDraw.Draw(wm)
+    wd.text((int(cx * SS), int((y or int(MH * 0.56)) * SS)), text, font=f_wm,
+            fill=GOLD + (int(46 + 30 * e),), anchor="mm")
+    layers.append(_blur_soft(wm, 1.5 * SS))
 
 
 def _p_keyword(layers, beat, p):
-    _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=MW / 2, y=MH / 2 - 6,
-                size=L("big_kw_size", 30), pulse=p)
-    rnd = random.Random(beat.seed)
-    ly = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
-    d = ImageDraw.Draw(ly)
-    for i in range(28):
-        x = rnd.uniform(40, MW - 40)
-        y = rnd.uniform(60, MH - 60) + p * 20
-        d.ellipse((int(x * SS), int(y * SS), int((x + 1.4) * SS), int((y + 1.4) * SS)), fill=GOLD + (140,))
-    layers.append(ly)
+    cx = MW / 2
+    e = ease(p)
+    text = beat.text
+    size = L("big_kw_size", 30)
+
+    # ---- 变体轮换：同一种金句不再长相雷同 ----
+    # frame=国风金框 / ink=金墨晕染 / column=竖排书法；配方可 layout.kw_variant 指定，
+    # 不指定时按同类出现序号自动轮换（_occ 由 frame() 注入）——统一语言下的变化，非每拍雷同
+    variant = L("kw_variant", None) or ("frame", "ink", "column")[int(L("_occ", 0)) % 3]
+
+    # 诗文上移：大字落在画面上三分之一的黄金焦点区（不再居中压底）
+    cy = L("big_kw_y", 68)   # 统一标题槽位
+    if variant == "column":
+        # 竖排是全屏构图，继续用顶部槽位会把首字顶出画外；默认居中于主视觉区
+        cy = L("kw_cy", 200)
+
+    # ---- 巨幅水印字：垫中段填空（宽度自适应防裁边）----
+    wm_y = L("wm_y", 270)   # 统一水印槽位
+
+    if variant == "ink":
+        # 金墨晕染底斑：暖金墨团在字后缓缓漾开，替代金框的「冷」骨架
+        bl = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(bl)
+        rb = random.Random(beat.seed + 53)
+        for i in range(5):
+            bx = cx + rb.uniform(-72, 72)
+            by = cy + rb.uniform(-48, 48)
+            br = rb.uniform(26, 54) * (0.55 + 0.45 * min(1.0, e * 1.6))
+            cc = (150, 112, 62) if i % 2 else (96, 74, 46)
+            bd.ellipse((int((bx - br) * SS), int((by - br * 0.62) * SS),
+                        int((bx + br) * SS), int((by + br * 0.62) * SS)),
+                       fill=cc + (int(55 * min(1.0, e * 1.8)),))
+        layers.append(_blur_soft(bl, 4 * SS))
+        _watermark(layers, text, size, e, y=wm_y)
+    elif variant == "column":
+        _watermark(layers, text, size, e, y=wm_y)
+    else:
+        _watermark(layers, text, size, e, y=wm_y)
+
+
+    # ---- 大字本体 ----
+    if variant == "column":
+        # 竖排书法：右起单列，逐字浮现（自上而下，节奏感与正文横排区分）
+        chs = list(_brush_sane(text))
+        csz = min(size * 1.35, (MH * 0.58) / max(1, len(chs)))
+        cstep = csz * 1.2
+        y0 = cy - (len(chs) - 1) * cstep / 2
+        for i, ch in enumerate(chs):
+            la = max(0.0, min(1.0, e * len(chs) * 1.4 - i * 0.85))
+            if la <= 0.01:
+                continue
+            _ui_keyword(layers, ch, col(beat.color, GOLD), x=cx, y=y0 + i * cstep,
+                        size=csz, pulse=p, alpha=la)
+        col_bot = y0 + (len(chs) - 1) * cstep
+    else:
+        # 横排金句：弹性入场（wobble 过冲）+ 淡入
+        pop = _motion.get("wobble")(min(1.0, p * 1.35))
+        _ui_keyword(layers, text, col(beat.color, GOLD), x=cx, y=cy, size=size, pulse=p,
+                    scale=0.82 + 0.18 * pop, alpha=min(1.0, p * 2.6))
+        col_bot = cy + size * 1.1
+
+    # ---- 朱红印章（题款落章位：竖排原文末端；无侧文时落在大字右下）----
+    side = L("side_text", "")
+    seal_e = max(0.0, e * 1.5 - 0.5)
+    if side:
+        _ui_seal(layers, seal_e, L("side_x", MW - 30), L("side_y0", 84) + len(side) * 15 + 13,
+                 char=L("seal_text", "道"), size=L("seal_size", 13))
+    elif variant == "column":
+        _ui_seal(layers, seal_e, cx + csz * 0.92, col_bot,
+                 char=L("seal_text", "道"), size=L("seal_size", 13))
+    else:
+        _ui_seal(layers, seal_e, cx + len(text) * size / 2 + 8, cy + 30,
+                 char=L("seal_text", "道"), size=L("seal_size", 13))
 
 
 def _p_tree(layers, beat, p):
@@ -850,8 +1487,7 @@ def _p_tree(layers, beat, p):
         mid_y = (top + bot) / 2
         half_h = (bot - top) / 2
         w = half_h * 2 * tm.width / tm.height
-        _paste_mask(line, glow, tm, (cx - w / 2, mid_y - half_h, cx + w / 2, mid_y + half_h), GOLD,
-                    glow_a=0.45)
+        _paste_mask(line, glow, tm, (cx - w / 2, mid_y - half_h, cx + w / 2, mid_y + half_h))
     else:
         ld = ImageDraw.Draw(line)
         ld.line([(int(cx * SS), int(top * SS)), (int(cx * SS), int(bot * SS))], fill=GOLD + (200,), width=2 * SS)
@@ -886,8 +1522,8 @@ def _p_tree(layers, beat, p):
     layers.append(pl)
     layers.append(line)
     layers.append(glow.filter(ImageFilter.GaussianBlur(5)))
-    _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=L("hook_kw_x", 92), y=L("tree_kw_y", 54),
-                size=L("tree_kw_size", 21), pulse=p)
+    _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=None, y=L("kw_y", 68),
+                size=L("kw_size", 22), pulse=p)
 
 
 def _p_heart(layers, beat, p):
@@ -902,8 +1538,7 @@ def _p_heart(layers, beat, p):
     glow = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
     cc = col(beat.color, RED)
     if hm is not None:
-        _paste_mask(line, glow, hm, (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), cc,
-                    line_a=1.35, glow_a=0.8)
+        _paste_mask(line, glow, hm, (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2))
     # 搏动光环（两圈，随拍扩散）
     ly = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(ly)
@@ -915,14 +1550,644 @@ def _p_heart(layers, beat, p):
     layers.append(ly)
     layers.append(line)
     layers.append(glow.filter(ImageFilter.GaussianBlur(6)))
-    _ui_keyword(layers, beat.text, cc, x=L("hook_kw_x", 92), y=L("heart_kw_y", 54),
-                size=L("heart_kw_size", 22), pulse=p)
+    _ui_keyword(layers, beat.text, cc, x=None, y=L("kw_y", 68),
+                size=L("kw_size", 22), pulse=p)
+
+
+# ---------- 仪器线稿（armillary）：浑天仪 / 风水罗盘，替代粒子雨 ----------
+def _ring_layer(ld, gd, cx, cy, rx, ry, tilt, a0, speed, p, clr, alpha,
+                nticks=24, star=True, width=1.5):
+    """参数化椭圆环 + 旋转刻度 + 星点：环线静态实线，刻度在环内侧随 speed*p 运转。"""
+    ct, st = math.cos(tilt), math.sin(tilt)
+
+    def at(th, rs=1.0):
+        x, y = rx * rs * math.cos(th), ry * rs * math.sin(th)
+        return cx + x * ct - y * st, cy + x * st + y * ct
+
+    pts = [at(k * 2 * math.pi / 60) for k in range(61)]
+    xy = [(int(x * SS), int(y * SS)) for x, y in pts]
+    gd.line(xy, fill=clr + (55,), width=2 * SS)
+    ld.line(xy, fill=clr + (int(alpha),), width=max(1, int(width * SS)))
+    ph = a0 + speed * p * 2 * math.pi
+    for k in range(nticks or 0):                  # 短刻度贴环内侧，长短交替（0=不画）
+        th = ph + k * 2 * math.pi / nticks
+        x1, y1 = at(th, 0.955)
+        x2, y2 = at(th, 0.955 - (0.045 if k % 2 == 0 else 0.026))
+        ld.line([(int(x1 * SS), int(y1 * SS)), (int(x2 * SS), int(y2 * SS))],
+                fill=clr + (int(alpha * 0.7),), width=max(1, SS))
+    if star:                                      # 两颗星点沿环运转（亮头 + 微晕）
+        for so in (0.0, math.pi):
+            th = ph * 1.7 + so
+            x, y = at(th)
+            gd.ellipse((int((x - 2.6) * SS), int((y - 2.6) * SS),
+                        int((x + 2.6) * SS), int((y + 2.6) * SS)), fill=clr + (110,))
+            ld.ellipse((int((x - 1.2) * SS), int((y - 1.2) * SS),
+                        int((x + 1.2) * SS), int((y + 1.2) * SS)), fill=GOLD_L + (245,))
+
+
+def _p_armillary(layers, beat, p):
+    """浑天仪（默认）/ 风水罗盘（armillary_style=luopan）线稿运转，无粒子。
+    layout：armillary_cy/r/dx 仪器中心与半径 / armillary_style=luopan 罗盘 /
+    armillary_kw_y·kw_size 关键词（回退 gather_kw_*）。"""
+    clr = ASSET_COLOR                      # 素材渲染规范：统一金色
+    fade = int(255 * min(1.0, p / 0.10))
+    cx = MW / 2 + L("armillary_dx", 0)
+    cy = L("armillary_cy", 170)
+    R = L("armillary_r", 60) * (0.93 + 0.07 * ease(p))
+    line = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    glow = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    ld, gd = ImageDraw.Draw(line), ImageDraw.Draw(glow)
+    _center_halo(layers, cx, cy, R * 1.15, ease(p))          # 仪器背后呼吸金光
+
+    if L("armillary_style", "armillary") == "luopan":
+        # ---- 罗盘：静外盘 + 旋转内盘 + 天池指针摆动 ----
+        for rr, aa in ((R, 220), (R * 0.78, 170), (R * 0.70, 160)):
+            gd.ellipse((int((cx - rr) * SS), int((cy - rr) * SS), int((cx + rr) * SS), int((cy + rr) * SS)),
+                       outline=clr + (55,), width=2 * SS)
+            ld.ellipse((int((cx - rr) * SS), int((cy - rr) * SS), int((cx + rr) * SS), int((cy + rr) * SS)),
+                       outline=clr + (aa,),
+                       width=max(2, int(1.5 * SS)))   # 主盘线宽与浑天仪统一
+        # 外盘二十四山刻度（径向短线，静态）+ 八方正刻（粗）
+        for k in range(24):
+            th = k * math.pi / 12
+            r1, r2 = R * 0.78, R * 0.98
+            if k % 3 == 0:
+                r1 = R * 0.74
+            ld.line([(int((cx + r1 * math.cos(th)) * SS), int((cy + r1 * math.sin(th)) * SS)),
+                     (int((cx + r2 * math.cos(th)) * SS), int((cy + r2 * math.sin(th)) * SS))],
+                    fill=clr + (190,), width=max(1, SS if k % 3 else 2 * SS))
+        # 内盘：细密刻度随盘缓转
+        ph = p * 2 * math.pi * 0.10
+        for k in range(48):
+            th = ph + k * math.pi / 24
+            ld.line([(int((cx + R * 0.40 * math.cos(th)) * SS), int((cy + R * 0.40 * math.sin(th)) * SS)),
+                     (int((cx + R * 0.68 * math.cos(th)) * SS), int((cy + R * 0.68 * math.sin(th)) * SS))],
+                    fill=clr + (130,), width=max(1, SS))
+        # 天池 + 指针（菱形双头：南红北白，缓摆 ±9°）
+        rp = R * 0.26
+        gd.ellipse((int((cx - rp) * SS), int((cy - rp) * SS), int((cx + rp) * SS), int((cy + rp) * SS)),
+                   outline=clr + (60,), width=2 * SS)
+        ld.ellipse((int((cx - rp) * SS), int((cy - rp) * SS), int((cx + rp) * SS), int((cy + rp) * SS)),
+                   outline=clr + (200,), width=SS)
+        ang = math.radians(-90 + 9 * math.sin(p * math.pi))     # 从正北缓摆
+        ax, ay = math.cos(ang), math.sin(ang)
+        px_, py_ = -ay, ax                                      # 垂直向
+        for s, cc in ((1, (255, 238, 190)), (-1, (172, 46, 38))):
+            tip = ((cx + s * rp * 0.86 * ax) * SS, (cy + s * rp * 0.86 * ay) * SS)
+            mid = ((cx + s * rp * 0.10 * ax) * SS, (cy + s * rp * 0.10 * ay) * SS)
+            wd = rp * 0.16 * SS
+            ld.polygon([(int(tip[0]), int(tip[1])),
+                        (int(mid[0] + px_ * wd), int(mid[1] + py_ * wd)),
+                        (int(mid[0] - px_ * wd), int(mid[1] - py_ * wd))],
+                       fill=cc + (235,))
+        ld.ellipse((int((cx - 1.6) * SS), int((cy - 1.6) * SS),
+                    int((cx + 1.6) * SS), int((cy + 1.6) * SS)), fill=clr + (230,))
+    else:
+        # ---- 浑天仪：支架 + 三环（独立倾角/转速）+ 极轴 + 中心地体 ----
+        by = cy + R * 1.18
+        ld.line([(int((cx - R * 0.52) * SS), int(by * SS)), (int((cx + R * 0.52) * SS), int(by * SS))],
+                fill=clr + (190,), width=2 * SS)
+        ld.line([(int((cx - R * 0.36) * SS), int((by + 4) * SS)), (int((cx + R * 0.36) * SS), int((by + 4) * SS))],
+                fill=clr + (120,), width=SS)
+        for s in (-1, 1):                                       # 叉柱：平缓斜线（无尖拐角）
+            ld.line([(int((cx + s * R * 0.42) * SS), int(by * SS)),
+                     (int((cx + s * R * 0.13) * SS), int((cy + R * 0.97) * SS))],
+                    fill=clr + (170,), width=SS)
+        # 三环依次入场（描线渐显），各自持续运转
+        a1 = fade * min(1.0, max(0.0, (p - 0.02) / 0.16))
+        a2 = fade * min(1.0, max(0.0, (p - 0.14) / 0.16))
+        a3 = fade * min(1.0, max(0.0, (p - 0.26) / 0.16))
+        _ring_layer(ld, gd, cx, cy, R, R, 0.0, 0.0, 0.10, p, clr, a1, nticks=36)          # 子午环（正圆）
+        _ring_layer(ld, gd, cx, cy, R * 0.97, R * 0.34, math.radians(18), 1.1, -0.16, p, clr, a2, nticks=24)  # 赤道环
+        _ring_layer(ld, gd, cx, cy, R * 0.52, R * 0.62, math.radians(-24), 2.4, 0.22, p, clr, a3, nticks=18)  # 二分环
+        ld.line([(int(cx * SS), int((cy - R * 1.06) * SS)), (int(cx * SS), int((cy + R * 1.06) * SS))],
+                fill=clr + (140,), width=max(1, SS))                                      # 极轴
+        for s in (-1, 1):                                       # 极轴两端轴帽
+            yv = cy + s * R * 1.06
+            ld.ellipse((int((cx - 2) * SS), int((yv - 2) * SS), int((cx + 2) * SS), int((yv + 2) * SS)),
+                       fill=clr + (210,))
+        r0 = R * 0.13                                           # 中心地体：暗芯 + 亮描边 + 赤道十字
+        ri = int(r0 * SS)
+        gd.ellipse((int(cx * SS) - ri, int(cy * SS) - ri, int(cx * SS) + ri, int(cy * SS) + ri), fill=clr + (130,))
+        ld.ellipse((int(cx * SS) - ri, int(cy * SS) - ri, int(cx * SS) + ri, int(cy * SS) + ri),
+                   fill=(16, 14, 18, 235), outline=clr + (235,), width=SS)
+        ld.line([(int((cx - r0 * 0.55) * SS), int(cy * SS)), (int((cx + r0 * 0.55) * SS), int(cy * SS))],
+                fill=clr + (170,), width=max(1, SS))
+    layers.append(line)
+    layers.append(glow.filter(ImageFilter.GaussianBlur(6)))
+    _watermark(layers, beat.text, L("kw_size", 22), ease(p))
+    _ui_keyword(layers, beat.text, clr, x=None, y=L("kw_y", 68),
+                size=L("kw_size", 22), pulse=p)
+
+
+# ---------- 封面（cover）：宣纸底 + 枯笔圆相 + 标题逐笔书写（右起竖排） ----------
+# 笔顺数据：hanzi-writer-data（MIT）→ data/strokes/<字>.json（tools/strokes_fetch.py 预取，渲染零网络）
+_STROKES_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "strokes")
+_STROKE_CACHE = {}
+_PAPER = {}
+
+
+def _char_strokes(ch):
+    if ch in _STROKE_CACHE:
+        return _STROKE_CACHE[ch]
+    data = None
+    p = os.path.join(_STROKES_DIR, ch + ".json")
+    if os.path.exists(p):
+        try:
+            with open(p, encoding="utf-8") as f:
+                data = json.load(f)
+            if not data.get("medians"):
+                data = None
+        except Exception:
+            data = None
+    _STROKE_CACHE[ch] = data
+    return data
+
+
+def _char_geom(ch, size):
+    """笔顺 medians → 逻辑坐标几何（拟合 size 盒，原点=字心）：[(pts, 弧长), ...]。"""
+    data = _char_strokes(ch)
+    if not data:
+        return None
+    med = data["medians"]
+    pts_all = [(x, 900 - y) for m in med for (x, y) in m]
+    xs = [q[0] for q in pts_all]
+    ys = [q[1] for q in pts_all]
+    span = max(max(xs) - min(xs), max(ys) - min(ys), 1.0)
+    s = size * 0.96 / span
+    ox, oy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+    step = max(1.0, size * 0.016)               # 拟点更密：笔画连贯无点阵感
+    out = []
+    for m in med:
+        raw = [((x - ox) * s, (900 - y - oy) * s) for (x, y) in m]
+        res = [raw[0]]
+        for a, b in zip(raw, raw[1:]):
+            seg = math.hypot(b[0] - a[0], b[1] - a[1])
+            t = step
+            while t < seg:
+                r = t / max(1e-6, seg)
+                res.append((a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r))
+                t += step
+        res.append(raw[-1])
+        L = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(res, res[1:]))
+        out.append((res, L))
+    return out
+
+
+def _ink_stamp(d, pts, total, take, r_base, color, alpha, rnd, ox=0.0, oy=0.0):
+    """印章式落墨：沿笔顺折线按弧长 take 渐进盖圆点，起笔渐宽/收笔渐细（笔锋）。
+    pts 为字心原点局部坐标，(ox, oy) 为字心槽位。
+    平滑关键：每段按 0.3*r_base 步长密插值（圆点重叠率 >65%），边缘不呈串珠状。"""
+    samples = []
+    acc = 0.0
+    for i, (x, y) in enumerate(pts):
+        if i == 0:
+            samples.append((x, y, 0.0))
+            continue
+        px_, py_ = pts[i - 1]
+        seg = math.hypot(x - px_, y - py_)
+        n = max(1, int(seg / max(0.10, r_base * 0.3)))
+        for k in range(1, n + 1):
+            f = k / n
+            samples.append((px_ + (x - px_) * f, py_ + (y - py_) * f, acc + seg * f))
+        acc += seg
+    for x, y, done in samples:
+        if done > take:
+            break
+        f = min(1.0, done / max(1e-6, total))
+        env = 0.60 + 0.40 * min(1.0, f / 0.10)
+        env *= 1.0 - 0.45 * max(0.0, (f - 0.80) / 0.20)
+        rr = r_base * env * (0.92 + 0.16 * rnd.random())
+        if rr < 0.3:
+            continue
+        px, py = (ox + x) * SS, (oy + y) * SS
+        d.ellipse((int(px - rr * SS), int(py - rr * SS), int(px + rr * SS), int(py + rr * SS)),
+                  fill=color + (alpha,))
+
+
+def _paper_bg():
+    """宣纸底：暖米色径向 + 纸纤维短纹 + 晕渍 + 旧纸边（确定性，全屏一次缓存）。"""
+    key = (MW, MH)
+    if key in _PAPER:
+        return _PAPER[key]
+    import numpy as np
+    w, h = MW * SS, MH * SS
+    gw, gh = 27, 48
+    yy, xx = np.mgrid[0:gh, 0:gw]
+    cx, cy = gw / 2, gh * 0.46
+    d = np.hypot((xx - cx) / cx, (yy - cy) / gh)
+    edge = np.clip((d - 0.72) * 2.2, 0, 1)
+    base = np.stack([240 - 24 * d - 42 * edge,
+                     229 - 28 * d - 48 * edge,
+                     205 - 34 * d - 58 * edge], axis=-1).clip(0, 255).astype(np.uint8)
+    img = Image.fromarray(base, "RGB").resize((w, h), Image.BILINEAR).convert("RGBA")
+    rnd = random.Random(20261207)
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    for _ in range(1200):                       # 纸纤维
+        x, y = rnd.uniform(0, w), rnd.uniform(0, h)
+        ln = rnd.uniform(6, 30)
+        ang = rnd.uniform(-0.18, 0.18)
+        c = rnd.choice([(150, 132, 104), (120, 104, 82), (184, 168, 138)])
+        ld.line([(x, y), (x + ln * math.cos(ang), y + ln * math.sin(ang))],
+                fill=c + (int(rnd.uniform(5, 16)),), width=SS)
+    img = Image.alpha_composite(img, layer)
+    bl = Image.new("RGBA", (w, h), (0, 0, 0, 0))   # 晕渍
+    bd = ImageDraw.Draw(bl)
+    for _ in range(9):
+        x, y = rnd.uniform(0, w), rnd.uniform(0, h)
+        rr = rnd.uniform(40, 130) * SS / 2
+        bd.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(150, 128, 96, int(rnd.uniform(5, 13))))
+    img = Image.alpha_composite(img, bl.filter(ImageFilter.GaussianBlur(10 * SS)))
+    _PAPER[key] = img
+    return img
+
+
+def _p_cover(layers, beat, p):
+    """封面：宣纸 + 枯笔圆相（0~0.30）→ 标题逐笔书写（0.30~0.90，右起竖排、
+    恒速行笔：一笔一画写完一个字再下一个字）→ 落款 + 朱印（0.88~1）。
+    layout：cover_sub 落款 / cover_seal_text 印文 / cover_cols 每列字数 /
+    cover_size 字号 / cover_enso_dx 圆相横偏 / cover_dx 标题横偏。"""
+    ink = (46, 40, 35)
+    # ---- 底：不再用亮宣纸（与正片暗金风格割裂），复用引擎暗金底 + 金尘氛围 ----
+    gl = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(gl)
+    rndg = random.Random(beat.seed + 7)
+    for i in range(52):
+        fx, fy0 = rndg.uniform(0.06, 0.94), rndg.uniform(0.05, 0.95)
+        fy = (fy0 - p * 0.05) % 1.0              # 缓缓上浮的金尘
+        rr = rndg.uniform(0.5, 1.7)
+        a = int(rndg.uniform(35, 115) * (0.5 + 0.5 * math.sin((p * 2.2 + i * 1.7))))
+        gd.ellipse(((fx * MW - rr) * SS, (fy * MH - rr) * SS,
+                    (fx * MW + rr) * SS, (fy * MH + rr) * SS), fill=GOLD + (max(0, a),))
+    layers.append(gl.filter(ImageFilter.GaussianBlur(0.8 * SS)))
+
+    # ---- 枯笔圆相：从右上起笔逆时针一整圈，收笔处飞白渐细 ----
+    cx = MW / 2 + L("cover_enso_dx", 10)
+    cyc = L("cover_enso_cy", MH * 0.46)
+    R = L("cover_enso_r", 106)
+    sweep = 320 * min(1.0, max(0.0, (p - 0.02) / 0.30))
+    layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    rnd = random.Random(beat.seed + 101)
+    A0 = -75.0
+    n = int(sweep / 1.5)
+    for i in range(n):
+        ang = math.radians(A0 - i * 1.5)
+        f = i / max(1, n)
+        wr = (7.0 - 4.2 * f) * (0.88 + 0.24 * rnd.random())
+        if f > 0.55 and rnd.random() < 0.09:    # 枯笔飞白
+            continue
+        x = cx + R * math.cos(ang)
+        y = cyc + R * math.sin(ang) * 1.05
+        rr = wr * SS
+        d.ellipse((int(x * SS - rr), int(y * SS - rr), int(x * SS + rr), int(y * SS + rr)),
+                  fill=GOLD + (int(150 + 70 * math.sin(f * math.pi)),))
+    fr_a2 = layer.split()[3].point(lambda v: int(v * 0.5))          # 辉光减半防雾
+    fr_glow = Image.merge("RGBA", (*layer.split()[:3], fr_a2))
+    layers.append(fr_glow.filter(ImageFilter.GaussianBlur(2.4 * SS)))   # 金圈辉光
+    layers.append(layer.filter(ImageFilter.GaussianBlur(0.3 * SS)))     # 较锐主体
+
+    # ---- 标题：右起竖排逐笔书写（恒速行笔，写完一个字再下一个字）----
+    text = _brush_sane(beat.text)
+    chars = list(text)
+    n = len(chars)
+    max_per_col = max(1, L("cover_cols", 4))
+    col_n = (n + max_per_col - 1) // max_per_col
+    size = L("cover_size", 0)
+    if size <= 0:
+        size = min(48.0, (MH * 0.52) / max(1, min(n, max_per_col)))
+    step = size * 1.32
+    cols = []                                     # 每列字符列表（右→左）
+    rest = list(chars)
+    for _ in range(col_n):
+        cols.append(rest[:max_per_col])
+        rest = rest[max_per_col:]
+    tcy = L("cover_text_cy", MH * 0.46)
+    x_right = MW / 2 + (col_n - 1) * step / 2 + L("cover_dx", -6)
+    slots = []                                    # 书写顺序槽位：(ch, x, y)
+    for ci, colchars in enumerate(cols):
+        sx = x_right - ci * step
+        y0 = tcy - (len(colchars) - 1) * step / 2
+        for ri, ch in enumerate(colchars):
+            slots.append((ch, sx, y0 + ri * step))
+
+    q = min(1.0, max(0.0, (p - 0.26) / 0.52))     # 提前至 78% 完成，留末段定格（3字封面末字不再发暗）
+    q = q * q * (3 - 2 * q)                       # smoothstep：起收笔柔，中段匀速
+    gink = (255, 214, 130)                        # 金漆（正片同色系）
+    # 沿用原笔顺时长做逐字浮现节奏；笔画本身改为霞鹜文楷细体直出（无描边、无毛笔墨团）
+    geoms = []
+    for ch, _, _ in slots:
+        g = _char_geom(ch, size)
+        geoms.append((ch, g, sum(L for _, L in g) if g else size * 2.2))
+    total = sum(gl for _, _, gl in geoms)
+    pen = q * total
+    wl = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    wd = ImageDraw.Draw(wl)
+    start = 0.0
+    for (ch, (sx, sy), (ch2, g, gl)) in zip([s[0] for s in slots],
+                                            [(s[1], s[2]) for s in slots], geoms):
+        frac = min(1.0, max(0.0, (pen - start) / gl))
+        start += gl
+        if frac <= 0.02:
+            continue
+        wd.text((int(sx * SS), int(sy * SS)), ch, font=_brush(size),
+                fill=gink + (int(235 * frac),), anchor="mm")
+    wl_a = wl.split()[3].point(lambda v: int(v * 0.5))   # 光晕减半：避免光雾包裹笔画
+    wl_glow = Image.merge("RGBA", (*wl.split()[:3], wl_a))
+    layers.append(wl_glow.filter(ImageFilter.GaussianBlur(2.2 * SS)))   # 金字辉光
+    layers.append(wl)                                    # 字体本身锐利，主体不再模糊
+
+    # ---- 落款 + 朱印 ----
+    tail = min(1.0, max(0.0, (p - 0.82) / 0.16))   # 提前到 p=0.82：落款有足够展示时间
+    if tail > 0.02:
+        tail_e = ease(tail)
+        tl = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+        td = ImageDraw.Draw(tl)
+        sub = L("cover_sub", "")
+        if sub:
+            td.text((int(MW / 2 * SS), int(MH * 0.80 * SS)), _brush_sane(sub),
+                    font=_brush(L("cover_sub_size", 13)), fill=GOLD_L + (int(235 * tail_e),), anchor="mm")
+            layers.append(tl)
+        seal_text = L("cover_seal_text", "")
+        if seal_text:
+            s_txt = [c for c in seal_text if "\u3400" <= c <= "\u9fff"]
+            s_sz = L("cover_seal_s", 25)
+            sl = Image.new("RGBA", (s_sz * SS * 2, s_sz * SS * 2), (0, 0, 0, 0))
+            sd = ImageDraw.Draw(sl)
+            pad = int(s_sz * 0.14 * SS)
+            half = s_sz * SS
+            sd.rectangle((half - s_sz * SS / 2, half - s_sz * SS / 2,
+                          half + s_sz * SS / 2, half + s_sz * SS / 2),
+                         fill=(186, 50, 40, int(245 * tail_e)),
+                         outline=(130, 28, 22, int(245 * tail_e)), width=SS)
+            sd.rectangle((half - s_sz * SS / 2 + pad // 2, half - s_sz * SS / 2 + pad // 2,
+                          half + s_sz * SS / 2 - pad // 2, half + s_sz * SS / 2 - pad // 2),
+                         outline=(238, 232, 220, int(220 * tail_e)), width=max(1, SS))
+            f_seal = _brush(max(8, int(s_sz * 0.36)))
+            k = len(s_txt)
+            if k == 4:                            # 2×2（右上起，传统回文序）
+                order = [(s_txt[0], 1, -1), (s_txt[1], -1, -1), (s_txt[2], 1, 1), (s_txt[3], -1, 1)]
+            else:                                 # 其余字数：竖排单列
+                order = [(c, 0, (j - (k - 1) / 2)) for j, c in enumerate(s_txt)]
+            for c, gx, gy in order:
+                sd.text((half + gx * s_sz * SS * 0.24, half + gy * s_sz * SS * 0.24), c,
+                        font=f_seal, fill=(242, 236, 224, int(240 * tail_e)), anchor="mm")
+            sl = sl.rotate(-3, resample=Image.BICUBIC, expand=True)
+            full = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+            scx = (MW / 2 + L("cover_seal_dx", 34)) * SS
+            scy = L("cover_seal_y", MH * 0.705) * SS
+            full.alpha_composite(sl, (int(scx - sl.width / 2), int(scy - sl.height / 2)))
+            layers.append(full)
+
+
+# ---------- 参考片复用件（源自「朝元」中国神谱位次图视频分析） ----------
+
+_CHAPTERS = None
+
+
+def _chapter_titles():
+    """81 章标题（数据驱动，供文字墙/星图使用）。"""
+    global _CHAPTERS
+    if _CHAPTERS is None:
+        try:
+            chs = json.load(open("data/daoist/daodejing.json")).get("chapters", [])
+            _CHAPTERS = [c.get("title", "") for c in chs]
+        except Exception:
+            _CHAPTERS = []
+    return _CHAPTERS
+
+
+_TEXT_WALL = None
+_WM_MASK = None
+
+
+def _wm_mask():
+    """水印清洁区遮罩（2026-12-06 反馈：水印压住 HUD/字幕/题款，画面显脏）。
+    顶部 HUD 区全清，底部字幕区/右侧题款列/左侧能量条大幅压暗，中部主视觉区保留。
+    缓存一次（遮罩与 drift 无关）。"""
+    global _WM_MASK
+    if _WM_MASK is None:
+        import numpy as np
+        W, H = MW * SS, MH * SS
+        ys = np.arange(H, dtype=np.float32) / SS          # 逻辑 y
+        xs = np.arange(W, dtype=np.float32) / SS          # 逻辑 x
+        vy = np.clip((ys - 128.0) / 42.0, 0.05, 1.0)      # 顶部 HUD 区（页眉/关键词/题款首段）全清→渐入
+        vy = np.minimum(vy, np.where(ys < 340, 1.0,
+                       np.clip(1.0 - (ys - 340.0) / 40.0 * 0.72, 0.28, 1.0)))  # 字幕区压到 28%
+        vx = np.clip(1.0 - (xs - (MW - 70.0)) / 18.0 * 0.7, 0.3, 1.0)           # 右侧题款列压到 30%
+        vx = np.minimum(vx, np.where(xs > 30, 1.0, 0.5))                        # 左侧能量条压半
+        m = (vy[None, :] * vx[:, None] * 255.0).astype(np.uint8)
+        _WM_MASK = Image.fromarray(m, "L")
+    return _WM_MASK
+
+
+def _text_wall(layers, drift=0.0):
+    """典籍文字墙底纹：81 章关键词铺满背景，极低透明度暗金小字缓慢横移视差。
+    只用关键词、不用章名（反馈：章名如「第N章」混在水印里像错位的 UI 文字）。
+    缓存一次、逐帧取窗口。"""
+    global _TEXT_WALL
+    if _TEXT_WALL is None:
+        words = []
+        try:
+            data = json.load(open("data/daoist/daodejing.json"))
+            for c in data.get("chapters", []):
+                words += (c.get("keywords") or [])
+        except Exception:
+            pass
+        if not words:
+            words = ["道可道非常道", "无名天地之始", "玄之又玄", "众妙之门"]
+        W2 = MW * 2
+        H2 = MH + 40
+        wall = Image.new("RGBA", (int(W2 * SS), int(H2 * SS)), (0, 0, 0, 0))
+        wd = ImageDraw.Draw(wall)
+        f = _kai(11)
+        rnd = random.Random(314159)
+        y = 14.0
+        while y < H2 - 10:
+            x = rnd.uniform(-30, 40)
+            while x < W2 - 60:
+                w = words[rnd.randrange(len(words))]
+                wd.text((int(x * SS), int(y * SS)), w, font=f,
+                        fill=GOLD + (int(rnd.uniform(9, 20)),))   # 反馈降噪：原 15-32 偏亮抢主体
+                x += f.getlength(w) / SS + rnd.uniform(10, 30)
+            y += rnd.uniform(27, 42)
+        _TEXT_WALL = wall
+    off = int((drift % 1.0) * MW * SS)
+    tile = _TEXT_WALL.crop((off, 0, off + MW * SS, int(MH * SS)))
+    tile.putalpha(ImageChops.multiply(tile.getchannel("A"),
+                                      _wm_mask().crop((off, 0, off + MW * SS, int(MH * SS)))))
+    layers.append(tile)
+
+
+def _core_ring(layers, cx, cy, R, e, rings=3):
+    """参考片核心视觉：多层倾斜透视金环 + 环上刻度 + 中心亮核十字星芒。"""
+    line = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    glow = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    d, g = ImageDraw.Draw(line), ImageDraw.Draw(glow)
+    rnd = random.Random(777)
+    for k in range(rings):
+        tilt = rnd.uniform(0.18, 0.44)              # 椭圆压扁率（透视倾斜）
+        rot = math.radians(rnd.uniform(-40, 40))
+        rr = R * (1.0 - k * 0.22)
+        ca, sa = math.cos(rot), math.sin(rot)
+        pts = []
+        for i in range(73):
+            a = 2 * math.pi * i / 72
+            x0, y0 = rr * math.cos(a), rr * math.sin(a) * tilt
+            pts.append((cx + x0 * ca - y0 * sa, cy + x0 * sa + y0 * ca))
+        d.line([(int(px * SS), int(py * SS)) for px, py in pts],
+               fill=_mix(GOLD, GOLD_L, 0.4) + (int(210 * e),), width=max(1, int(1.4 * SS)))
+        g.line([(int(px * SS), int(py * SS)) for px, py in pts],
+               fill=GOLD + (int(70 * e),), width=3 * SS)
+        for i in range(0, 36, 2):                    # 环上短刻度
+            a = 2 * math.pi * i / 36
+            x0, y0 = rr * math.cos(a), rr * math.sin(a) * tilt
+            x1, y1 = (rr + 6) * math.cos(a), (rr + 6) * math.sin(a) * tilt
+            d.line([(int((cx + x0 * ca - y0 * sa) * SS), int((cy + x0 * sa + y0 * ca) * SS)),
+                    (int((cx + x1 * ca - y1 * sa) * SS), int((cy + x1 * sa + y1 * ca) * SS))],
+                   fill=GOLD + (int(150 * e),), width=SS)
+    cr = R * 0.10                                    # 中心亮核：多层辉光 + 星芒
+    for rr_, aa in ((cr * 2.6, 60), (cr * 1.4, 130), (cr * 0.6, 235)):
+        g.ellipse((int((cx - rr_) * SS), int((cy - rr_) * SS),
+                   int((cx + rr_) * SS), int((cy + rr_) * SS)),
+                  fill=(255, 244, 214, int(aa * e)))
+    for ang, ln in ((0, 2.4), (90, 2.4), (45, 1.2), (135, 1.2)):
+        dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+        d.line([(int((cx - dx * cr * ln) * SS), int((cy - dy * cr * ln) * SS)),
+                (int((cx + dx * cr * ln) * SS), int((cy + dy * cr * ln) * SS))],
+               fill=(255, 246, 220, int(200 * e)), width=max(1, int(0.8 * SS)))
+    layers.append(_blur_soft(glow, 4 * SS))
+    layers.append(line.filter(ImageFilter.GaussianBlur(0.6 * SS)))
+
+
+def _ui_frame(layers, e):
+    """国风金框（全局）：静态边框 + 四角角标（用户要求：不要描摹动画）。
+    框内界 x∈[10,260] / y∈[44,444]（270×480 逻辑系）——所有动画元素不得越出。"""
+    fr_a = 165
+    fr = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(fr)
+    x0, y0, x1, y1 = 10, 44, MW - 10, MH - 36          # 底边收紧（原 MH-72 间距过大）
+    fd.rectangle((int(x0 * SS), int(y0 * SS), int(x1 * SS), int(y1 * SS)),
+                 outline=GOLD + (fr_a,), width=max(1, SS))
+    tick = 9                                            # 四角 L 形加粗角标
+    for corner in ((x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)):
+        ex, ey, sx, sy = corner
+        fd.line([(int(ex * SS), int(ey * SS)), (int((ex + sx * tick) * SS), int(ey * SS))],
+                fill=GOLD_L + (230,), width=2 * SS)
+        fd.line([(int(ex * SS), int(ey * SS)), (int(ex * SS), int((ey + sy * tick) * SS))],
+                fill=GOLD_L + (230,), width=2 * SS)
+    layers.append(fr)
+
+
+def _p_finale(layers, beat, p):
+    """结尾回环拍（参考「朝元」收尾）：81 章位次星盘 + 品牌落款。
+    黑盘双环 + 81 章点逐圈点亮（当前章金亮带引线标注）+ 中央透视环组亮核 +
+    下方衬线层级落款（大字 / 分隔线 / 小注）。"""
+    e = ease(p)
+    cx = MW / 2
+    cy = L("finale_cy", int(MH * 0.355))
+    R = L("finale_r", 104)
+    disc = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(disc)
+    dd.ellipse((int((cx - R) * SS), int((cy - R) * SS), int((cx + R) * SS), int((cy + R) * SS)),
+               fill=(12, 11, 16, 215))
+    for rr_, aa, wd_ in ((R, 200, 2), (R * 0.86, 120, 1)):
+        dd.ellipse((int((cx - rr_) * SS), int((cy - rr_) * SS), int((cx + rr_) * SS), int((cy + rr_) * SS)),
+                   outline=GOLD + (int(aa * e),), width=max(1, int(wd_ * SS)))
+    for i in range(72):                              # 外环刻度带
+        a = 2 * math.pi * i / 72
+        x0, y0 = cx + (R * 0.93) * math.cos(a), cy + (R * 0.93) * math.sin(a)
+        x1, y1 = cx + R * math.cos(a), cy + R * math.sin(a)
+        dd.line([(int(x0 * SS), int(y0 * SS)), (int(x1 * SS), int(y1 * SS))],
+                fill=GOLD + (int(90 * e),), width=SS)
+    layers.append(disc)
+    chs = _chapter_titles()
+    n = max(1, len(chs))
+    dots = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    dd2 = ImageDraw.Draw(dots)
+    lit = min(n, int(n * e * 1.15))
+    for i in range(n):
+        ring, pos = i % 3, i // 3
+        rr_ = R * (0.42 + 0.19 * ring)
+        a = 2 * math.pi * (pos / 27.0) + (0.12 if ring % 2 else 0.0)
+        x, y = cx + rr_ * math.cos(a), cy + rr_ * math.sin(a)
+        if i == 0:                                   # 当前章：金亮 + 引线 + 标签
+            ux, uy = math.cos(a), math.sin(a)
+            dd2.ellipse((int((x - 3) * SS), int((y - 3) * SS), int((x + 3) * SS), int((y + 3) * SS)),
+                        fill=(255, 246, 214, 245))
+            dd2.line([(int(x * SS), int(y * SS)),
+                      (int((x + ux * 15) * SS), int((y + uy * 15) * SS))],
+                     fill=GOLD_L + (170,), width=SS)
+            dd2.text((int((x + ux * 19) * SS), int((y + uy * 19) * SS)), "第一章",
+                     font=_kai(12), fill=GOLD_L + (int(235 * e),),
+                     anchor="lm" if ux >= 0 else "rm")
+        elif i < lit:
+            dd2.ellipse((int((x - 1.6) * SS), int((y - 1.6) * SS), int((x + 1.6) * SS), int((y + 1.6) * SS)),
+                        fill=GOLD + (int(150 + 60 * e),))
+        else:
+            dd2.ellipse((int((x - 1.1) * SS), int((y - 1.1) * SS), int((x + 1.1) * SS), int((y + 1.1) * SS)),
+                        fill=GOLD + (int(55 * e),))
+    layers.append(dots)
+    _core_ring(layers, cx, cy, R * 0.30, e, rings=2)
+    # 落款：大字 + 分隔线（中点圆点）+ 小注 —— 参考片片尾衬线层级
+    t_size = L("finale_t_size", 34)
+    ty = L("finale_ty", int(MH * 0.61))
+    tl = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tl)
+    td.text((int(cx * SS), int(ty * SS)), _brush_sane(beat.text), font=_brush(t_size),
+            fill=GOLD_L + (int(245 * e),), anchor="mm")
+    ly2 = ty + t_size * 0.95
+    for sgn in (-1, 1):
+        td.line([(int((cx + sgn * 26) * SS), int(ly2 * SS)),
+                 (int((cx + sgn * 96) * SS), int(ly2 * SS))],
+                fill=GOLD + (int(150 * e),), width=SS)
+    td.ellipse((int((cx - 1.5) * SS), int((ly2 - 1.5) * SS), int((cx + 1.5) * SS), int((ly2 + 1.5) * SS)),
+               fill=GOLD_L + (int(220 * e),))
+    td.text((int(cx * SS), int((ly2 + 18) * SS)), L("finale_sub", "八十一章 · 今启第一章"),
+            font=_kai(12), fill=GOLD + (int(200 * e),), anchor="mm")
+    layers.append(tl)
+
+
+_TRANS_HALO = None
+
+
+def _transition_halo():
+    """穿越式转场光晕（中央金晕，拍边界处淡入淡出）。缓存一次。"""
+    global _TRANS_HALO
+    if _TRANS_HALO is None:
+        h = Image.new("RGBA", (int(MW * SS), int(MH * SS)), (0, 0, 0, 0))
+        hd = ImageDraw.Draw(h)
+        hcx, hcy = MW * SS / 2, MH * SS * 0.44
+        maxr = math.hypot(MW * SS, MH * SS) * 0.62
+        steps = 16
+        for i in range(steps, 0, -1):
+            rr_ = maxr * i / steps
+            aa = int(90 * (1 - i / steps) ** 1.5)
+            hd.ellipse((hcx - rr_, hcy - rr_, hcx + rr_, hcy + rr_), fill=(255, 232, 180, aa))
+        _TRANS_HALO = h
+    return _TRANS_HALO
+
+
+def _bloom_pass(img):
+    """动画层亮部泛光：提取金色高光→大半径模糊→screen 叠回。
+    让线条/环组自带柔和光晕（参考片光感），只作用于动画层，字幕/标题不受影响。"""
+    rgb = img.convert("RGB")
+    lum = rgb.convert("L")
+    # 亮部掩码：只取高亮（金色主线条），阈值以上线性展开
+    bright = lum.point(lambda v: int(255 * max(0.0, (v - 150) / 105.0)))
+    bright = _blur_soft(bright, 2.5 * SS)
+    glow = Image.new("RGB", rgb.size, (0, 0, 0))
+    glow.paste(rgb, (0, 0), bright)                      # 只取亮部颜色做光晕
+    glow = glow.point(lambda v: int(v * 0.55))           # 强度收敛，不糊不刺眼
+    return ImageChops.screen(rgb, glow)                  # 返回 RGB：底图已是 RGB，省一次回转
 
 
 PRIMS = {
     "gather": _p_gather, "container": _p_container, "hook": _p_hook,
     "meridian": _p_meridian, "overflow": _p_overflow, "flow": _p_flow, "keyword": _p_keyword,
-    "tree": _p_tree, "heart": _p_heart,
+    "tree": _p_tree, "heart": _p_heart, "cover": _p_cover, "armillary": _p_armillary,
+    "finale": _p_finale,
 }
 
 
@@ -931,6 +2196,7 @@ class MysticRenderer:
         self.spec = spec
         self._base = _bg()
         self._beats = sorted(spec.beat_times)
+        self._sorted = sorted(spec.beats, key=lambda b: b.t)  # 不依赖外部已排序
 
     def _pulse_at(self, t):
         """最近强拍的衰减脉冲：强拍=1，间隔内指数衰减。"""
@@ -946,32 +2212,92 @@ class MysticRenderer:
         return math.exp(-dt * 5.0)
 
     def frame(self, t, scale=None):
-        global _BEAT_PULSE, _BEAT_LAYOUT
+        global _BEAT_PULSE, _BEAT_LAYOUT, _BEAT_LOCAL
         _BEAT_PULSE = self._pulse_at(t)
         scale = SCALE if scale is None else scale
-        layers = []
+        layers, ui_layers = [], []      # 动画层（吃 bloom 光效）/ UI 层（保持锐利）
         active, idx = None, 0
-        for i, b in enumerate(self.spec.beats):
+        for i, b in enumerate(self._sorted):
             if b.t <= t < b.t + b.dur:
                 active, idx = b, i
                 break
-        _BEAT_LAYOUT = dict(getattr(active, "layout", None) or {}) if active else {}
+        _BEAT_LAYOUT = {**prim_preset(active.kind),
+                        **(dict(getattr(active, "layout", None) or {}) if active else {})}
+        # 全片统一题款：配方顶层 side_text 自动注入正文拍（cover/finale 全屏独占不注入）
+        if (active and active.kind not in ("cover", "finale")
+                and "side_text" not in _BEAT_LAYOUT
+                and getattr(self.spec, "side_text", "")):
+            _BEAT_LAYOUT["side_text"] = self.spec.side_text
+        if active:
+            # 同类原语出现序号（自动变体轮换用）：同类第 N 次出现 → _occ=N
+            _BEAT_LAYOUT["_occ"] = sum(1 for b in self._sorted[:idx] if b.kind == active.kind)
+        globals()["_BEAT_RATE"] = (_BEAT_LAYOUT.get("ease") if isinstance(_BEAT_LAYOUT.get("ease"), str) else None)
+        _BEAT_LOCAL = (t - active.t) if active else None   # 拍内局部时间（秒），供入场/字幕过渡
         try:
             if active:
                 p = (t - active.t) / max(1e-6, active.dur)
+                # 典籍文字墙底纹（参考片复用）：除封面外全拍通用，极低透明度不抢主体
+                if _BEAT_LAYOUT.get("text_wall", True) and active.kind != "cover":
+                    _text_wall(layers, drift=active.t * 0.11 + p * 0.05)
                 fn = PRIMS.get(active.kind)
                 if fn:
                     fn(layers, active, p)
-            _ui_header(layers, self.spec, idx, len(self.spec.beats))
-            if active:
-                # 金句镜头为全屏独占画面，跳过能量条避免与大字重叠
-                if active.kind != "keyword":
-                    bar = 0.3 + 0.5 * (idx / max(1, len(self.spec.beats) - 1))
-                    _ui_energy_bar(layers, bar)
-                _ui_subtitle(layers, active.caption)
+                _ui_side_text(ui_layers, ease(p))    # 右侧竖排原文：全拍通用（古籍题款风）
+                if active.kind != "cover":
+                    _ui_frame(ui_layers, ease(p))    # 国风金框：全拍通用（用户要求每帧有框）
+            if active and active.kind == "cover":
+                pass                              # 封面全屏独占：无 HUD / 能量条 / 字幕
+            elif active and active.kind == "finale":
+                # 结尾回环拍：只留字幕（关注引导），无 HUD/能量条
+                _ui_subtitle(ui_layers, active.caption,
+                             enter=min(1.0, (t - active.t) / 0.45),
+                             exit_=min(1.0, (active.t + active.dur - t) / 0.3))
+            else:
+                _ui_header(ui_layers, self.spec, idx, len(self._sorted))
+                if active and active.kind != "keyword":
+                    # 金句镜头为全屏独占画面，跳过能量条避免与大字重叠
+                    bar = 0.3 + 0.5 * (idx / max(1, len(self._sorted) - 1))
+                    _ui_energy_bar(ui_layers, bar, label=getattr(self.spec, "hud_label", ""))
+                _ui_subtitle(ui_layers, active.caption if active else None,
+                             enter=min(1.0, (t - active.t) / 0.45) if active else 1.0,
+                             exit_=min(1.0, (active.t + active.dur - t) / 0.3) if active else 1.0)
         finally:
             _BEAT_LAYOUT = {}
-        out = self._base.convert("RGBA")
+            globals()["_BEAT_RATE"] = None
+            _BEAT_LOCAL = None
+        # 统一退场（motion 统一动效语言）：拍尾动画层整体淡出，吸入下一拍，消除硬切
+        if active:
+            exit_e = max(0.0, min(1.0, (active.t + active.dur - t) / float(_motion.MOTION["exit_dur"])))
+            if exit_e < 1.0:
+                k = _motion.get(_motion.MOTION["exit_curve"])(exit_e)
+                if k < 1.0:
+                    layers = [_scale_alpha(ly, k) for ly in layers]
+        out = self._base.copy()                      # RGB 底图：省去整帧 RGBA 转换/回转
         for ly in layers:
-            out = Image.alpha_composite(out, ly)
-        return out.convert("RGB").resize((MW * scale, MH * scale), Image.LANCZOS)
+            _paste_bbox(out, ly)
+        # 全局动画光效：亮部泛光（封面跳过，保住标题锐度）
+        if active and active.kind != "cover":
+            out = _bloom_pass(out)
+        for ly in ui_layers:
+            _paste_bbox(out, ly)
+        # 穿越式转场光晕（参考片镜头推进感）：拍边界 ±0.3s 内中央金晕淡入淡出
+        if t > 0.4:
+            edges = []
+            for b in self._sorted:
+                edges += [b.t, b.t + b.dur]
+            d_edge = min((abs(t - e_) for e_ in edges), default=99.0)
+            if d_edge < 0.3:
+                fade = 1 - d_edge / 0.3
+                h = _transition_halo()
+                r_, g_, b_, al = h.split()
+                halo = Image.merge("RGBA", (r_, g_, b_, al.point(lambda v: int(v * fade))))
+                out.paste(halo, (0, 0), halo)          # 不透明底上 paste-mask 与 alpha_composite 等价
+        # 全局节拍冲击：强拍瞬间叠一层低透明度暖光闪（指数衰减，α≤20/255 不刺眼）
+        pulse = _BEAT_PULSE
+        if pulse > 0.02:
+            flash = Image.new("RGBA", out.size, (255, 238, 200, int(20 * pulse)))
+            out.paste(flash, (0, 0), flash)
+        out = out.convert("RGB")                        # scale==SCALE：同尺寸 resize 是无效重采样，跳过
+        if scale != SCALE:
+            out = out.resize((MW * scale, MH * scale), Image.LANCZOS)
+        return out

@@ -1,0 +1,119 @@
+{
+ "chapter": 2,
+ "title": "道经·第二章",
+ "pian": "道经",
+ "keywords": [
+  "有无相生",
+  "对立",
+  "不居功"
+ ],
+ "narrative": {
+  "cover": {
+   "dur": 3.4,
+   "text": "道德经",
+   "sub": "第二章 · 天下皆知美之为美"
+  },
+  "chapter": {
+   "dur": 5.7
+  },
+  "body": {
+   "dur": 6.0
+  },
+  "finale": {
+   "dur": 5.8,
+   "text": "道德经",
+   "sub": "八十一章 · 今启第三章",
+   "caption": "§不尚贤，使民不争\n下期预告：高人为什么不立标杆？\n关注不迷路"
+  },
+  "bgm": "audio/bgm_ext.m4a",
+  "beats": "audio/beat_times_ext.json"
+ },
+ "rules": [
+  "每帧 = 一句原文(字幕金行) + 一句释义(字幕白行)",
+  "每帧必有动效主体",
+  "对仗句用同款或对仗动效",
+  "配对/大字必须逐字出自数据",
+  "封面/结尾文案在 narrative 节声明"
+ ],
+ "beats": [
+  {
+   "idx": 0,
+   "original": "天下皆知美之为美，斯恶已。",
+   "gloss": "天下的人都知道以美为美，这就是丑了。",
+   "prim": "flow",
+   "asset": {
+    "flow_variant": "taiji"
+   },
+   "big": "美之为美",
+   "note": "金↔紫双色分流=美丑相对（数据 visual：双色粒子互流）"
+  },
+  {
+   "idx": 1,
+   "original": "皆知善之为善，斯不善已。",
+   "gloss": "都知道以善为善，这就是恶了。",
+   "prim": "hook",
+   "asset": {},
+   "big": "善之为善",
+   "note": "紫钩硬拽=善恶反转，与句1对仗"
+  },
+  {
+   "idx": 2,
+   "original": "故有无相生，难易相成，长短相形，",
+   "gloss": "有和无是相互依存的，难和易是相互促成的，长和短互为比较，",
+   "prim": "flow",
+   "asset": {},
+   "big": "有无相生",
+   "note": "涟漪环=有无相生互为因果"
+  },
+  {
+   "idx": 3,
+   "original": "高下相倾，音声相和，前后相随，恒也。",
+   "gloss": "高和下互为方向，声响和回音相呼应，前边与后边相伴随。",
+   "prim": "armillary",
+   "asset": {},
+   "big": "高下相倾",
+   "note": "浑天仪=高下/前后方向相对"
+  },
+  {
+   "idx": 4,
+   "original": "是以圣人处无为之事，行不言之教，",
+   "gloss": "所以，圣人从事的事业，是排除一切人为努力的事业；圣人施行的教化，是超乎一切言语之外的教化。",
+   "prim": "container",
+   "asset": {},
+   "big": "无为之事",
+   "note": "空碗不注=无为不言之教"
+  },
+  {
+   "idx": 5,
+   "original": "万物作而弗始也，生而弗有，",
+   "gloss": "他兴起万物却不自以为大，生养而不据为己有，",
+   "prim": "gather",
+   "asset": {
+    "person_asset": "assets/daoist/lotus_line/lotus_line_alpha.png",
+    "asset_slim": 7
+   },
+   "big": "万物作",
+   "note": "莲花生发=万物作而不始"
+  },
+  {
+   "idx": 6,
+   "original": "为而弗恃也，功成而弗居。",
+   "gloss": "施予而不自恃其能，成了也不自居其功。",
+   "prim": "container",
+   "asset": {
+    "deep": true
+   },
+   "big": "功成而弗居",
+   "note": "深碗幽水=功成不居"
+  },
+  {
+   "idx": 7,
+   "original": "夫惟弗居，是以弗去。",
+   "gloss": "他不自居其功，其功却永恒不灭。",
+   "prim": "flow",
+   "asset": {},
+   "big": "是以弗去",
+   "note": "恒动涟漪=功不灭（对仗句3）"
+  }
+ ]
+}

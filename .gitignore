@@ -7,3 +7,9 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 *.log
+
+# 版权与本地文件：不入库
+audio/*.m4a
+references/
+.workbuddy/
+*.m4a

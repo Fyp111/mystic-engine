@@ -1,0 +1,144 @@
+{
+  "_doc": "全项目唯一风格档（style profile）：26 轮用户反馈沉淀的全部视觉结论固化于此。引擎/配方/QC 三方共同读取；改风格只改这里，配方永远不写像素参数。",
+  "fonts": {
+    "kai": "fonts/LXGWWenKai-Medium.ttf",
+    "brush_fallback": "fonts/MaShanZheng-Regular.ttf",
+    "policy": "正文与大字统一霞鹜文楷；无描边、无异色加粗（同色加粗仅限渐变正文 thick 参数）；毛笔字体仅作回退"
+  },
+  "asset_norms": {
+    "color": "gold",
+    "line_a": 1.0,
+    "glow_a": 0.55,
+    "tint_w": 0.15,
+    "slim": 7,
+    "policy": "素材一律金色；线稿亮度不额外提亮；GOLD_L 仅限星点/亮头小面积高光；太极走程序化几何（禁用骨架化素材）"
+  },
+  "subtitle": {
+    "original_prefix": "§",
+    "original_color": [
+      232,
+      190,
+      110
+    ],
+    "gloss_color": [
+      245,
+      240,
+      228
+    ],
+    "sub_size": 13,
+    "sub_gap": 19,
+    "sub_bottom": 96,
+    "max_lines": 5,
+    "max_chars": 20,
+    "policy": "每帧=一句原文(§金行)+一句解释(乳白行)配对；单层无描边；max_chars=画布宽270-金框内边距2×24 ÷ 字宽13≈18字，防释义行顶满全宽出框"
+  },
+  "side_text": {
+    "template": "{pian}·第{cn}章",
+    "x_off": 30,
+    "y0": 84,
+    "size": 10,
+    "cn": "一二三四五六七八九十"
+  },
+  "prim_layouts": {
+    "gather": {
+      "person_decor": false,
+      "gather_person_cy": 205,
+      "gather_person_scale": 2.15,
+      "gather_funnel_y": 24,
+      "funnel_fw": 62,
+      "asset_slim": 7
+    },
+    "container": {
+      "cont_cw": 205,
+      "cont_top": 200,
+      "cont_bot": 268,
+      "cont_rain_y0": 66,
+      "cont_rain_h": 130,
+      "cont_rain_spread": 100
+    },
+    "armillary": {
+      "armillary_cy": 205,
+      "armillary_r": 95
+    },
+    "flow": {
+      "flow_rings_cy": 205,
+      "flow_fork_src": 205,
+      "flow_fork_drop": 70
+    },
+    "cover": {
+      "cover_cols": 3,
+      "cover_sub_size": 12,
+      "cover_seal_text": "道",
+      "cover_seal_s": 24
+    },
+    "finale": {
+      "finale_cy": 166,
+      "finale_r": 100,
+      "finale_ty": 286,
+      "sub_bottom": 74
+    }
+  },
+  "hud": {
+    "label": "",
+    "policy": "能量条默认无文字标签（用户反馈：标签与主体脱节显乱）；需要时配方 hud_label 覆盖"
+  },
+  "portrait_layout": {
+    "header_x": 14,
+    "header_y": 10,
+    "header_ul_end": 104,
+    "header_ul_y": 26,
+    "page_x_off": 14,
+    "page_y": 10,
+    "bar_x": 22,
+    "bar_y0": 84,
+    "bar_y1": 250,
+    "kw_x": null,
+    "kw_y": 68,
+    "kw_size": 22,
+    "sub_size": 13,
+    "sub_gap": 19,
+    "sub_bottom": 96,
+    "gather_funnel_y": 86,
+    "gather_person_cy": 300,
+    "gather_person_scale": 1.55,
+    "cont_wave_y": 120,
+    "cont_rain_y0": 126,
+    "cont_rain_h": 90,
+    "cont_rain_spread": 118,
+    "cont_top": 268,
+    "cont_bot": 320,
+    "cont_cw": 176,
+    "pair_off": 64,
+    "pair_cy": 292,
+    "merid_cy": 280,
+    "merid_scale": 1.6,
+    "overflow_cy": 272,
+    "overflow_scale": 2.15,
+    "person_asset": "assets/meditator-front/person_alpha.png",
+    "container_asset": "assets/container/container_alpha.png",
+    "tree_asset": "assets/bloodline/bloodline_tree_alpha.png",
+    "heart_asset": "assets/bloodline/blood_heart_alpha.png",
+    "funnel_asset": "assets/funnel/funnel_alpha.png",
+    "big_kw_size": 38,
+    "funnel_fw": 56,
+    "funnel_sx": 84
+  },
+  "motion": {
+    "enter_curve": "spring",
+    "exit_curve": "ease_in_quad",
+    "exit_dur": 0.25,
+    "breathe_hz": 0.5,
+    "stagger": 0.12,
+    "policy": "统一动效语言：入场 spring / 退场 ease_in_quad 0.25s 淡出 / 全片呼吸基准 0.5Hz / 错峰 0.12s。曲线表=motion.py（Penner 全表+Manim+Remotion spring 开源公式移植）；拍级可用 layout.ease 覆盖"
+  },
+  "audio": {
+    "bgm_default": "audio/bgm_ext.m4a"
+  },
+  "qc": {
+    "golden_diff_pct": 0.6,
+    "golden_dir": "output/golden",
+    "golden_pix_thr": 24,
+    "body_keyword_warn": true,
+    "subtitle_pairing": "error"
+  }
+}

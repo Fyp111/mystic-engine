@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 140">
+  <!-- 远山三层线稿：既白·山形层层退远（项目自有线稿） -->
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="0,122 70,55 95,80 150,30 205,85 235,62 300,122" stroke-width="5.5" opacity="0.45"/>
+    <polyline points="20,122 90,72 130,100 180,58 235,102 270,88 300,116" stroke-width="5.5" opacity="0.7"/>
+    <polyline points="0,124 60,95 110,112 170,86 230,114 300,104" stroke-width="5.5"/>
+  </g>
+</svg>

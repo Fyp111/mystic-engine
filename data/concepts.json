@@ -1,0 +1,1043 @@
+{
+  "_meta": {
+    "name": "mystic-engine 概念素材数据库",
+    "version": "0.1.0",
+    "positioning": "玄幻/仙侠【文学设定】拆解——所有概念按'小说设定+民俗考据'双视角登记，与现实指导无关（过审安全基线）",
+    "updated": "2026-12-06",
+    "usage": "写新配方时先从这里抽概念（term/aliases/metaphor/primitives/safe_phrases），配好再跑 tools/db_build.py 做无遗漏+合规校验"
+  },
+  "concepts": [
+    {
+      "id": "qiyun",
+      "term": "气运",
+      "aliases": [
+        "气数",
+        "运数",
+        "金线",
+        "运线",
+        "气运值"
+      ],
+      "category": "worldview",
+      "definition": "小说设定中流动在人与宗门之间的抽象资源，决定机缘、宝物、贵人的流向。",
+      "metaphor": "天上落下的水：有容量（池深）、有阻力（口宽）、有流速（渠宽）",
+      "classic_note": "气数/命数观念源自汉代谶纬与民间命理文化，此处仅作文学化用与民俗知识介绍",
+      "primitives": [
+        "container",
+        "flow",
+        "gather"
+      ],
+      "sources": [
+        "dy-7709345388477582619",
+        "recipe-qiyun"
+      ],
+      "safe_phrases": [
+        "气运不是玄学，它像水",
+        "故事里的气运"
+      ],
+      "risk": "mid"
+    },
+    {
+      "id": "qiyun_zhi_zi",
+      "term": "气运之子",
+      "aliases": [
+        "天选之人",
+        "主角光环",
+        "天选"
+      ],
+      "category": "worldview",
+      "definition": "设定中天生'口子宽、池子深'的人，气运自然向他汇聚。",
+      "metaphor": "天生漏斗口宽+深池，雨水自己往他身上流",
+      "primitives": [
+        "gather",
+        "container"
+      ],
+      "sources": [
+        "dy-7709345388477582619"
+      ],
+      "safe_phrases": [
+        "天选靠天给"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "yingqiang",
+      "term": "硬抢",
+      "aliases": [
+        "截胡",
+        "夺运",
+        "钩子"
+      ],
+      "category": "mechanism",
+      "definition": "设定中用魔气直接拽走他人气运的行为；故事里必然失败，用来'先破后立'。",
+      "metaphor": "紫钩拽金线 → 水泼滚油当场炸开：抢到的归零，还倒烧自己",
+      "primitives": [
+        "hook",
+        "overflow"
+      ],
+      "sources": [
+        "dy-7709345388477582619",
+        "recipe-qiyun"
+      ],
+      "safe_phrases": [
+        "硬抢为什么失败"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "zhuangbuxia",
+      "term": "装不下",
+      "aliases": [
+        "溢走",
+        "浅池",
+        "容量不足",
+        "争者易溢",
+        "争高"
+      ],
+      "category": "mechanism",
+      "definition": "容器比喻的失败态：容量上限低，机缘来了接不住。",
+      "metaphor": "池浅满了就溢，攒 10 份漏 8 份",
+      "primitives": [
+        "overflow",
+        "container"
+      ],
+      "sources": [
+        "dy-7709345388477582619",
+        "recipe-qiyun"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "moz",
+      "term": "魔种",
+      "aliases": [
+        "染色",
+        "入口守卫"
+      ],
+      "category": "mechanism",
+      "definition": "设定中幼年种下的'改造器'：一边撑出运池空腔，一边在入口把气运染成魔气相容色。",
+      "metaphor": "海关改色：没染的气运碰魔气就炸，染过的安静融进去",
+      "primitives": [
+        "meridian",
+        "flow"
+      ],
+      "sources": [
+        "dy-7709345388477582619"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "yunchi",
+      "term": "运池",
+      "aliases": [
+        "第二池子",
+        "空腔",
+        "腰腹空腔"
+      ],
+      "category": "mechanism",
+      "definition": "魔种在体内撑出的专属储运空腔，容量直接翻倍；普通魔修没有。",
+      "metaphor": "人体经络剖面 + 腰腹第二个蓄水池",
+      "primitives": [
+        "meridian"
+      ],
+      "sources": [
+        "dy-7709345388477582619",
+        "recipe-qiyun"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "gaidao",
+      "term": "改道",
+      "aliases": [
+        "改流",
+        "运线改道"
+      ],
+      "category": "mechanism",
+      "definition": "不硬拽，让运线自己改道——阻力最小原则（水往低处流）。",
+      "metaphor": "在别人渠边挖好坑，水自己流过去",
+      "primitives": [
+        "flow"
+      ],
+      "sources": [
+        "dy-7709345388477582619",
+        "recipe-qiyun"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "fanshi",
+      "term": "反噬",
+      "aliases": [
+        "倒灌",
+        "反弹",
+        "倒烧",
+        "池干人亡"
+      ],
+      "category": "mechanism",
+      "definition": "抢来的运与原主之间连线未断；原主回收，运池被撕开、魔种炸裂——来得越快摔得越狠。",
+      "metaphor": "所有连线一起绷紧，气运顺线倒灌回去",
+      "primitives": [
+        "heart",
+        "overflow"
+      ],
+      "sources": [
+        "dy-7709345388477582619",
+        "recipe-mozong"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "yangyun",
+      "term": "养运",
+      "aliases": [
+        "养池",
+        "日拱一寸",
+        "养渠"
+      ],
+      "category": "method",
+      "definition": "设定中的正道：不抢不借，每天把池底挖深一寸、渠挖宽一毫。",
+      "metaphor": "池底每天挖深一寸，水位每天涨高一毫",
+      "primitives": [
+        "container",
+        "tree"
+      ],
+      "sources": [
+        "recipe-qiyun",
+        "recipe-xueyun"
+      ],
+      "safe_phrases": [
+        "气运不是抢来的"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "xueyun_anqu",
+      "term": "血脉暗渠",
+      "aliases": [
+        "暗渠",
+        "血脉渠",
+        "明渠暗渠",
+        "渠宽",
+        "渠宽分级",
+        "亲传",
+        "内门",
+        "外门"
+      ],
+      "category": "worldview",
+      "definition": "设定中气运的第二条通路：明渠在天上（雨），暗渠藏在血脉里（继承）。",
+      "metaphor": "地下暗渠 + 渠宽标尺（祖10/父5/孙2.5）",
+      "primitives": [
+        "tree"
+      ],
+      "sources": [
+        "dy-7709345388477582619",
+        "recipe-xueyun"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "daiyai_zheban",
+      "term": "代代折半",
+      "aliases": [
+        "渠宽折损",
+        "富不过三代"
+      ],
+      "category": "mechanism",
+      "definition": "血脉渠每传一代折损一半——民俗'富不过三代'的设定化解释。",
+      "metaphor": "祖辈渠宽 10，父辈剩 5，孙辈只剩 2.5",
+      "primitives": [
+        "tree",
+        "keyword"
+      ],
+      "sources": [
+        "recipe-xueyun"
+      ],
+      "classic_note": "《老子》'金玉满堂，莫之能守'的同源民间经验",
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "zuyin",
+      "term": "祖荫",
+      "aliases": [
+        "承荫",
+        "承荫也承债"
+      ],
+      "category": "mechanism",
+      "definition": "嫡脉子弟躺承祖辈渠宽；但暗渠双向，祖辈的债与仇也顺渠下灌。",
+      "metaphor": "渠给你水，也给你债",
+      "primitives": [
+        "container",
+        "overflow"
+      ],
+      "sources": [
+        "recipe-xueyun"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "zidou_fuyun",
+      "term": "子夺父运",
+      "aliases": [
+        "抽上游",
+        "世家败落"
+      ],
+      "category": "mechanism",
+      "definition": "魔种扎进血脉渠上游，晚辈抽长辈的运——多少世家败在这根管子上。",
+      "metaphor": "管子插进上游",
+      "primitives": [
+        "meridian",
+        "flow"
+      ],
+      "sources": [
+        "recipe-xueyun"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "mozong_zhaoren",
+      "term": "魔宗招人",
+      "aliases": [
+        "开山收徒",
+        "耗材补货"
+      ],
+      "category": "faction",
+      "definition": "设定中魔宗扩张的反常识逻辑：招的不是战力，是能接进宗门大池的'水管'。",
+      "metaphor": "新弟子=新管道，年均损耗三成，年年补货",
+      "primitives": [
+        "heart",
+        "tree",
+        "keyword"
+      ],
+      "sources": [
+        "dy-7709345388477582619",
+        "recipe-mozong"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "jiequ",
+      "term": "接渠",
+      "aliases": [
+        "拜师接渠",
+        "接进大池",
+        "先给你水",
+        "注水",
+        "功法丹药",
+        "洞府庇护"
+      ],
+      "category": "faction",
+      "definition": "拜师大礼的设定本质：个人小池并进宗门大池——先注水（功法丹药洞府），再建双向管道。",
+      "metaphor": "并入大池的接头",
+      "primitives": [
+        "hook",
+        "flow",
+        "container"
+      ],
+      "sources": [
+        "recipe-mozong"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "zhoutian_choushui",
+      "term": "周天抽水",
+      "aliases": [
+        "周天",
+        "损耗三成"
+      ],
+      "category": "mechanism",
+      "definition": "魔功每运转一个周天顺渠抽走约 3% 气运，不多但日夜不停。",
+      "metaphor": "信用卡分期利率：单笔小，累计致命",
+      "primitives": [
+        "meridian",
+        "overflow"
+      ],
+      "sources": [
+        "recipe-mozong"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "tianji_renduo",
+      "term": "天给与人夺",
+      "aliases": [
+        "天给",
+        "人夺",
+        "金句"
+      ],
+      "category": "theme",
+      "definition": "系列核心对仗：天选之人靠天给，魔门之子靠人夺。",
+      "metaphor": "",
+      "primitives": [
+        "keyword"
+      ],
+      "sources": [
+        "dy-7709345388477582619",
+        "recipe-qiyun"
+      ],
+      "safe_phrases": [
+        "天选靠天给，魔门靠人夺"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "zhuji",
+      "term": "筑基",
+      "aliases": [
+        "筑基三步",
+        "地基"
+      ],
+      "category": "cultivation",
+      "definition": "设定中修行第一阶；本库采用'抖进科学'向拆法：洗髓伐骨（细胞更新）→ 堵漏培元（睡眠与激素轴）→ 立稳态（反馈调节）。",
+      "metaphor": "盖楼先打地基；身体改造催不得",
+      "primitives": [
+        "gather",
+        "container",
+        "meridian"
+      ],
+      "sources": [
+        "dy-7708725429653343531"
+      ],
+      "classic_note": "丹道术语的文学化用；科学对应：细胞更新速率差异、HPG/HPA 轴、稳态反馈",
+      "safe_phrases": [
+        "设定里的筑基",
+        "用现代生理学类比"
+      ],
+      "risk": "mid"
+    },
+    {
+      "id": "xisui",
+      "term": "洗髓伐骨",
+      "aliases": [
+        "洗髓",
+        "易筋洗髓"
+      ],
+      "category": "cultivation",
+      "definition": "筑基第一步：让全身组织'能承载更高能量'——科学类比细胞自噬与修复（2016 诺奖机制），规律作息即'洗髓'。",
+      "metaphor": "老城改造：先更新快的组织，再强化骨骼，最后神经",
+      "primitives": [
+        "meridian",
+        "gather"
+      ],
+      "sources": [
+        "dy-7708725429653343531"
+      ],
+      "safe_phrases": [
+        "古人说的洗髓，今天看更像细胞更新"
+      ],
+      "risk": "mid"
+    },
+    {
+      "id": "dulou_peiyuan",
+      "term": "堵漏培元",
+      "aliases": [
+        "堵漏",
+        "培元"
+      ],
+      "category": "cultivation",
+      "definition": "筑基第二步：先堵最要命的漏（睡前一小时放下手机），让 HPG 轴（精力恢复）不被 HPA 轴（慢性焦虑）压制。",
+      "metaphor": "水池先补裂缝，再谈蓄水",
+      "primitives": [
+        "container",
+        "overflow"
+      ],
+      "sources": [
+        "dy-7708725429653343531"
+      ],
+      "safe_phrases": [
+        "睡前一小时放下手机"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "li_wentai",
+      "term": "立稳态",
+      "aliases": [
+        "立文稳态",
+        "动态平衡"
+      ],
+      "category": "cultivation",
+      "definition": "筑基第三步：在'丹田-经脉-细胞'之间建反馈调节——过剩就减，不足就补；硬件升级了，控制系统要匹配。",
+      "metaphor": "恒温器：体温血糖都靠反馈维持",
+      "primitives": [
+        "container",
+        "heart"
+      ],
+      "sources": [
+        "dy-7708725429653343531"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "huozishi",
+      "term": "活子时",
+      "aliases": [
+        "子时",
+        "无念而举"
+      ],
+      "category": "cultivation",
+      "definition": "丹道术语；科学化表述：深度放松时身体自发进入修复窗口（副交感切换）。**必须**用此框架写，禁用'天机''采补'等原教旨表述。",
+      "metaphor": "睡眠科学里的'入睡窗口'",
+      "primitives": [
+        "keyword",
+        "heart"
+      ],
+      "sources": [
+        "dy-7708725429653343531"
+      ],
+      "classic_note": "出自内丹传统语境，本库仅登记其民俗含义与科学类比",
+      "safe_phrases": [
+        "古人叫他活子时，今天看更像副交感神经接管"
+      ],
+      "risk": "high"
+    },
+    {
+      "id": "dantian_jingmai",
+      "term": "丹田经脉",
+      "aliases": [
+        "丹田",
+        "经脉",
+        "经络",
+        "真气"
+      ],
+      "category": "cultivation",
+      "definition": "民俗与武侠共用的身体坐标系统；画面上是人体剖面+腰腹发光核。只作设定/文化符号，不指涉真实生理。",
+      "metaphor": "身体里的水利系统",
+      "primitives": [
+        "meridian"
+      ],
+      "sources": [
+        "dy-7709345388477582619",
+        "dy-7708725429653343531"
+      ],
+      "classic_note": "经脉概念见于《黄帝内经》，属传统医学文化史范畴",
+      "safe_phrases": [
+        "设定里",
+        "武侠地图上的身体"
+      ],
+      "risk": "mid"
+    },
+    {
+      "id": "xinmo",
+      "term": "心魔",
+      "aliases": [
+        "魔气入体",
+        "心魔劫"
+      ],
+      "category": "cultivation",
+      "definition": "设定中修行者的内部故障；心理学化拆法=慢性焦虑与执念的具象化。",
+      "metaphor": "HPA 轴持续报警的系统弹窗",
+      "primitives": [
+        "heart",
+        "overflow"
+      ],
+      "sources": [
+        "dy-7708725429653343531"
+      ],
+      "safe_phrases": [
+        "心魔其实是焦虑的具象化"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "linggen",
+      "term": "灵根",
+      "aliases": [
+        "资质",
+        "根骨"
+      ],
+      "category": "worldview",
+      "definition": "设定中的先天容量差异：天生口子宽、池子深（对应气运之子）；用来讨论'天赋 vs 方法'。",
+      "metaphor": "天生池子深浅",
+      "primitives": [
+        "container",
+        "gather"
+      ],
+      "sources": [
+        "dy-7709345388477582619"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "jiyuan",
+      "term": "机缘",
+      "aliases": [
+        "宝物",
+        "贵人",
+        "泼天机缘"
+      ],
+      "category": "worldview",
+      "definition": "设定中随气运而来的资源雨：机缘、宝物、贵人往气运浓处凑。",
+      "metaphor": "天上下的雨，落在哪取决于渠",
+      "primitives": [
+        "gather",
+        "container"
+      ],
+      "sources": [
+        "dy-7709345388477582619",
+        "recipe-qiyun"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "dujie",
+      "term": "渡劫",
+      "aliases": [
+        "劫",
+        "天劫",
+        "心火"
+      ],
+      "category": "worldview",
+      "definition": "设定中的高压验收环节；比喻向拆法=系统的极限压力测试。",
+      "metaphor": "压力测试：扛过峰值才算验收",
+      "primitives": [
+        "heart",
+        "overflow"
+      ],
+      "sources": [
+        "asset-index"
+      ],
+      "safe_phrases": [
+        "设定里的渡劫"
+      ],
+      "risk": "mid"
+    },
+    {
+      "id": "yingyang_yinyang",
+      "term": "阴阳平衡",
+      "aliases": [
+        "阴阳",
+        "平衡",
+        "对立转化"
+      ],
+      "category": "theme",
+      "definition": "传统文化符号；画面符号=对立双色调（金/紫）。作民俗文化知识介绍。",
+      "metaphor": "双向暗渠：水与债对流",
+      "primitives": [
+        "flow"
+      ],
+      "sources": [
+        "asset-index"
+      ],
+      "classic_note": "《周易》阴阳观念，传统文化范畴",
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "asset_person",
+      "term": "打坐人形",
+      "aliases": [
+        "meditator",
+        "人形轮廓",
+        "发光剪影"
+      ],
+      "category": "asset",
+      "definition": "主角符号资产：Lorc 剪影骨架+mystic 发光层，任意配色再生成（AssetPipeline/mystic_person_svg.py）。",
+      "metaphor": "",
+      "primitives": [
+        "gather",
+        "meridian",
+        "overflow",
+        "hook",
+        "flow"
+      ],
+      "sources": [
+        "asset-index"
+      ],
+      "asset_paths": [
+        "AssetPipeline/cache/mystic-deco/persons/meditator_gold.svg"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "asset_fate",
+      "term": "命运意象资产",
+      "aliases": [
+        "命运之轮",
+        "塔罗",
+        "全视之眼",
+        "龙珠",
+        "神龛",
+        "莲花",
+        "阴阳图标"
+      ],
+      "category": "asset",
+      "definition": "game-icons（CC BY 3.0，署名 Lorc/作者）修仙意象包，索引见 AssetPipeline/index/assets.jsonl，category=mystic-deco。",
+      "metaphor": "",
+      "primitives": [
+        "keyword",
+        "gather",
+        "heart"
+      ],
+      "sources": [
+        "asset-index"
+      ],
+      "asset_paths": [
+        "caro-asercion/tarot-10-wheel-of-fortune",
+        "delapouite/all-seeing-eye",
+        "delapouite/dragon-orb",
+        "lorc/lotus",
+        "delapouite/yin-yang"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "xiaochi",
+      "term": "小池",
+      "aliases": [
+        "人人有池",
+        "自带水源",
+        "散修",
+        "水源"
+      ],
+      "category": "worldview",
+      "definition": "设定中每个修行者修行十年都会攒下一口自己的小池；散修的池再浅，也是自带水源——这就是宗门盯上的'管道'。",
+      "metaphor": "人人自带一口井",
+      "primitives": [
+        "container"
+      ],
+      "sources": [
+        "recipe-mozong"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "daoist_philosophy",
+      "term": "道家思想",
+      "aliases": [
+        "道家哲学",
+        "老庄",
+        "老子",
+        "庄子"
+      ],
+      "category": "theme",
+      "definition": "先秦哲学流派，尚柔、贵无、法自然；本项目的第二内容赛道，定位=哲学思想+文学+民俗文化知识，非宗教教义阐释。",
+      "metaphor": "",
+      "primitives": [
+        "keyword",
+        "gather"
+      ],
+      "sources": [
+        "classic-laozi",
+        "classic-zhuangzi"
+      ],
+      "safe_phrases": [
+        "道家思想里",
+        "老子的比喻"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "dao",
+      "term": "道体",
+      "aliases": [
+        "道",
+        "大道",
+        "常道"
+      ],
+      "category": "theme",
+      "definition": "道家哲学的核心概念：万物运行的总法则，不可尽言——'道可道，非常道'。",
+      "metaphor": "风箱：越掏越有；深池：用之不盈",
+      "primitives": [
+        "gather",
+        "container",
+        "keyword"
+      ],
+      "sources": [
+        "classic-laozi"
+      ],
+      "classic_note": "《老子》公版原文",
+      "safe_phrases": [
+        "道家思想里"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "shangshan_ruoshui",
+      "term": "上善若水",
+      "aliases": [
+        "水善利万物",
+        "不争",
+        "处下",
+        "夫唯不争",
+        "七个善",
+        "居善地",
+        "水往低处",
+        "百谷王",
+        "江海",
+        "善下之"
+      ],
+      "category": "theme",
+      "definition": "《老子》第八章：最高的善像水——利万物而不争，处众人之所恶，故几于道。",
+      "metaphor": "水往低处流，绕开硬碰硬，低处池子最大",
+      "primitives": [
+        "flow",
+        "container",
+        "keyword"
+      ],
+      "sources": [
+        "classic-laozi"
+      ],
+      "classic_note": "《老子·八章》原文：'上善若水。水善利万物而不争，处众人之所恶，故几于道。'",
+      "safe_phrases": [
+        "处世的哲学",
+        "不是玄学，是策略"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "wuwei",
+      "term": "无为",
+      "aliases": [
+        "无为而治",
+        "为无为"
+      ],
+      "category": "theme",
+      "definition": "道家方法论：不硬造声势、不顺私欲妄为，让系统按自己的规律走。",
+      "metaphor": "闸住支流，主池自然清",
+      "primitives": [
+        "container",
+        "keyword"
+      ],
+      "sources": [
+        "classic-laozi"
+      ],
+      "safe_phrases": [
+        "道家思想里的无为"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "youwu_xiangsheng",
+      "term": "有无相生",
+      "aliases": [
+        "对立转化",
+        "难易相成",
+        "长短相形"
+      ],
+      "category": "theme",
+      "definition": "《老子》第二章：一切对立面互相成就——美丑、有无、难易互为因果。",
+      "metaphor": "金紫双色粒子互流，一增一减",
+      "primitives": [
+        "flow",
+        "keyword"
+      ],
+      "sources": [
+        "classic-laozi"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "mingshi",
+      "term": "出口即变",
+      "aliases": [
+        "话一出口",
+        "固定成字",
+        "漏掉"
+      ],
+      "category": "daoist",
+      "definition": "对'道可道非常道'的当代解读：话一出口就固定成字，字一落地就漏掉没说出口的大部分——语言对实相是有损压缩。",
+      "metaphor": "复制文件：每次转存都丢一点画质",
+      "primitives": [
+        "flow"
+      ],
+      "sources": [
+        "classic-laozi"
+      ],
+      "safe_phrases": [
+        "道家思想里的语言观"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "mingkemming",
+      "term": "名可名",
+      "aliases": [
+        "非常名",
+        "名字",
+        "命名"
+      ],
+      "category": "daoist",
+      "definition": "《老子》第一章：名可名，非常名——能叫出来的名字，对应不了恒常的实相。",
+      "metaphor": "标签贴不住流水",
+      "primitives": [
+        "keyword"
+      ],
+      "sources": [
+        "classic-laozi"
+      ],
+      "classic_note": "《老子·一章》原文",
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "wuming",
+      "term": "无名",
+      "aliases": [
+        "天地之始",
+        "空池子",
+        "什么都不是"
+      ],
+      "category": "daoist",
+      "definition": "《老子》第一章：无名，天地之始——万物尚未区分时的一片虚空，原文比作开端。",
+      "metaphor": "一口空池子",
+      "primitives": [
+        "container"
+      ],
+      "sources": [
+        "classic-laozi"
+      ],
+      "classic_note": "《老子·一章》原文",
+      "safe_phrases": [
+        "哲学上的起点"
+      ],
+      "risk": "low"
+    },
+    {
+      "id": "youming",
+      "term": "有名",
+      "aliases": [
+        "万物之母",
+        "一旦命名"
+      ],
+      "category": "daoist",
+      "definition": "《老子》第一章：有名，万物之母——命名与区分一旦发生，万物从虚空中显现。",
+      "metaphor": "点一下，虚空里聚出万物",
+      "primitives": [
+        "gather",
+        "keyword"
+      ],
+      "sources": [
+        "classic-laozi"
+      ],
+      "classic_note": "《老子·一章》原文",
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "changwu",
+      "term": "常无观妙",
+      "aliases": [
+        "常无",
+        "观其妙",
+        "空处",
+        "常无·观妙"
+      ],
+      "category": "daoist",
+      "definition": "《老子》第一章：故常无，欲以观其妙——从'无'的角度看万物的奥妙；空处才有全部可能。",
+      "metaphor": "空房间才装得下任何家具",
+      "primitives": [
+        "container"
+      ],
+      "sources": [
+        "classic-laozi"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "changyou",
+      "term": "常有观徼",
+      "aliases": [
+        "常有",
+        "观其徼",
+        "边界",
+        "常为·观徼",
+        "常有·观徼"
+      ],
+      "category": "daoist",
+      "definition": "《老子》第一章：常有，欲以观其徼——从'有'的角度看事物的边界与分寸。徼=边界。",
+      "metaphor": "池子的岸线",
+      "primitives": [
+        "container",
+        "keyword"
+      ],
+      "sources": [
+        "classic-laozi"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "tongchu",
+      "term": "同出异名",
+      "aliases": [
+        "同出而异名",
+        "同出一源",
+        "同一池水",
+        "同出异名"
+      ],
+      "category": "daoist",
+      "definition": "《老子》第一章：此两者同出而异名——无与有同出一源，只是名字不同，像同一池水的深与浅。",
+      "metaphor": "同一池水的深与浅",
+      "primitives": [
+        "flow"
+      ],
+      "sources": [
+        "classic-laozi"
+      ],
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "xuan",
+      "term": "玄之又玄",
+      "aliases": [
+        "玄",
+        "深不见底",
+        "深了再深"
+      ],
+      "category": "daoist",
+      "definition": "《老子》第一章：同谓之玄，玄之又玄——无与有都幽深难测，深了又深。",
+      "metaphor": "双重深池",
+      "primitives": [
+        "keyword",
+        "container"
+      ],
+      "sources": [
+        "classic-laozi"
+      ],
+      "classic_note": "《老子·一章》原文",
+      "safe_phrases": [],
+      "risk": "low"
+    },
+    {
+      "id": "zhongmiao",
+      "term": "众妙之门",
+      "aliases": [
+        "一切奥妙",
+        "涌出来的入口",
+        "门"
+      ],
+      "category": "daoist",
+      "definition": "《老子》第一章结尾：玄之又玄，众妙之门——最深幽处，是一切奥妙涌出的入口。",
+      "metaphor": "万物涌出的门",
+      "primitives": [
+        "keyword"
+      ],
+      "sources": [
+        "classic-laozi"
+      ],
+      "classic_note": "《老子·一章》原文",
+      "safe_phrases": [],
+      "risk": "low"
+    }
+  ]
+}

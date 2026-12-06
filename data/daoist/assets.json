@@ -1,0 +1,901 @@
+{
+  "_meta": "道家素材资产清单（引擎用 alpha 蒙版）",
+  "assets": [
+    {
+      "slug": "cloud_a",
+      "category": "云纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "背景流动云层 / 气机隐喻",
+      "file": "assets/daoist/cloud_a/cloud_a_alpha.png",
+      "coverage": "11.2%"
+    },
+    {
+      "slug": "cloud_b",
+      "category": "云纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "大场面云海",
+      "file": "assets/daoist/cloud_b/cloud_b_alpha.png",
+      "coverage": "3.1%"
+    },
+    {
+      "slug": "cloud_c",
+      "category": "云纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "单朵祥云（关键词旁装饰）",
+      "file": "assets/daoist/cloud_c/cloud_c_alpha.png",
+      "coverage": "9.6%"
+    },
+    {
+      "slug": "cloud_d",
+      "category": "云纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "繁密云纹底纹",
+      "file": "assets/daoist/cloud_d/cloud_d_alpha.png",
+      "coverage": "6.1%"
+    },
+    {
+      "slug": "cloud_e",
+      "category": "云纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "小云点缀",
+      "file": "assets/daoist/cloud_e/cloud_e_alpha.png",
+      "coverage": "4.9%"
+    },
+    {
+      "slug": "cloud_f",
+      "category": "云纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "卷云（水流比喻伴生）",
+      "file": "assets/daoist/cloud_f/cloud_f_alpha.png",
+      "coverage": "8.4%"
+    },
+    {
+      "slug": "cloud_g",
+      "category": "云纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "连片云纹",
+      "file": "assets/daoist/cloud_g/cloud_g_alpha.png",
+      "coverage": "7.0%"
+    },
+    {
+      "slug": "cloud_h",
+      "category": "云纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "简约云纹",
+      "file": "assets/daoist/cloud_h/cloud_h_alpha.png",
+      "coverage": "11.3%"
+    },
+    {
+      "slug": "fret_a",
+      "category": "回字纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "HUD 边框 / 印章底纹",
+      "file": "assets/daoist/fret_a/fret_a_alpha.png",
+      "coverage": "7.4%"
+    },
+    {
+      "slug": "fret_b",
+      "category": "回字纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "标题栏装饰",
+      "file": "assets/daoist/fret_b/fret_b_alpha.png",
+      "coverage": "15.7%"
+    },
+    {
+      "slug": "shou",
+      "category": "寿字纹",
+      "source": "chinese-patterns(MIT)",
+      "use": " longevity 主题印章（备用）",
+      "file": "assets/daoist/shou/shou_alpha.png",
+      "coverage": "17.0%"
+    },
+    {
+      "slug": "yinyang",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, delapouite)",
+      "use": "平衡/转化（阴阳）",
+      "file": "assets/daoist/yinyang/yinyang_alpha.png",
+      "coverage": "10.3%"
+    },
+    {
+      "slug": "lotus",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, Lorc)",
+      "use": "清净/坐忘",
+      "file": "assets/daoist/lotus/lotus_alpha.png",
+      "coverage": "11.7%"
+    },
+    {
+      "slug": "dragon_orb",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, delapouite)",
+      "use": "内丹/道丹",
+      "file": "assets/daoist/dragon_orb/dragon_orb_alpha.png",
+      "coverage": "19.7%"
+    },
+    {
+      "slug": "wheel_fortune",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, caro-asercion)",
+      "use": "命数/运化",
+      "file": "assets/daoist/wheel_fortune/wheel_fortune_alpha.png",
+      "coverage": "17.7%"
+    },
+    {
+      "slug": "ripple",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "涟漪：话语出口散成环（道可道篇 flow 拍）",
+      "file": "assets/daoist/ripple/ripple_alpha.png",
+      "coverage": "15.1%"
+    },
+    {
+      "slug": "fork",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "一源两流：有无同出而异名（flow 拍）",
+      "file": "assets/daoist/fork/fork_alpha.png",
+      "coverage": "4.8%"
+    },
+    {
+      "slug": "taiji_line",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "太极描边线稿（gather 拍人物位替换）",
+      "file": "assets/daoist/taiji_line/taiji_line_alpha.png",
+      "coverage": "17.2%"
+    },
+    {
+      "slug": "lotus_line",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "莲花描边线稿（有名·万物之母）",
+      "file": "assets/daoist/lotus_line/lotus_line_alpha.png",
+      "coverage": "22.8%"
+    },
+    {
+      "slug": "corner_a",
+      "category": "角点",
+      "source": "chinese-patterns(MIT)",
+      "use": "HUD 四角角饰",
+      "file": "assets/daoist/corner_a/corner_a_alpha.png",
+      "coverage": "28.1%"
+    },
+    {
+      "slug": "corner_b",
+      "category": "角点",
+      "source": "chinese-patterns(MIT)",
+      "use": "标题框角饰",
+      "file": "assets/daoist/corner_b/corner_b_alpha.png",
+      "coverage": "23.3%"
+    },
+    {
+      "slug": "corner_c",
+      "category": "角点",
+      "source": "chinese-patterns(MIT)",
+      "use": "数据面板角饰",
+      "file": "assets/daoist/corner_c/corner_c_alpha.png",
+      "coverage": "11.5%"
+    },
+    {
+      "slug": "corner_d",
+      "category": "角点",
+      "source": "chinese-patterns(MIT)",
+      "use": "印章角饰",
+      "file": "assets/daoist/corner_d/corner_d_alpha.png",
+      "coverage": "11.6%"
+    },
+    {
+      "slug": "corner_fret_a",
+      "category": "回纹角点",
+      "source": "chinese-patterns(MIT)",
+      "use": "全屏边框角",
+      "file": "assets/daoist/corner_fret_a/corner_fret_a_alpha.png",
+      "coverage": "28.4%"
+    },
+    {
+      "slug": "corner_fret_b",
+      "category": "回纹角点",
+      "source": "chinese-patterns(MIT)",
+      "use": "子面板角",
+      "file": "assets/daoist/corner_fret_b/corner_fret_b_alpha.png",
+      "coverage": "30.6%"
+    },
+    {
+      "slug": "fret_c",
+      "category": "回字纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "分隔条纹样",
+      "file": "assets/daoist/fret_c/fret_c_alpha.png",
+      "coverage": "12.1%"
+    },
+    {
+      "slug": "fret_d",
+      "category": "回字纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "边条底纹",
+      "file": "assets/daoist/fret_d/fret_d_alpha.png",
+      "coverage": "15.4%"
+    },
+    {
+      "slug": "fret_e",
+      "category": "回字纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "角框连接纹",
+      "file": "assets/daoist/fret_e/fret_e_alpha.png",
+      "coverage": "7.4%"
+    },
+    {
+      "slug": "fret_f",
+      "category": "回字纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "连续边框纹",
+      "file": "assets/daoist/fret_f/fret_f_alpha.png",
+      "coverage": "17.4%"
+    },
+    {
+      "slug": "fu",
+      "category": "福字纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "福字印章（金句落款）",
+      "file": "assets/daoist/fu/fu_alpha.png",
+      "coverage": "14.0%"
+    },
+    {
+      "slug": "shou_b",
+      "category": "寿字纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "摄生章印章（第二枚）",
+      "file": "assets/daoist/shou_b/shou_b_alpha.png",
+      "coverage": "17.7%"
+    },
+    {
+      "slug": "cloud_i",
+      "category": "云纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "卷云（气机上升）",
+      "file": "assets/daoist/cloud_i/cloud_i_alpha.png",
+      "coverage": "4.1%"
+    },
+    {
+      "slug": "cloud_j",
+      "category": "云纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "如意云头",
+      "file": "assets/daoist/cloud_j/cloud_j_alpha.png",
+      "coverage": "7.5%"
+    },
+    {
+      "slug": "cloud_k",
+      "category": "云纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "流云横带",
+      "file": "assets/daoist/cloud_k/cloud_k_alpha.png",
+      "coverage": "4.8%"
+    },
+    {
+      "slug": "cloud_l",
+      "category": "云纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "团云",
+      "file": "assets/daoist/cloud_l/cloud_l_alpha.png",
+      "coverage": "5.9%"
+    },
+    {
+      "slug": "cloud_m",
+      "category": "云纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "散云",
+      "file": "assets/daoist/cloud_m/cloud_m_alpha.png",
+      "coverage": "6.3%"
+    },
+    {
+      "slug": "beast",
+      "category": "动物纹",
+      "source": "chinese-patterns(MIT)",
+      "use": "动物纹样（异志/神兽旁注）",
+      "file": "assets/daoist/beast/beast_alpha.png",
+      "coverage": "5.3%"
+    },
+    {
+      "slug": "enlightenment",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "开悟/顿悟瞬间",
+      "file": "assets/daoist/enlightenment/enlightenment_alpha.png",
+      "coverage": "11.3%"
+    },
+    {
+      "slug": "meditation",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "坐忘/静坐",
+      "file": "assets/daoist/meditation/meditation_alpha.png",
+      "coverage": "9.1%"
+    },
+    {
+      "slug": "candle_flame",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "烛火/微明",
+      "file": "assets/daoist/candle_flame/candle_flame_alpha.png",
+      "coverage": "8.0%"
+    },
+    {
+      "slug": "droplets",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "水滴（上善若水）",
+      "file": "assets/daoist/droplets/droplets_alpha.png",
+      "coverage": "12.0%"
+    },
+    {
+      "slug": "waves",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "波浪（水喻季主打）",
+      "file": "assets/daoist/waves/waves_alpha.png",
+      "coverage": "13.5%"
+    },
+    {
+      "slug": "wave_crest",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "浪头（激流/勇退）",
+      "file": "assets/daoist/wave_crest/wave_crest_alpha.png",
+      "coverage": "16.5%"
+    },
+    {
+      "slug": "heavy_rain",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "天雨（天地不仁/甘雨）",
+      "file": "assets/daoist/heavy_rain/heavy_rain_alpha.png",
+      "coverage": "8.8%"
+    },
+    {
+      "slug": "wind_hole",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "风穴（橐龠比喻）",
+      "file": "assets/daoist/wind_hole/wind_hole_alpha.png",
+      "coverage": "13.8%"
+    },
+    {
+      "slug": "mirror_mirror",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "玄鉴/心镜",
+      "file": "assets/daoist/mirror_mirror/mirror_mirror_alpha.png",
+      "coverage": "13.7%"
+    },
+    {
+      "slug": "teapot",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "茶壶（冲虚/空杯）",
+      "file": "assets/daoist/teapot/teapot_alpha.png",
+      "coverage": "9.4%"
+    },
+    {
+      "slug": "tied_scroll",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "束卷（典籍）",
+      "file": "assets/daoist/tied_scroll/tied_scroll_alpha.png",
+      "coverage": "10.6%"
+    },
+    {
+      "slug": "scroll_unfurled",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "展卷（读经）",
+      "file": "assets/daoist/scroll_unfurled/scroll_unfurled_alpha.png",
+      "coverage": "10.8%"
+    },
+    {
+      "slug": "book_cover",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "经书",
+      "file": "assets/daoist/book_cover/book_cover_alpha.png",
+      "coverage": "17.8%"
+    },
+    {
+      "slug": "broadsword",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "兵事章主视觉",
+      "file": "assets/daoist/broadsword/broadsword_alpha.png",
+      "coverage": "7.6%"
+    },
+    {
+      "slug": "bamboo",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "竹（虚心/有节）",
+      "file": "assets/daoist/bamboo/bamboo_alpha.png",
+      "coverage": "15.6%"
+    },
+    {
+      "slug": "sunbeams",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "天光（大道如光）",
+      "file": "assets/daoist/sunbeams/sunbeams_alpha.png",
+      "coverage": "15.8%"
+    },
+    {
+      "slug": "night_sky",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "夜空（玄之又玄）",
+      "file": "assets/daoist/night_sky/night_sky_alpha.png",
+      "coverage": "13.1%"
+    },
+    {
+      "slug": "leaf_swirl",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "落叶随风（希言自然）",
+      "file": "assets/daoist/leaf_swirl/leaf_swirl_alpha.png",
+      "coverage": "12.5%"
+    },
+    {
+      "slug": "sprout",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "新芽（万物生长）",
+      "file": "assets/daoist/sprout/sprout_alpha.png",
+      "coverage": "7.0%"
+    },
+    {
+      "slug": "seedling",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, delapouite)",
+      "use": "幼苗（复归其根）",
+      "file": "assets/daoist/seedling/seedling_alpha.png",
+      "coverage": "10.4%"
+    },
+    {
+      "slug": "bridge",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "桥（渡/有无之间）",
+      "file": "assets/daoist/bridge/bridge_alpha.png",
+      "coverage": "7.2%"
+    },
+    {
+      "slug": "ink_swirl",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "水墨旋（混沌初开）",
+      "file": "assets/daoist/ink_swirl/ink_swirl_alpha.png",
+      "coverage": "10.7%"
+    },
+    {
+      "slug": "quill_ink",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "笔墨（著述/自产释文）",
+      "file": "assets/daoist/quill_ink/quill_ink_alpha.png",
+      "coverage": "7.5%"
+    },
+    {
+      "slug": "peaks",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "群山（山喻）",
+      "file": "assets/daoist/peaks/peaks_alpha.png",
+      "coverage": "7.7%"
+    },
+    {
+      "slug": "stone_block",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "石（朴/大巧若拙）",
+      "file": "assets/daoist/stone_block/stone_block_alpha.png",
+      "coverage": "11.0%"
+    },
+    {
+      "slug": "field",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "田（无为之治）",
+      "file": "assets/daoist/field/field_alpha.png",
+      "coverage": "16.9%"
+    },
+    {
+      "slug": "stone_tower",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, lorc)",
+      "use": "塔楼（九层之台）",
+      "file": "assets/daoist/stone_tower/stone_tower_alpha.png",
+      "coverage": "14.2%"
+    },
+    {
+      "slug": "tarot_star",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, caro-asercion)",
+      "use": "星（希望/天象）",
+      "file": "assets/daoist/tarot_star/tarot_star_alpha.png",
+      "coverage": "13.4%"
+    },
+    {
+      "slug": "tarot_moon",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, caro-asercion)",
+      "use": "月（盈亏/阴晴）",
+      "file": "assets/daoist/tarot_moon/tarot_moon_alpha.png",
+      "coverage": "16.8%"
+    },
+    {
+      "slug": "tarot_sun",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, caro-asercion)",
+      "use": "日（阴阳之阳）",
+      "file": "assets/daoist/tarot_sun/tarot_sun_alpha.png",
+      "coverage": "15.6%"
+    },
+    {
+      "slug": "tarot_hermit",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, caro-asercion)",
+      "use": "隐士（独处/守静）",
+      "file": "assets/daoist/tarot_hermit/tarot_hermit_alpha.png",
+      "coverage": "9.8%"
+    },
+    {
+      "slug": "magic_potion",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, delapouite)",
+      "use": "丹药（文学设定口径，禁现实功效）",
+      "file": "assets/daoist/magic_potion/magic_potion_alpha.png",
+      "coverage": "15.8%"
+    },
+    {
+      "slug": "fire_shrine",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, delapouite)",
+      "use": "火坛（炉火）",
+      "file": "assets/daoist/fire_shrine/fire_shrine_alpha.png",
+      "coverage": "12.3%"
+    },
+    {
+      "slug": "moon_orbit",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, delapouite)",
+      "use": "月轨（周行不殆）",
+      "file": "assets/daoist/moon_orbit/moon_orbit_alpha.png",
+      "coverage": "8.9%"
+    },
+    {
+      "slug": "falling_star",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, delapouite)",
+      "use": "流星（天垂象）",
+      "file": "assets/daoist/falling_star/falling_star_alpha.png",
+      "coverage": "6.3%"
+    },
+    {
+      "slug": "floating_ghost",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, delapouite)",
+      "use": "魂魄（庄子魂魄意象）",
+      "file": "assets/daoist/floating_ghost/floating_ghost_alpha.png",
+      "coverage": "10.0%"
+    },
+    {
+      "slug": "enso",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "一笔圆（道/无心，关键词底衬）",
+      "file": "assets/daoist/enso/enso_alpha.png",
+      "coverage": "18.9%"
+    },
+    {
+      "slug": "bagua",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "八卦镜示意（术数文化符号，禁宗教阐释）",
+      "file": "assets/daoist/bagua/bagua_alpha.png",
+      "coverage": "40.0%"
+    },
+    {
+      "slug": "gourd",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "葫芦（一葫藏世界）",
+      "file": "assets/daoist/gourd/gourd_alpha.png",
+      "coverage": "9.6%"
+    },
+    {
+      "slug": "mountain",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "远山三层（山喻背景横幅）",
+      "file": "assets/daoist/mountain/mountain_alpha.png",
+      "coverage": "6.2%"
+    },
+    {
+      "slug": "tripod",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "三足鼎（守中/鼎炉）",
+      "file": "assets/daoist/tripod/tripod_alpha.png",
+      "coverage": "22.2%"
+    },
+    {
+      "slug": "water_lines",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "水波三叠（水喻横幅装饰）",
+      "file": "assets/daoist/water_lines/water_lines_alpha.png",
+      "coverage": "9.6%"
+    },
+    {
+      "slug": "astrolabe",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, caro-asercion)",
+      "use": "星盘（天运/浑天仪伴生）",
+      "file": "assets/daoist/astrolabe/astrolabe_alpha.png",
+      "coverage": "16.7%"
+    },
+    {
+      "slug": "aztec_calendar",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, delapouite)",
+      "use": "圆形历盘刻度（罗盘感装饰）",
+      "file": "assets/daoist/aztec_calendar/aztec_calendar_alpha.png",
+      "coverage": "18.0%"
+    },
+    {
+      "slug": "sundial",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, Lorc)",
+      "use": "日晷（时序/天时）",
+      "file": "assets/daoist/sundial/sundial_alpha.png",
+      "coverage": "11.4%"
+    },
+    {
+      "slug": "compass",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, Lorc)",
+      "use": "罗盘（方位/抉择）",
+      "file": "assets/daoist/compass/compass_alpha.png",
+      "coverage": "14.1%"
+    },
+    {
+      "slug": "radial_balance",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, Lorc)",
+      "use": "辐射平衡盘（中庸/守中）",
+      "file": "assets/daoist/radial_balance/radial_balance_alpha.png",
+      "coverage": "10.8%"
+    },
+    {
+      "slug": "pentacle",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, skoll)",
+      "use": "星芒圈（星象装饰，非五芒崇拜）",
+      "file": "assets/daoist/pentacle/pentacle_alpha.png",
+      "coverage": "15.0%"
+    },
+    {
+      "slug": "pentagram_rose",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, Lorc)",
+      "use": "玫瑰星纹（装饰性）",
+      "file": "assets/daoist/pentagram_rose/pentagram_rose_alpha.png",
+      "coverage": "21.5%"
+    },
+    {
+      "slug": "orbit",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, skoll)",
+      "use": "轨道环（天体运行）",
+      "file": "assets/daoist/orbit/orbit_alpha.png",
+      "coverage": "15.1%"
+    },
+    {
+      "slug": "orbital",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, Lorc)",
+      "use": "轨道盘（周天）",
+      "file": "assets/daoist/orbital/orbital_alpha.png",
+      "coverage": "18.2%"
+    },
+    {
+      "slug": "orbital_rays",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, Lorc)",
+      "use": "轨道辐射（气机布散）",
+      "file": "assets/daoist/orbital_rays/orbital_rays_alpha.png",
+      "coverage": "13.7%"
+    },
+    {
+      "slug": "polar_star",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, delapouite)",
+      "use": "北极星（居其所而众星共之）",
+      "file": "assets/daoist/polar_star/polar_star_alpha.png",
+      "coverage": "7.7%"
+    },
+    {
+      "slug": "galaxy",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, delapouite)",
+      "use": "星旋（大道周行）",
+      "file": "assets/daoist/galaxy/galaxy_alpha.png",
+      "coverage": "15.3%"
+    },
+    {
+      "slug": "crystal_ball",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, Lorc)",
+      "use": "占卜球（术数文化符号）",
+      "file": "assets/daoist/crystal_ball/crystal_ball_alpha.png",
+      "coverage": "11.6%"
+    },
+    {
+      "slug": "incense",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, Lorc)",
+      "use": "一炷香（静坐/计时意象）",
+      "file": "assets/daoist/incense/incense_alpha.png",
+      "coverage": "12.9%"
+    },
+    {
+      "slug": "rune_stone",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, Lorc)",
+      "use": "符石（符箓文化示意）",
+      "file": "assets/daoist/rune_stone/rune_stone_alpha.png",
+      "coverage": "14.9%"
+    },
+    {
+      "slug": "multi_directions",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, delapouite)",
+      "use": "八方指向（趋吉避凶）",
+      "file": "assets/daoist/multi_directions/multi_directions_alpha.png",
+      "coverage": "12.2%"
+    },
+    {
+      "slug": "orb_direction",
+      "category": "图标",
+      "source": "game-icons(CC BY 3.0, Lorc)",
+      "use": "定向罗盘球",
+      "file": "assets/daoist/orb_direction/orb_direction_alpha.png",
+      "coverage": "12.4%"
+    },
+    {
+      "slug": "taiji",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "太极双鱼图（阴阳互抱）",
+      "file": "assets/daoist/taiji/taiji_alpha.png",
+      "coverage": "16.2%"
+    },
+    {
+      "slug": "trig_qian",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "乾卦☰（天）",
+      "file": "assets/daoist/trig_qian/trig_qian_alpha.png",
+      "coverage": "14.0%"
+    },
+    {
+      "slug": "trig_dui",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "兑卦☱（泽）",
+      "file": "assets/daoist/trig_dui/trig_dui_alpha.png",
+      "coverage": "14.0%"
+    },
+    {
+      "slug": "trig_li",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "离卦☲（火/日）",
+      "file": "assets/daoist/trig_li/trig_li_alpha.png",
+      "coverage": "14.0%"
+    },
+    {
+      "slug": "trig_zhen",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "震卦☳（雷）",
+      "file": "assets/daoist/trig_zhen/trig_zhen_alpha.png",
+      "coverage": "14.0%"
+    },
+    {
+      "slug": "trig_xun",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "巽卦☴（风/木）",
+      "file": "assets/daoist/trig_xun/trig_xun_alpha.png",
+      "coverage": "14.0%"
+    },
+    {
+      "slug": "trig_kan",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "坎卦☵（水/月）",
+      "file": "assets/daoist/trig_kan/trig_kan_alpha.png",
+      "coverage": "14.0%"
+    },
+    {
+      "slug": "trig_gen",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "艮卦☶（山）",
+      "file": "assets/daoist/trig_gen/trig_gen_alpha.png",
+      "coverage": "14.0%"
+    },
+    {
+      "slug": "trig_kun",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "坤卦☷（地）",
+      "file": "assets/daoist/trig_kun/trig_kun_alpha.png",
+      "coverage": "14.0%"
+    },
+    {
+      "slug": "hexa_tai",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "泰卦䷊（天地交泰）",
+      "file": "assets/daoist/hexa_tai/hexa_tai_alpha.png",
+      "coverage": "17.6%"
+    },
+    {
+      "slug": "hexa_pi",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "否卦䷋（天地不交）",
+      "file": "assets/daoist/hexa_pi/hexa_pi_alpha.png",
+      "coverage": "17.6%"
+    },
+    {
+      "slug": "hexa_jiji",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "既济卦䷾（水火既济）",
+      "file": "assets/daoist/hexa_jiji/hexa_jiji_alpha.png",
+      "coverage": "17.6%"
+    },
+    {
+      "slug": "hexa_weiji",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "未济卦䷿（火水未济）",
+      "file": "assets/daoist/hexa_weiji/hexa_weiji_alpha.png",
+      "coverage": "17.6%"
+    },
+    {
+      "slug": "luopan",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "风水罗盘多层盘（二十四山+八宫+天池指针）",
+      "file": "assets/daoist/luopan/luopan_alpha.png",
+      "coverage": "20.1%"
+    },
+    {
+      "slug": "luoshu",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "洛书九宫点阵（戴九履一）",
+      "file": "assets/daoist/luoshu/luoshu_alpha.png",
+      "coverage": "32.8%"
+    },
+    {
+      "slug": "hetu",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "河图点阵（生数成数圈点）",
+      "file": "assets/daoist/hetu/hetu_alpha.png",
+      "coverage": "15.3%"
+    }
+  ]
+}

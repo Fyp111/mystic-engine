@@ -1,9 +1,12 @@
 # mystic-engine · 玄幻概念图解视频引擎
 
-把一份**配方 JSON**变成一条竖屏 1080×1920 的玄幻概念图解视频（修仙世界观科普向）。
+把一份**配方 JSON**变成一条竖屏 1080×1920 的玄幻概念图解视频（**文学设定拆解向**：玄幻/仙侠小说世界观 + 民俗文化知识，非现实指导）。
 **配方写好之后，渲染全程本地、零网络、零 Token、确定性输出**——同配方永远同画面。
 
 参考视觉风格：「域外魔尊讲道」系列概念图解（暗金粒子 + 打坐人形 + 修仙 HUD + 数据感字幕）。
+选题文案从素材数据库抽取（[docs/DATA.md](docs/DATA.md)）：`data/concepts.json` 概念库 + `data/lexicon.json` 过审词表 + `tools/db_build.py` 双校验。
+
+**内容流程六阶段**（[docs/CONTENT_PIPELINE.md](docs/CONTENT_PIPELINE.md)）：选题策划 → 剧本策划 → 内容校验（`tools/content_qc.py`：叙事结构/引文对校/口播时长/合规）→ 配方 → 技术 QC（`-m mystic qc`）→ 出片。两道闸都绿才出片。
 
 ## 快速开始
 
@@ -21,10 +24,20 @@ python -m mystic render recipes/mozong.json -o output/mozong.mp4 --bgm audio/bgm
 
 # 4. QC 门控渲染：质检不过不出片（推荐接流水线）
 python -m mystic make recipes/mozong.json -o output/mozong.mp4 --bgm audio/bgm.m4a --portrait
+#    并行渲染：默认自动取性能核数，-j 可指定（-j 1 串行）；75s 竖屏全片约 4~5 分钟
+python -m mystic make recipes/mozong.json -o output/mozong.mp4 --portrait -j 8
 
-# 5. BGM 强拍检测 → beat_times（注入配方实现卡点）
-python -m mystic beats audio/bgm.m4a --bpm 162 --seconds 80 --out /tmp/beats.json
+# 5. 音乐卡点同步：检测强拍 → 镜头切点吸附 → beat_times/bpm 回写配方（原地）
+python -m mystic sync recipes/mozong.json --bgm audio/bgm.m4a
+
+# 6. BGM 强拍检测 → beat_times（只打印/导出，不改配方）
+python -m mystic beats audio/bgm.m4a --bpm 162 --out /tmp/beats.json
 ```
+
+卡点原理：`sync` 把每镜起点吸附到最近强拍（±1.2s 容差）并重算 `dur` 保持无缝覆盖，
+同时把强拍时间数组写入配方 `beat_times`——渲染时引擎每帧计算节拍脉冲
+`_BEAT_PULSE`（强拍瞬间=1，0.6s 内指数衰减），驱动关键词发光、心脏搏动和
+全局暖光闪（α≤20/255 的轻冲击），让每个强拍都看得见。BPM 不传则自相关自动估计。
 
 ## 流水线
 
@@ -38,11 +51,13 @@ python -m mystic beats audio/bgm.m4a --bpm 162 --seconds 80 --out /tmp/beats.jso
 做新一期的成本：**一份 JSON + 一条命令**。9 种主视觉原语复用，
 新概念配图只需一次性走资产管线（SVG 线稿 → alpha 蒙版 → 运行时染色），之后零成本复用。
 
-## 9 种主视觉原语
+## 11 种主视觉原语
 
 | 原语 | 语义 | 画面 |
 |---|---|---|
 | `gather` | 粒子汇聚成焦点（开场钩子） | 漏斗光雨 + 打坐人形 |
+| `cover` | 封面：宣纸底 + 枯笔圆相 + 标题逐笔书写（右起竖排）+ 朱印落款 | 古书封面 |
+| `armillary` | 浑天仪/罗盘线稿运转（三环透视+旋转刻度星点；罗盘变体 armillary_style=luopan），替代粒子雨、无粒子 | 仪器钩子 |
 | `container` | 气运=水池容量比喻 | 碗形池 + 金雨 + 液面贴合碗壁 |
 | `hook` | 硬抢：紫钩把金线从一人拽向另一人 | 双人 + 金束 + 紫钩 |
 | `meridian` | 人体经络剖面 + 运池标注 | 放大人形 + 腰腹空腔 |
@@ -53,7 +68,7 @@ python -m mystic beats audio/bgm.m4a --bpm 162 --seconds 80 --out /tmp/beats.jso
 | `heart` | 节拍搏动（反噬/情感高点） | 心脏资产 + 扩散光环 |
 
 详见 [docs/PRIMITIVES.md](docs/PRIMITIVES.md)，配方写法见 [docs/RECIPE_GUIDE.md](docs/RECIPE_GUIDE.md)，
-流水线设计思想见 [docs/PIPELINE.md](docs/PIPELINE.md)。
+流水线设计思想见 [docs/PIPELINE.md](docs/PIPELINE.md)，体检与完善规划见 [docs/IMPROVEMENT_PLAN.md](docs/IMPROVEMENT_PLAN.md)。
 
 ## 配方结构（30 秒上手）
 
@@ -88,7 +103,7 @@ python -m mystic beats audio/bgm.m4a --bpm 162 --seconds 80 --out /tmp/beats.jso
 借鉴了三个成熟开源项目的工程实践（调研笔记见 docs/PIPELINE.md）：
 
 - **Manim**（95k★）：不变骨架 + 变量声明分离；Scene 即数据
-- **Remotion**（63k★）：`frame(t)` 纯函数渲染、可视化回归测试（我们的 QC 蒙太奇）
+- **Remotion**（63k★）：`frame(t)` 纯函数渲染、可视化回归测试（我们的 QC 蒙太奇）、spring 物理弹性入场（motion.py，源自 Reanimated 2）
 - **MoneyPrinterTurbo**（142k★）：LLM 只做文案层，视觉资产缓存复用，边际成本趋零
 
 ## 目录结构
@@ -96,11 +111,12 @@ python -m mystic beats audio/bgm.m4a --bpm 162 --seconds 80 --out /tmp/beats.jso
 ```
 mystic/          引擎包（spec 数据层 / engine 渲染层 / qc 质检 / cli 流水线）
 recipes/         配方示例（气运篇 / 血运篇 / 魔宗招人篇）
+data/            素材数据库（概念库 / 过审词表 / 数据源登记）+ tools/db_build.py 校验
 assets/          线稿 alpha 蒙版资产（运行时染色，vtracer 矢量化）
-fonts/           霞鹜文楷（SIL OFL 1.1）
-docs/            设计文档
+fonts/           霞鹜文楷（正文小字）+ 马善政楷书（关键词大字），均 SIL OFL 1.1
+docs/            设计文档（PIPELINE / PRIMITIVES / RECIPE_GUIDE / DATA / IMPROVEMENT_PLAN）
 ```
 
 ## License
 
-代码 MIT。字体霞鹜文楷遵循 [SIL OFL 1.1](https://github.com/lxgw/LxgwWenKai)。
+代码 MIT。字体霞鹜文楷、马善政楷书遵循 [SIL OFL 1.1](https://github.com/lxgw/LxgwWenKai)。
