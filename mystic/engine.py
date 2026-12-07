@@ -1068,13 +1068,40 @@ def _particle_layer(layers, beat, p, build_fn, cx, cy, scale, base_size=1.9,
     from . import effects3d as fx3d
     _local = globals().get("_BEAT_LOCAL") or 0.0
     layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
     a = min(1.0, p * 3.0) if alpha is None else alpha
     pts, lum = build_fn()
     cur = fx3d.rotate(pts, ry + _local * 0.3, rx)
     sx, sy, dep, _ = fx3d.project(cur, cx, cy, scale=scale)
-    fx3d.draw_cloud(d, sx, sy, dep, lum, SS=SS, base_size=base_size, alpha=a)
+    fx3d.draw_cloud(layer, sx, sy, dep, lum, SS=SS, base_size=base_size, alpha=a)
     layers.append(layer)
+    return layer
+
+
+# 拖尾权重：本帧 / 前一帧 / 前两帧（解析运动 f(t-k·dt) 直接回溯）
+_TRAIL_W = (1.0, 0.40, 0.16)
+
+
+def _fx_cloud(layers, evolve, cx, cy, scale, base_size=1.8, alpha=1.0,
+              ry=0.0, rx=0.0, layer=None, trails=2):
+    """统一发光粒子层（2026-12-07 发光/运动逻辑重构）：
+    evolve(t) -> (pts, lum) 为时间解析函数（粒子真实流动/公转/发射），
+    拖尾 = 对 f(t-k·dt) 以递减 alpha 重绘（运动感来自真实轨迹而非残影贴图）；
+    绘制走 effects3d 软边光斑 sprite（ManimGL 径向幂衰减，无硬边）。
+    传 layer 则画入既有层（便于同层叠加亮核/轮廓），否则新建层 append。"""
+    from . import effects3d as fx3d
+    _local = globals().get("_BEAT_LOCAL") or 0.0
+    own = layer is None
+    if own:
+        layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    for k in range(trails + 1):
+        tt = _local - k * 0.07
+        pts, lum = evolve(max(0.0, tt))
+        cur = fx3d.rotate(pts, ry, rx) if (ry or rx) else pts
+        sx, sy, dep, _ = fx3d.project(cur, cx, cy, scale=scale)
+        fx3d.draw_cloud(layer, sx, sy, dep, lum, SS=SS,
+                        base_size=base_size, alpha=alpha * _TRAIL_W[k])
+    if own:
+        layers.append(layer)
     return layer
 
 
@@ -1094,70 +1121,75 @@ def _p_gather(layers, beat, p):
     d = ImageDraw.Draw(layer)
     alpha = min(1.0, p * 3.0)
     if occ == 0:
-        # 星核球体：粒子从 2.6R 深空带 stagger 汇聚到斐波那契球面，缓倾自转
-        pts0, lum = fx3d.fibonacci_sphere(500, r=1.0, jitter=0.02, seed=beat.seed)
+        # 星核球体：粒子从 1.9R 深空带 stagger 汇聚到球面，入位后每粒子绕
+        # 自身随机轴旋进（球面流，表面星光"活"起来）+ 拖尾轨迹
+        pts0, lum, axes, om = fx3d.sphere_cloud(500, seed=beat.seed)
         R = 76
         phase = min(1.0, p / 0.55)
         delay = np.random.default_rng(beat.seed + 5).random(len(pts0)) * 0.45
         k = np.clip((phase - delay) / (1.0 - delay), 0, 1)
-        ek = (1 - (1 - k) ** 3)[:, None]
-        starts = pts0 * R * 1.9 + np.random.default_rng(beat.seed + 9).normal(0, 20, pts0.shape)
-        cur = starts + (pts0 * R - starts) * ek
-        cur = fx3d.rotate(cur, _local * 0.85 + p * 1.2, 0.28)
-        sx, sy, dep, _ = fx3d.project(cur, cx, pcy, scale=R)
+        ek = (1 - (1 - k) ** 3)
+
+        def evolve(tt, pts0=pts0, lum=lum, axes=axes, om=om, ek=ek, R=R):
+            cur = fx3d.sphere_flow(pts0, axes, om, tt)
+            cur = cur * (1.9 * (1 - ek) + ek)[:, None]   # 深空→球面汇聚
+            return cur, lum
+
+        _fx_cloud(layers, evolve, cx, pcy, scale=R, base_size=1.7,
+                  alpha=alpha * 0.85, ry=_local * 0.55, rx=0.28, layer=layer)
         # 轮廓环（球体剪影）：没有 rim 时点云投影呈盘状、看不出球形
         rim_r = R * 1.03
         d.ellipse((int((cx - rim_r) * SS), int((pcy - rim_r) * SS),
                    int((cx + rim_r) * SS), int((pcy + rim_r) * SS)),
                   outline=(255, 232, 168, int(150 * alpha)), width=max(1, int(1.8 * SS)))
-        fx3d.draw_cloud(d, sx, sy, dep, lum, SS=SS, base_size=1.7, alpha=alpha)
-        # 核心亮斑
-        core_r = int(10 * SS)
-        d.ellipse((int((cx - core_r * 2.2) * SS), int((pcy - core_r * 2.2) * SS),
-                   int((cx + core_r * 2.2) * SS), int((pcy + core_r * 2.2) * SS)),
-                  fill=(255, 232, 168, int(60 * alpha)))
-        d.ellipse((int((cx - core_r) * SS), int((pcy - core_r) * SS),
-                   int((cx + core_r) * SS), int((pcy + core_r) * SS)),
-                  fill=(255, 244, 214, int(240 * alpha)))
+        # 核心亮斑：软边光斑（替代实心椭圆，硬边=发光难看主因）
+        for hr, ha in ((int(11 * SS), 0.50), (int(5 * SS), 0.95)):
+            spr = fx3d._glow_sprite(hr, (255, 244, 214), ha)
+            layer.paste(spr, (int(cx * SS) - spr.size[0] // 2,
+                              int(pcy * SS) - spr.size[1] // 2), spr)
     elif occ == 1:
-        # 倾斜星环：土星环式粒子带绕中心亮星旋转
-        pts0, lum = fx3d.ring_cloud(340, r=1.0, thickness=0.07, seed=beat.seed + 3)
+        # 倾斜星环：粒子沿轨道真实公转（差速，内快外慢）绕中心亮星
+        rr_, th0_, y_, lum, w_ = fx3d.ring_orbit(340, seed=beat.seed + 3)
         R = 84
-        cur = fx3d.rotate(pts0, _local * 0.62, 0.42)
-        sx, sy, dep, _ = fx3d.project(cur, cx, pcy, scale=R)
-        fx3d.draw_cloud(d, sx, sy, dep, lum, SS=SS, base_size=2.1, alpha=alpha)
+
+        def evolve(tt, rr_=rr_, th0_=th0_, y_=y_, lum=lum, w_=w_):
+            x, z = fx3d.orbit_pos(rr_, th0_, w_, tt)
+            return np.stack([x, y_, z], axis=1), lum
+
+        _fx_cloud(layers, evolve, cx, pcy, scale=R, base_size=2.1,
+                  alpha=alpha, rx=0.42, layer=layer)
         d.ellipse((int((cx - 9) * SS), int((pcy - 9) * SS), int((cx + 9) * SS), int((pcy + 9) * SS)),
                   fill=(255, 240, 200, int(225 * alpha)))
     else:
-        # 双星互绕：两团星核左右分离（固定布局防重叠），各自反向自转 + 同步上下浮动
-        # （亮度对齐球体/星环变体：粒子量、辉光、能量桥同步加强，历史反馈：双星偏暗）
+        # 双星互绕：两团星核左右分离（固定布局防重叠），各自球面流 + 同步上下浮动；
+        # 双星之间能量以流动粒子传递（光带=流动粒子，不再画线）
         orb = 58
-        rng = np.random.default_rng(beat.seed + 21)
         for sgn_i, sgn in enumerate((0.0, math.pi)):
             ang = _local * 0.5 + sgn
             ox = cx + math.cos(ang) * orb * 0.12 + (orb - 26) * (1 if sgn_i else -1)
             oy = pcy + math.sin(ang * 1.3 + sgn_i * 1.1) * 9
-            pts0, lum = fx3d.fibonacci_sphere(230, r=0.34, seed=beat.seed + (3 if sgn_i else 0))
-            cur = fx3d.rotate(pts0, _local * 1.1 + sgn, 0.35)
-            sx, sy, dep, _ = fx3d.project(cur, ox, oy, scale=34)
-            fx3d.draw_cloud(d, sx, sy, dep, lum, SS=SS, base_size=2.0, alpha=alpha)
+            pts0, lum, axes, om = fx3d.sphere_cloud(230, seed=beat.seed + (3 if sgn_i else 0))
+
+            def evolve(tt, pts0=pts0, lum=lum, axes=axes, om=om, dir_=1 if sgn_i == 0 else -1):
+                return fx3d.sphere_flow(pts0, axes, om, tt * dir_), lum
+
+            _fx_cloud(layers, evolve, ox, oy, scale=34, base_size=2.0,
+                      alpha=alpha, ry=_local * 0.3, rx=0.35, layer=layer)
             # 星核亮斑 + 外圈柔光晕
             d.ellipse((int((ox - 11) * SS), int((oy - 11) * SS), int((ox + 11) * SS), int((oy + 11) * SS)),
                       fill=(255, 232, 168, int(70 * alpha)))
             d.ellipse((int((ox - 5) * SS), int((oy - 5) * SS), int((ox + 5) * SS), int((oy + 5) * SS)),
                       fill=(255, 244, 214, int(245 * alpha)))
-        # 双星之间：能量桥（辉光双层线）+ 少量轨道尘
-        d.line([(int((cx - 26) * SS), int(pcy * SS)), (int((cx + 26) * SS), int(pcy * SS))],
-               fill=(255, 232, 168, int(60 * alpha)), width=max(1, int(3.2 * SS)))
-        d.line([(int((cx - 26) * SS), int(pcy * SS)), (int((cx + 26) * SS), int(pcy * SS))],
-               fill=(255, 240, 200, int(150 * alpha)), width=max(1, int(1.2 * SS)))
-        for i in range(20):
-            a2 = rng.random() * 6.283 + _local * 0.3
-            d.ellipse((int((cx + math.cos(a2) * (orb + 24)) * SS) - SS,
-                       int((pcy + math.sin(a2) * (orb + 24) * 0.4) * SS) - SS,
-                       int((cx + math.cos(a2) * (orb + 24)) * SS) + SS,
-                       int((pcy + math.sin(a2) * (orb + 24) * 0.4) * SS) + SS),
-                      fill=GOLD + (int(130 * alpha),))
+        # 双星之间：能量粒子流（双向对流=交换；光带由流动粒子形成，替代硬线）
+        bu0, bv, bphi, bamp, bl = fx3d.bridge_stream(150, seed=beat.seed + 31)
+        bgap = 26.0 / 40.0                            # 单位坐标：桥半长 26px @ scale 40
+
+        def evolve_b(tt, bu0=bu0, bv=bv, bphi=bphi, bamp=bamp, bl=bl, bgap=bgap):
+            pts, bright = fx3d.evolve_bridge(bu0, bv, bphi, bamp, tt, gap=bgap)
+            return pts, bl * bright
+
+        _fx_cloud(layers, evolve_b, cx, pcy, scale=40, base_size=1.6,
+                  alpha=alpha * 0.85, layer=layer)
     layers.append(layer)
     _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=None, y=L("kw_y", 68),
                 size=L("kw_size", 22), pulse=p)
@@ -1180,25 +1212,30 @@ def _p_container(layers, beat, p):
     alpha = min(1.0, p * 3.0)
     if deep:
         # 黑洞吸积盘：开普勒角速度（内快外慢），半径随入场坍缩 72%，坠入视界即隐没；
-        # 中心暗核 + GOLD_L 光子环（引力透镜意象）
+        # 中心暗核 + GOLD_L 光子环（引力透镜意象）；粒子真实绕行 + 拖尾
         r0, th0, w = fx3d.blackhole_disk(520, rmax=1.0, seed=beat.seed)
         R = 112
         shrink = 1.0 - 0.72 * ease(min(1.0, p))
         r_t = r0 * shrink
-        th = th0 + _local * w * 1.5
-        px = r_t * np.cos(th)
-        pz = r_t * np.sin(th)
-        py = np.zeros_like(px)
-        pts = np.stack([px, py, pz], axis=1)
-        pts = fx3d.rotate(pts, 0.0, 0.66)
-        sx, sy, dep, _ = fx3d.project(pts, cx, pcy, scale=R)
+
+        def evolve(tt, r0=r0, th0=th0, w=w, r_t=r_t):
+            th = th0 + tt * w * 1.5
+            pts = np.stack([r_t * np.cos(th), np.zeros_like(r_t), r_t * np.sin(th)], axis=1)
+            lum = np.clip(1.0 - r0 * 0.55, 0.2, 0.95)   # 越靠内越亮
+            return pts, lum
+
         vis = (r_t > 0.14).astype(float)              # 视界内隐没
-        lum = np.clip(1.0 - r0 * 0.55, 0.2, 0.95)   # 越靠内越亮
         # 盘面垫光晕（椭圆随倾斜投影）：先铺一层暗金盘光，粒子在上面才有吸积盘质感
         d.ellipse((int((cx - R * 0.92) * SS), int((pcy - R * 0.92 * 0.55) * SS),
                    int((cx + R * 0.92) * SS), int((pcy + R * 0.92 * 0.55) * SS)),
                   fill=(120, 92, 40, int(70 * alpha)))
-        fx3d.draw_cloud(d, sx, sy, dep, lum, SS=SS, base_size=1.7, alpha=alpha * vis)
+
+        def evolve_v(tt, r0=r0, th0=th0, w=w, r_t=r_t, vis=vis):
+            pts, lum = evolve(tt)
+            return pts, lum * vis                      # 视界内隐没并入亮度
+
+        _fx_cloud(layers, evolve_v, cx, pcy, scale=R, base_size=1.7,
+                  alpha=alpha, rx=0.66, layer=layer)
         # 暗核：压暗背景再画光子环
         core_r = 30 * (0.4 + 0.6 * ease(min(1.0, p)))
         d.ellipse((int((cx - core_r) * SS), int((pcy - core_r) * SS),
@@ -1208,27 +1245,23 @@ def _p_container(layers, beat, p):
                    int((cx + ring_r) * SS), int((pcy + ring_r) * SS)),
                   outline=(255, 240, 200, int(215 * alpha)), width=max(1, int(1.8 * SS)))
     else:
-        # 对数螺旋星系：粒子自中心涌出（半径扩张 = 万物生发），差速旋转盘
-        pts0, lum0, rr = fx3d.spiral_galaxy(560, arms=2, rmax=1.0, seed=beat.seed)
+        # 对数螺旋星系：粒子真实绕行（开普勒差速 ω∝r^-1.5，旋臂自缠绕），
+        # 半径扩张 = 万物生发；拖尾扫出星轨感
+        gr, gth, gy, lum0, gw = fx3d.spiral_galaxy_orbit(560, arms=2, seed=beat.seed)
         R = 118
         grow = 1 - (1 - min(1.0, p * 1.6)) ** 3
-        w = 0.28 + 0.30 * (1.0 - rr)                # 小差速：保住旋臂缠绕结构
-        th = _local * w
-        ct, st = np.cos(th), np.sin(th)
-        x, z = pts0[:, 0].copy(), pts0[:, 2].copy()
-        px = x * ct - z * st
-        pz = x * st + z * ct
-        pts = np.stack([px, pts0[:, 1], pz], axis=1)
-        pts = fx3d.rotate(pts, 0.0, 0.62)
-        sx, sy, dep, _ = fx3d.project(pts, cx, pcy, scale=R * grow)
-        fx3d.draw_cloud(d, sx, sy, dep, lum0, SS=SS, base_size=1.55, alpha=alpha)
-        core_r = int(5 * SS)
-        d.ellipse((int((cx - core_r * 1.7) * SS), int((pcy - core_r * 1.7) * SS),
-                   int((cx + core_r * 1.7) * SS), int((pcy + core_r * 1.7) * SS)),
-                  fill=(255, 232, 168, int(65 * alpha)))
-        d.ellipse((int((cx - core_r) * SS), int((pcy - core_r) * SS),
-                   int((cx + core_r) * SS), int((pcy + core_r) * SS)),
-                  fill=(255, 244, 214, int(245 * alpha)))
+
+        def evolve(tt, gr=gr, gth=gth, gy=gy, lum0=lum0, gw=gw):
+            x, z = fx3d.orbit_pos(gr, gth, gw, tt)
+            return np.stack([x, gy, z], axis=1), lum0
+
+        _fx_cloud(layers, evolve, cx, pcy, scale=R * grow, base_size=1.55,
+                  alpha=alpha, rx=0.62, layer=layer)
+        # 星系核：软边光斑（替代实心椭圆，防过曝白球）
+        for hr, ha in ((int(7 * SS), 0.55), (int(3.5 * SS), 0.95)):
+            spr = fx3d._glow_sprite(max(2, int(hr)), (255, 244, 214), ha)
+            layer.paste(spr, (int(cx * SS) - spr.size[0] // 2,
+                              int(pcy * SS) - spr.size[1] // 2), spr)
     layers.append(layer)
     _ui_keyword(layers, beat.text, GOLD, y=L("kw_y", 68), size=L("kw_size", 22), pulse=p)
 
@@ -1255,25 +1288,31 @@ def _p_hook(layers, beat, p):
     off = L("pair_off", 96)
     _local = globals().get("_BEAT_LOCAL") or 0.0
     e = ease(p)
-    left, ll, right, rl, bridge, bl = fx3d.bridge_pair(430, gap=0.75, r=0.30, seed=beat.seed + 3)
+    left, ll, axes_l, om_l = fx3d.sphere_cloud(430, seed=beat.seed + 3)
+    right, rl, axes_r, om_r = fx3d.sphere_cloud(430, seed=beat.seed + 4)
     layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     alpha = min(1.0, p * 3.0)
-    # 左核随转移渐暗（被抽走），右核渐亮（抢到手）
-    for pts_c, lm, lx, wake in ((left, ll, cx - off * 0.62, max(0.25, 1.0 - 0.6 * e)),
-                                (right, rl, cx + off * 0.62, max(0.15, e))):
-        cur = fx3d.rotate(pts_c, _local * 1.0, 0.3)
-        sx, sy, dep, _ = fx3d.project(cur, lx, cy, scale=64)
-        fx3d.draw_cloud(d, sx, sy, dep, lm, SS=SS, base_size=1.8, alpha=alpha * wake)
-    # 桥粒子随进度从左向右点亮，末端爆闪
-    nb = len(bridge)
-    br = bridge.copy()
-    br[:, 0] = (br[:, 0] / 0.75) * off
-    sx, sy, dep, _ = fx3d.project(br, cx, cy, scale=64)
-    vis = (np.arange(nb) / nb) < min(1.0, e * 1.25)
-    if vis.any():
-        fx3d.draw_cloud(d, sx[vis], sy[vis], dep[vis], bl[vis],
-                        SS=SS, base_size=1.7, alpha=alpha)
+    # 左核随转移渐暗（被抽走），右核渐亮（抢到手）——球面流 + 拖尾
+    for pts_c, lum_c, ax_c, om_c, lx, wake, dir_ in (
+            (left, ll, axes_l, om_l, cx - off * 0.62, max(0.42, 1.0 - 0.55 * e), 1),
+            (right, rl, axes_r, om_r, cx + off * 0.62, max(0.20, e), -1)):
+
+        def evolve(tt, pts_c=pts_c, lum_c=lum_c, ax_c=ax_c, om_c=om_c, dir_=dir_):
+            return fx3d.sphere_flow(pts_c, ax_c, om_c, tt * dir_) * 0.30, lum_c
+
+        _fx_cloud(layers, evolve, lx, cy, scale=64, base_size=1.8,
+                  alpha=alpha * wake, layer=layer)
+    # 能量桥：粒子沿路径流动（真实流动方向=能量方向），亮度包络出发亮/到达脉冲
+    bu0, bv, bphi, bamp, bl = fx3d.bridge_stream(430, seed=beat.seed + 9)
+    bgap = off * 0.62 / 64.0                       # 单位坐标：核心间距 @ scale 64
+
+    def evolve_b(tt, bu0=bu0, bv=bv, bphi=bphi, bamp=bamp, bl=bl, bgap=bgap):
+        pts, bright = fx3d.evolve_bridge(bu0, bv, bphi, bamp, tt, gap=bgap)
+        return pts, bl * bright
+
+    _fx_cloud(layers, evolve_b, cx, cy, scale=64, base_size=1.7,
+              alpha=alpha, layer=layer)
     if e > 0.85:  # 到达右核的爆闪：小亮核 + 薄光环（不做大面积实心）
         k2 = (e - 0.85) / 0.15
         rx0, rx1 = cx + off * 0.62, cy
@@ -1344,20 +1383,21 @@ def _p_flow(layers, beat, p):
         _center_halo(layers, cx, cy, 66, e)
         _fx_starfield(layers, beat, p)
         _local = globals().get("_BEAT_LOCAL") or 0.0
-        pts0, lum0, phase = fx3d.stream_band(460, r=1.0, seed=beat.seed)
-        # 椭圆压扁（贴水面感）+ 差速旋转（内快外慢）
-        pts0[:, 1] *= 0.34
+        # 粒子发射演化：从中心周期性涌出（生命弧线 sin(u·π)），椭圆压扁贴水面感
+        u0, v, th0, lum0, y0 = fx3d.stream_emitter(460, seed=beat.seed)
         grow = 0.35 + 0.65 * e
-        th_rot = _local * (0.55 - 0.38 * phase)
-        ct, st = np.cos(th_rot), np.sin(th_rot)
-        x, z = pts0[:, 0].copy(), pts0[:, 2].copy()
-        pts0[:, 0] = x * ct - z * st
-        pts0[:, 2] = x * st + z * ct
+
+        def evolve(tt, u0=u0, v=v, th0=th0, lum0=lum0, y0=y0):
+            pts, bright = fx3d.evolve_stream(u0, v, th0, y0, tt, rmax=1.0)
+            pts = pts.copy()
+            pts[:, 1] *= 0.34                          # 椭圆压扁（贴水面感）
+            return pts, lum0 * bright
+
         layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
         d = ImageDraw.Draw(layer)
         alpha = min(1.0, p * 3.0)
-        sx, sy, dep, _ = fx3d.project(pts0, cx, cy, scale=84 * grow)
-        fx3d.draw_cloud(d, sx, sy, dep, lum0, SS=SS, base_size=1.6, alpha=alpha)
+        _fx_cloud(layers, evolve, cx, cy, scale=84 * grow, base_size=1.6,
+                  alpha=alpha, layer=layer)
         # 中心源点：话从这儿出口（小亮核）
         sr = 3.5 + 1.5 * math.sin(p * math.pi)
         d.ellipse((int((cx - sr) * SS), int((cy - sr) * SS), int((cx + sr) * SS), int((cy + sr) * SS)),
@@ -1421,24 +1461,31 @@ def _p_flow(layers, beat, p):
     off = L("pair_off", 96)
     _local = globals().get("_BEAT_LOCAL") or 0.0
     e = ease(p)
-    left, ll, right, rl, bridge, bl = fx3d.bridge_pair(430, gap=0.75, r=0.30, seed=beat.seed)
+    left, ll, axes_l, om_l = fx3d.sphere_cloud(430, seed=beat.seed)
+    right, rl, axes_r, om_r = fx3d.sphere_cloud(430, seed=beat.seed + 1)
     layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     alpha = min(1.0, p * 3.0)
-    # 左核先亮（源），右核随进度点亮（汇）
-    for pts_c, lm, lx, wake in ((left, ll, cx - off * 0.62, 1.0), (right, rl, cx + off * 0.62, e)):
-        cur = fx3d.rotate(pts_c, _local * 0.9, 0.3)
-        sx, sy, dep, _ = fx3d.project(cur, lx, cy, scale=64)
-        fx3d.draw_cloud(d, sx, sy, dep, lm, SS=SS, base_size=1.8, alpha=alpha * wake)
-    # 桥带粒子：按粒子序号从左向右依次点亮（能量转移方向感）
-    nb = len(bridge)
-    br = bridge.copy()
-    br[:, 0] = (br[:, 0] / 0.75) * off * (0.45 + 0.55 * e)
-    sx, sy, dep, _ = fx3d.project(br, cx, cy, scale=64)
-    vis = (np.arange(nb) / nb) < e
-    if vis.any():
-        fx3d.draw_cloud(d, sx[vis], sy[vis], dep[vis], bl[vis],
-                        SS=SS, base_size=1.7, alpha=alpha * 0.95)
+    # 左核先亮（源），右核随进度点亮（汇）——球面流 + 拖尾
+    for pts_c, lum_c, ax_c, om_c, lx, wake, dir_ in (
+            (left, ll, axes_l, om_l, cx - off * 0.62, 1.0, 1),
+            (right, rl, axes_r, om_r, cx + off * 0.62, e, -1)):
+
+        def evolve(tt, pts_c=pts_c, lum_c=lum_c, ax_c=ax_c, om_c=om_c, dir_=dir_):
+            return fx3d.sphere_flow(pts_c, ax_c, om_c, tt * dir_) * 0.30, lum_c
+
+        _fx_cloud(layers, evolve, lx, cy, scale=64, base_size=1.8,
+                  alpha=alpha * wake, layer=layer)
+    # 能量桥：粒子沿路径流动（真实流动方向=能量方向）+ 拖尾扫出光带
+    bu0, bv, bphi, bamp, bl = fx3d.bridge_stream(430, seed=beat.seed + 7)
+    bgap = off * 0.62 / 64.0
+
+    def evolve_b(tt, bu0=bu0, bv=bv, bphi=bphi, bamp=bamp, bl=bl, bgap=bgap):
+        pts, bright = fx3d.evolve_bridge(bu0, bv, bphi, bamp, tt, gap=bgap)
+        return pts, bl * bright
+
+    _fx_cloud(layers, evolve_b, cx, cy, scale=64, base_size=1.7,
+              alpha=alpha * 0.95, layer=layer)
     layers.append(layer)
     _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=None, y=L("kw_y", 68),
                 size=L("kw_size", 22), pulse=p)
@@ -1704,17 +1751,23 @@ def _p_armillary(layers, beat, p):
         # ---- 双环交叉轨道粒子：两环 X 交叉、各自反向缓转 + 中心小亮核 ----
         _center_halo(layers, cx, cy, R * 1.2, ease(p))
         _fx_starfield(layers, beat, p)
-        pts, lum, rid = fx3d.orbital_rings(400, r=1.0, seed=beat.seed)
+        rr_, th0_, lum, rid = fx3d.orbital_rings(400, r=1.0, seed=beat.seed)
         layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
         d = ImageDraw.Draw(layer)
         alpha = min(1.0, p * 3.0)
         for k in (0, 1):
             sel = rid == k
-            rp, rl = pts[sel], lum[sel]
-            # 环 0 缓转俯仰 0.30；环 1 反向缓转俯仰 -0.20（投影保持 X 交叉）
-            cur = fx3d.rotate(rp, _local * (0.5 if k == 0 else -0.44), 0.30 if k == 0 else -0.34)
-            sx, sy, dep, _ = fx3d.project(cur, cx, cy, scale=R * (1.0 if k == 0 else 0.64))
-            fx3d.draw_cloud(d, sx, sy, dep, rl, SS=SS, base_size=1.8, alpha=alpha)
+            # 环 0 正向公转俯仰 0.30；环 1 反向公转俯仰 -0.34（投影保持 X 交叉）
+            w_ = 0.55 if k == 0 else -0.48
+            sel_r, sel_t = rr_[sel], th0_[sel]
+
+            def evolve(tt, sel_r=sel_r, sel_t=sel_t, lum=lum, sel=sel, w_=w_):
+        # 环 1 反向且稍暗但可辨（X 交叉的另一半）
+                x, z = fx3d.orbit_pos(sel_r, sel_t, w_, tt)
+                return np.stack([x, np.zeros_like(x), z], axis=1), np.maximum(lum[sel], 0.55)
+
+            _fx_cloud(layers, evolve, cx, cy, scale=R * (1.0 if k == 0 else 0.64),
+                      base_size=1.8, alpha=alpha, rx=0.30 if k == 0 else -0.34, layer=layer)
         # 中心小亮核（呼吸）：亮点 + 薄晕，不做大面积实心
         cr = 4 + 1.2 * math.sin(p * math.pi)
         d.ellipse((int((cx - cr * 2.2) * SS), int((cy - cr * 2.2) * SS), int((cx + cr * 2.2) * SS), int((cy + cr * 2.2) * SS)),
