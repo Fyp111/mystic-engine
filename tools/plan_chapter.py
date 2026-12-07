@@ -42,10 +42,52 @@ PAIRINGS_1 = [
      "armillary", {"arm_variant": "gate"}, "众妙之门", "罗盘门=众妙之门"),
 ]
 
+# ---------------------------------------------------------------- 第三章配对表
+# 视觉总提示（数据 visual）：三条「欲望支流」被逐一闸住，主池水位稳定不浑
+PAIRINGS_3 = [
+    ("不尚贤，使民不争；", "不崇尚贤能之辈，方能使世人停止争斗。",
+     "hook", {}, "不争",
+     "支流一·争：双核粒子桥（争夺意象）被闸住、粒子被截断"),
+    ("不贵难得之货，使民不为盗；", "不看重珍奇财宝，方能使世人不去偷窃。",
+     "container", {"deep": True}, "不为盗",
+     "支流二·盗：珍货诱惑沉入黑洞吸积盘，深不可见"),
+    ("不见可欲，使民心不乱。", "不诱发邪情私欲，方能使世人平静安稳。",
+     "flow", {}, "心不乱",
+     "支流三·乱：粒子涟漪星盘渐平，心湖不荡"),
+    ("是以圣人之治，虚其心，实其腹；", "所以，圣人掌管万民，是使他们心里谦卑，腹里饱足，",
+     "armillary", {}, "圣人之治",
+     "治理机制：双环X交叉轨道稳定运转（承接支流闸住后的秩序）"),
+    ("弱其志，强其骨。", "血气淡化，筋骨强壮。",
+     "gather", {"person_text": "骨"}, "强其骨",
+     "聚「骨」字=筋骨强壮，与上拍虚实对仗"),
+    ("常使民无知无欲。", "人们常常处于不求知、无所欲的状态，",
+     "container", {}, "无知无欲",
+     "主池：星系常态生发，水位稳定不浑（数据 visual 主池）"),
+    ("使夫知者不敢为也。", "那么，即使有卖弄智慧的人，也不能胡作非为了。",
+     "hook", {}, "不敢为",
+     "知者的能量桥刚抬起就被闸住，末端爆闪收敛为小亮核"),
+    ("为无为，则无不治。", "遵从无为之道，则没有不太平之理。",
+     "armillary", {}, "无为而治",
+     "治理轨道圆满运转=无不治；big 用 keywords「无为而治」收束"),
+]
+
 # 剧本 narrative 默认节：换章时策划人只改文案，结构默认值兜底
 NARRATIVE_DEFAULT = {
     "chapter": {"dur": 5.7},
     "body": {"dur": 6.0},
+}
+
+# 章节专属 narrative（封面副题用本章开篇句；finale.caption 预告下一章开篇句）
+NARRATIVES = {
+    3: {
+        "cover": {"dur": 3.4, "text": "道德经", "sub": "第三章 · 不尚贤，使民不争"},
+        "chapter": {"dur": 5.7},
+        "body": {"dur": 6.0},
+        "finale": {"dur": 5.8, "text": "道德经", "sub": "八十一章 · 今启第三章",
+                   "caption": "§道冲，而用之或不盈\n下期预告：杯子为什么是空的？\n关注不迷路"},
+        "bgm": "audio/bgm_ext.m4a",
+        "beats": "audio/beat_times_ext.json",
+    },
 }
 
 
@@ -96,6 +138,8 @@ def plan(chapter_no):
 
     if chapter_no == 1:
         pairs = PAIRINGS_1
+    elif chapter_no == 3:
+        pairs = PAIRINGS_3
     else:
         pairs = auto_align(ch)
         print("⚠ 使用自动对齐初稿，须策划人复核后再出片")
@@ -119,7 +163,7 @@ def plan(chapter_no):
         "title": ch["title"],
         "pian": ch["pian"],
         "keywords": ch["keywords"],
-        "narrative": dict(NARRATIVE_DEFAULT),
+        "narrative": dict(NARRATIVES.get(chapter_no, NARRATIVE_DEFAULT)),
         "rules": [
             "每帧 = 一句原文(字幕金行) + 一句释义(字幕白行)",
             "每帧必有动效主体（PRIMS 之一）",
