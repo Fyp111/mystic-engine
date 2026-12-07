@@ -75,6 +75,64 @@ def blackhole_disk(n=520, rmax=1.0, seed=4):
     return r, th0, w
 
 
+def orbital_rings(n=400, r=1.0, seed=5):
+    """双环交叉轨道粒子（浑天仪升级形态）：两个不同平面（X 交叉，非嵌套）的
+    同心环带。返回 (pts, lum, ring_id) 逐环独立旋转。
+    关键：环 2 额外绕 Y 预旋 1.05rad，投影呈 X 交叉（原子轨道感），
+    避免同轴嵌套叠成同心圆。"""
+    rng = np.random.default_rng(seed)
+    n1, n2 = int(n * 0.58), n - int(n * 0.58)
+    th1 = rng.random(n1) * 2 * math.pi
+    th2 = rng.random(n2) * 2 * math.pi
+    r1 = r * (1 + rng.normal(0, 0.028, n1))
+    r2 = r * 0.64 * (1 + rng.normal(0, 0.038, n2))
+    ring1 = np.stack([r1 * np.cos(th1), rng.normal(0, 0.022 * r, n1), r1 * np.sin(th1)], axis=1)
+    ring2 = np.stack([r2 * np.cos(th2), r2 * np.sin(th2) * 0.30, r2 * np.sin(th2)], axis=1)
+    c2, s2 = math.cos(1.05), math.sin(1.05)
+    x2, z2 = ring2[:, 0].copy(), ring2[:, 2].copy()
+    ring2[:, 0] = x2 * c2 - z2 * s2
+    ring2[:, 2] = x2 * s2 + z2 * c2
+    pts = np.concatenate([ring1, ring2])
+    lum = rng.random(n)
+    rid = np.concatenate([np.zeros(n1), np.ones(n2)])
+    return pts, lum, rid
+
+
+def stream_band(n=420, r=1.0, seed=6):
+    """粒子流束（导流/涟漪升级形态）：粒子沿多条同心椭圆带分布，
+    相位随半径递进（差速），入场时由内向外涌出。返回 (pts, lum, phase)。"""
+    rng = np.random.default_rng(seed)
+    rr = rng.random(n) ** 0.6 * r
+    th = rng.random(n) * 2 * math.pi
+    x = rr * np.cos(th)
+    z = rr * np.sin(th)
+    y = rng.normal(0, 0.06 * r, n)
+    pts = np.stack([x, y, z], axis=1)
+    lum = 0.4 + 0.6 * (1 - rr / r)
+    return pts, lum, rr / r
+
+
+def bridge_pair(n=300, gap=1.0, r=0.34, seed=7):
+    """双核 + 能量桥粒子（硬抢/对流升级形态）：两团星核粒子云 + 中间桥带粒子，
+    桥带粒子密度两端高中间低（能量转移意象）。
+    返回 (left, left_lum, right, right_lum, bridge, bridge_lum)。"""
+    rng = np.random.default_rng(seed)
+    n_core = n // 3
+    left, ll = fibonacci_sphere(n_core, r=r, seed=seed)
+    right, rl = fibonacci_sphere(n_core, r=r, seed=seed + 1)
+    left[:, 0] -= gap
+    right[:, 0] += gap
+    nb = n - 2 * n_core
+    t = rng.random(nb)
+    bx = (t * 2 - 1) * gap
+    density_weight = 1 - 0.6 * np.sin(t * math.pi)          # 两端密中间疏
+    by = rng.normal(0, 0.07, nb) * density_weight
+    bz = rng.normal(0, 0.07, nb) * density_weight
+    bridge = np.stack([bx, by, bz], axis=1)
+    bl = rng.random(nb) * 0.7 + 0.2
+    return left, ll, right, rl, bridge, bl
+
+
 # ---------------------------------------------------------------- 变换与投影
 def rotate(pts, ry=0.0, rx=0.0):
     """绕 Y 轴自转 + 绕 X 轴俯仰（numpy 向量化，返回副本）。"""

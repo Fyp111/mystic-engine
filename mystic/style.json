@@ -129,7 +129,31 @@
     "exit_dur": 0.25,
     "breathe_hz": 0.5,
     "stagger": 0.12,
-    "policy": "统一动效语言：入场 spring / 退场 ease_in_quad 0.25s 淡出 / 全片呼吸基准 0.5Hz / 错峰 0.12s。曲线表=motion.py（Penner 全表+Manim+Remotion spring 开源公式移植）；拍级可用 layout.ease 覆盖"
+    "policy": "统一动效语言：入场 spring / 退场 ease_in_quad 0.25s 淡出 / 全片呼吸基准 0.5Hz / 错峰 0.12s。曲线表=motion.py（Penner 全表+Manim+Remotion spring 开源公式移植）；拍级可用 layout.ease 覆盖",
+    "visual_language": {
+      "engine": "effects3d",
+      "note": "正文拍主视觉统一走 effects3d 粒子引擎（2026-12-07 风格统一）：形态可变、粒子语言不变",
+      "forms": {
+        "gather.sphere": "星核球体——聚焦/开场",
+        "gather.ring": "倾斜星环——环转/周期",
+        "gather.binary": "双星互绕——对立统一",
+        "container.galaxy": "螺旋星系——生发/涌出",
+        "container.blackhole": "黑洞吸积盘——深不可测",
+        "armillary.orbits": "双环交叉轨道——仪器/运转",
+        "armillary.luopan": "罗盘线稿（保留特例：方位刻度语义）",
+        "flow.rings": "粒子涟漪星盘——扩散/回响",
+        "flow.fork": "太极资产+粒子涟漪（同出异名）",
+        "flow.stream": "粒子流束——导流/对流",
+        "hook.bridge": "双核粒子桥——硬抢/转移"
+      },
+      "lineage_primitives": [
+        "tree",
+        "heart",
+        "meridian",
+        "overflow"
+      ],
+      "lineage_note": "tree/heart/meridian/overflow 为魔宗叙事专属具象原语，不参与道德经配方"
+    }
   },
   "audio": {
     "bgm_default": "audio/bgm_ext.m4a"

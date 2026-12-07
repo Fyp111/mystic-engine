@@ -1060,6 +1060,24 @@ def _fx_starfield(layers, beat, p):
     layers.append(ly)
 
 
+def _particle_layer(layers, beat, p, build_fn, cx, cy, scale, base_size=1.9,
+                    ry=0.0, rx=0.0, alpha=None):
+    """统一粒子层：所有正文原语共用——构造点云→旋转→透视→draw_cloud 辉光点。
+    build_fn() 返回 (pts, lum)；新的粒子形态只需在 effects3d 加构造函数即可接入。
+    这是「形态可变、视觉语言不变」的核心：颜色/辉光/投影全走这一条路径。"""
+    from . import effects3d as fx3d
+    _local = globals().get("_BEAT_LOCAL") or 0.0
+    layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    a = min(1.0, p * 3.0) if alpha is None else alpha
+    pts, lum = build_fn()
+    cur = fx3d.rotate(pts, ry + _local * 0.3, rx)
+    sx, sy, dep, _ = fx3d.project(cur, cx, cy, scale=scale)
+    fx3d.draw_cloud(d, sx, sy, dep, lum, SS=SS, base_size=base_size, alpha=a)
+    layers.append(layer)
+    return layer
+
+
 def _p_gather(layers, beat, p):
     """星核动效（3D 粒子）：深空粒子汇聚成自转天体，按同类出现序号轮换三变体：
     星核球体 / 倾斜星环 / 双星互绕。替换旧聚字线稿动效（用户反馈：不要都写字，
@@ -1226,19 +1244,50 @@ def _person_pair(layers, beat, p, left_core, right_core, left_color=GOLD, right_
 
 
 def _p_hook(layers, beat, p):
-    # 色彩统一：默认金色（accent），配方显式给 beat.color 时跟随（魔宗紫保留）——
-    # 历史反馈「色彩搭配统一和谐」：正文原语不得私自引入紫/红等杂色。
-    # 注意按色名判断金色（col('gold') 与引擎 GOLD 常量是两个相近但不同的元组）
+    """粒子桥转移（hook 内核 2026-12-07 风格统一）：左核亮 → 粒子沿桥流向右核，
+    末端汇聚爆闪——「硬抢/接入」语义保留，视觉归入统一粒子语言。
+    配方色跟随 beat.color（魔宗紫保留），默认金色。"""
+    import numpy as np
+    from . import effects3d as fx3d
     _cname = (beat.color or "gold").lower()
     accent = col(beat.color, GOLD)
-    a, b, cy = _person_pair(layers, beat, p, 0.9 * (1 - 0.4 * ease(p)), 0.2 + 0.5 * ease(p),
-                            right_color=accent, right_corrupt=_cname not in ("gold", "gold_dim", "ink"))
-    pts = [(a + 8, cy - 14), (a + 36, cy - 36), (MW / 2, cy - 24), (b - 36, cy - 38), (b - 8, cy - 14)]
-    _beam(layers, pts, p, beat.seed, color=GOLD, density=26)
-    hook = [(b + 18, cy - 56 - 16 * p), (b - 10, cy - 66 - 16 * p), (a + 26, cy - 54 - 8 * p)]
-    _beam(layers, hook, min(1, p * 1.4), beat.seed + 1, color=accent, density=12, dots=False)
-    if p > 0.55:
-        _burst(layers, b - 6, cy - 30, (p - 0.55) / 0.45, beat.seed + 2, color=accent)
+    cx, cy = MW / 2, L("pair_cy", 142)
+    off = L("pair_off", 96)
+    _local = globals().get("_BEAT_LOCAL") or 0.0
+    e = ease(p)
+    left, ll, right, rl, bridge, bl = fx3d.bridge_pair(430, gap=0.75, r=0.30, seed=beat.seed + 3)
+    layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    alpha = min(1.0, p * 3.0)
+    # 左核随转移渐暗（被抽走），右核渐亮（抢到手）
+    for pts_c, lm, lx, wake in ((left, ll, cx - off * 0.62, max(0.25, 1.0 - 0.6 * e)),
+                                (right, rl, cx + off * 0.62, max(0.15, e))):
+        cur = fx3d.rotate(pts_c, _local * 1.0, 0.3)
+        sx, sy, dep, _ = fx3d.project(cur, lx, cy, scale=64)
+        fx3d.draw_cloud(d, sx, sy, dep, lm, SS=SS, base_size=1.8, alpha=alpha * wake)
+    # 桥粒子随进度从左向右点亮，末端爆闪
+    nb = len(bridge)
+    br = bridge.copy()
+    br[:, 0] = (br[:, 0] / 0.75) * off
+    sx, sy, dep, _ = fx3d.project(br, cx, cy, scale=64)
+    vis = (np.arange(nb) / nb) < min(1.0, e * 1.25)
+    if vis.any():
+        fx3d.draw_cloud(d, sx[vis], sy[vis], dep[vis], bl[vis],
+                        SS=SS, base_size=1.7, alpha=alpha)
+    if e > 0.85:  # 到达右核的爆闪：小亮核 + 薄光环（不做大面积实心）
+        k2 = (e - 0.85) / 0.15
+        rx0, rx1 = cx + off * 0.62, cy
+        rr0 = 6 + 3 * k2
+        d.ellipse((int((rx0 - rr0 * 2.2) * SS), int((rx1 - rr0 * 2.2) * SS),
+                   int((rx0 + rr0 * 2.2) * SS), int((rx1 + rr0 * 2.2) * SS)),
+                  fill=(255, 232, 168, int(60 * alpha)))
+        d.ellipse((int((rx0 - rr0) * SS), int((rx1 - rr0) * SS),
+                   int((rx0 + rr0) * SS), int((rx1 + rr0) * SS)),
+                  fill=(255, 246, 214, int(235 * alpha)))
+        d.ellipse((int((rx0 - rr0 * 2.8) * SS), int((rx1 - rr0 * 2.8) * SS),
+                   int((rx0 + rr0 * 2.8) * SS), int((rx1 + rr0 * 2.8) * SS)),
+                  outline=(255, 240, 200, int(150 * alpha)), width=max(1, int(1.5 * SS)))
+    layers.append(layer)
     _ui_keyword(layers, beat.text, accent, x=None, y=L("kw_y", 68),
                 size=L("kw_size", 22), pulse=p)
 
@@ -1285,45 +1334,36 @@ def _p_overflow(layers, beat, p):
 def _p_flow(layers, beat, p):
     style = L("flow_style", "")
     if style == "rings":
-        # 道家模式·涟漪环：话语出口，一圈圈荡开（不用人物对流）
+        # 粒子涟漪星盘（2026-12-07 风格统一）：粒子沿同心椭圆带差速旋转、
+        # 由内向外涌出——「话语出口，一圈圈荡开」语义保留，视觉归入统一粒子语言
+        import numpy as np
+        from . import effects3d as fx3d
         cx = MW / 2
         cy = L("flow_rings_cy", 150)
-        line = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
-        glow = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
-        ld, gd = ImageDraw.Draw(line), ImageDraw.Draw(glow)
         e = ease(p)
-        base = col(beat.color, GOLD)
-        _center_halo(layers, cx, cy, 62, e)      # 涟漪环背后呼吸金光
-        for k in range(4):                       # 四圈渐远，依次荡开
-            t = min(1.0, max(0.0, e * 1.7 - k * 0.26))
-            if t <= 0.02:
-                continue
-            rr = 10 + 104 * t
-            a = int(235 * (1 - t * 0.72))
-            w = max(1, int((1.8 - 0.9 * t) * SS))
-            cc = _mix(base, (255, 255, 255), 0.25)
-            ld.ellipse((int((cx - rr) * SS), int((cy - rr * 0.42) * SS),
-                        int((cx + rr) * SS), int((cy + rr * 0.42) * SS)), outline=cc + (a,), width=w)
-            gd.ellipse((int((cx - rr) * SS), int((cy - rr * 0.42) * SS),
-                        int((cx + rr) * SS), int((cy + rr * 0.42) * SS)), outline=base + (int(a * 0.35),), width=2 * SS)
-            # 圈上星点轨迹：观其徼——沿环散布的小亮点随环荡开（踪迹感）
-            rnd = random.Random(beat.seed * 71 + k)
-            for _ in range(7):
-                ang = rnd.uniform(0, 2 * math.pi)
-                sx = cx + rr * math.cos(ang)
-                sy = cy + rr * 0.42 * math.sin(ang)
-                sa = int(a * 0.8 * rnd.uniform(0.5, 1.0))
-                sr2 = rnd.uniform(0.8, 1.8)
-                ld.ellipse((int((sx - sr2) * SS), int((sy - sr2) * SS),
-                            int((sx + sr2) * SS), int((sy + sr2) * SS)), fill=(255, 246, 214, sa))
-        sr = 3.5 + 2.5 * math.sin(p * math.pi)   # 中心源点：话从这儿出口
-        ld.ellipse((int((cx - sr) * SS), int((cy - sr) * SS), int((cx + sr) * SS), int((cy + sr) * SS)),
-                   fill=(255, 244, 210, 240))
-        gd.ellipse((int((cx - sr - 2) * SS), int((cy - sr - 2) * SS), int((cx + sr + 2) * SS), int((cy + sr + 2) * SS)),
-                   fill=base + (120,))
-        layers.append(line)
-        layers.append(glow.filter(ImageFilter.GaussianBlur(6)))
-        _core_ring(layers, cx, cy, 30, e, rings=2)   # 中心亮核星芒：与罗盘/结尾统一的视觉母题
+        _center_halo(layers, cx, cy, 66, e)
+        _fx_starfield(layers, beat, p)
+        _local = globals().get("_BEAT_LOCAL") or 0.0
+        pts0, lum0, phase = fx3d.stream_band(460, r=1.0, seed=beat.seed)
+        # 椭圆压扁（贴水面感）+ 差速旋转（内快外慢）
+        pts0[:, 1] *= 0.34
+        grow = 0.35 + 0.65 * e
+        th_rot = _local * (0.55 - 0.38 * phase)
+        ct, st = np.cos(th_rot), np.sin(th_rot)
+        x, z = pts0[:, 0].copy(), pts0[:, 2].copy()
+        pts0[:, 0] = x * ct - z * st
+        pts0[:, 2] = x * st + z * ct
+        layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer)
+        alpha = min(1.0, p * 3.0)
+        sx, sy, dep, _ = fx3d.project(pts0, cx, cy, scale=84 * grow)
+        fx3d.draw_cloud(d, sx, sy, dep, lum0, SS=SS, base_size=1.6, alpha=alpha)
+        # 中心源点：话从这儿出口（小亮核）
+        sr = 3.5 + 1.5 * math.sin(p * math.pi)
+        d.ellipse((int((cx - sr) * SS), int((cy - sr) * SS), int((cx + sr) * SS), int((cy + sr) * SS)),
+                  fill=(255, 246, 214, int(240 * alpha)))
+        layers.append(layer)
+        _core_ring(layers, cx, cy, 30, e, rings=2)
         _watermark(layers, beat.text, L("kw_size", 22), ease(p))
         _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=None, y=L("kw_y", 68),
                     size=L("kw_size", 22), pulse=p)
@@ -1373,10 +1413,33 @@ def _p_flow(layers, beat, p):
         _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=None, y=L("kw_y", 68),
                     size=L("kw_size", 22), pulse=p)
         return
-    a, b, cy = _person_pair(layers, beat, p, 0.4 * (1 - ease(p)), 0.9 * ease(p),
-                            right_color=GOLD, right_corrupt=False)
-    pts = [(a + 8, cy - 14), (a + 34, cy - 42), (MW / 2, cy - 22), (b - 34, cy - 44), (b - 8, cy - 14)]
-    _beam(layers, pts, p, beat.seed, color=GOLD, density=34)
+    # 默认分支：粒子流束（2026-12-07 风格统一）——粒子沿通道从左核流向右核，
+    # 替换双人线稿金束；两核即收放两端，语义同（导流/对流），视觉归入统一粒子语言
+    import numpy as np
+    from . import effects3d as fx3d
+    cx, cy = MW / 2, L("pair_cy", 142)
+    off = L("pair_off", 96)
+    _local = globals().get("_BEAT_LOCAL") or 0.0
+    e = ease(p)
+    left, ll, right, rl, bridge, bl = fx3d.bridge_pair(430, gap=0.75, r=0.30, seed=beat.seed)
+    layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    alpha = min(1.0, p * 3.0)
+    # 左核先亮（源），右核随进度点亮（汇）
+    for pts_c, lm, lx, wake in ((left, ll, cx - off * 0.62, 1.0), (right, rl, cx + off * 0.62, e)):
+        cur = fx3d.rotate(pts_c, _local * 0.9, 0.3)
+        sx, sy, dep, _ = fx3d.project(cur, lx, cy, scale=64)
+        fx3d.draw_cloud(d, sx, sy, dep, lm, SS=SS, base_size=1.8, alpha=alpha * wake)
+    # 桥带粒子：按粒子序号从左向右依次点亮（能量转移方向感）
+    nb = len(bridge)
+    br = bridge.copy()
+    br[:, 0] = (br[:, 0] / 0.75) * off * (0.45 + 0.55 * e)
+    sx, sy, dep, _ = fx3d.project(br, cx, cy, scale=64)
+    vis = (np.arange(nb) / nb) < e
+    if vis.any():
+        fx3d.draw_cloud(d, sx[vis], sy[vis], dep[vis], bl[vis],
+                        SS=SS, base_size=1.7, alpha=alpha * 0.95)
+    layers.append(layer)
     _ui_keyword(layers, beat.text, col(beat.color, GOLD), x=None, y=L("kw_y", 68),
                 size=L("kw_size", 22), pulse=p)
 
@@ -1586,97 +1649,81 @@ def _ring_layer(ld, gd, cx, cy, rx, ry, tilt, a0, speed, p, clr, alpha,
 
 
 def _p_armillary(layers, beat, p):
-    """浑天仪（默认）/ 风水罗盘（armillary_style=luopan）线稿运转，无粒子。
-    layout：armillary_cy/r/dx 仪器中心与半径 / armillary_style=luopan 罗盘 /
-    armillary_kw_y·kw_size 关键词（回退 gather_kw_*）。"""
-    clr = ASSET_COLOR                      # 素材渲染规范：统一金色
-    fade = int(255 * min(1.0, p / 0.10))
+    """双环交叉轨道粒子（浑天仪内核 2026-12-07 升级）：
+    与 gather/container 同一套 effects3d 粒子语言——两个互倾环带各自旋转，
+    中心亮核 + 呼吸光晕。罗盘变体 armillary_style=luopan 保留（专属语义）。
+    布局键 armillary_cy/r/dx 兼容，剧本零改动。"""
+    import numpy as np
+    from . import effects3d as fx3d
     cx = MW / 2 + L("armillary_dx", 0)
     cy = L("armillary_cy", 170)
-    R = L("armillary_r", 60) * (0.93 + 0.07 * ease(p))
-    line = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
-    glow = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
-    ld, gd = ImageDraw.Draw(line), ImageDraw.Draw(glow)
-    _center_halo(layers, cx, cy, R * 1.15, ease(p))          # 仪器背后呼吸金光
-
+    R = L("armillary_r", 60)
+    _local = globals().get("_BEAT_LOCAL") or 0.0
     if L("armillary_style", "armillary") == "luopan":
-        # ---- 罗盘：静外盘 + 旋转内盘 + 天池指针摆动 ----
+        # 罗盘专属线稿（保留：方位刻度语义粒子无法替代）
+        clr = ASSET_COLOR
+        fade = int(255 * min(1.0, p / 0.10))
+        line = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+        glow = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+        ld, gd = ImageDraw.Draw(line), ImageDraw.Draw(glow)
+        _center_halo(layers, cx, cy, R * 1.15, ease(p))
         for rr, aa in ((R, 220), (R * 0.78, 170), (R * 0.70, 160)):
             gd.ellipse((int((cx - rr) * SS), int((cy - rr) * SS), int((cx + rr) * SS), int((cy + rr) * SS)),
                        outline=clr + (55,), width=2 * SS)
             ld.ellipse((int((cx - rr) * SS), int((cy - rr) * SS), int((cx + rr) * SS), int((cy + rr) * SS)),
-                       outline=clr + (aa,),
-                       width=max(2, int(1.5 * SS)))   # 主盘线宽与浑天仪统一
-        # 外盘二十四山刻度（径向短线，静态）+ 八方正刻（粗）
+                       outline=clr + (aa,), width=max(2, int(1.5 * SS)))
         for k in range(24):
             th = k * math.pi / 12
-            r1, r2 = R * 0.78, R * 0.98
-            if k % 3 == 0:
-                r1 = R * 0.74
+            r1, r2 = R * 0.74 if k % 3 == 0 else R * 0.78, R * 0.98
             ld.line([(int((cx + r1 * math.cos(th)) * SS), int((cy + r1 * math.sin(th)) * SS)),
                      (int((cx + r2 * math.cos(th)) * SS), int((cy + r2 * math.sin(th)) * SS))],
                     fill=clr + (190,), width=max(1, SS if k % 3 else 2 * SS))
-        # 内盘：细密刻度随盘缓转
         ph = p * 2 * math.pi * 0.10
         for k in range(48):
             th = ph + k * math.pi / 24
             ld.line([(int((cx + R * 0.40 * math.cos(th)) * SS), int((cy + R * 0.40 * math.sin(th)) * SS)),
                      (int((cx + R * 0.68 * math.cos(th)) * SS), int((cy + R * 0.68 * math.sin(th)) * SS))],
                     fill=clr + (130,), width=max(1, SS))
-        # 天池 + 指针（菱形双头：南红北白，缓摆 ±9°）
         rp = R * 0.26
         gd.ellipse((int((cx - rp) * SS), int((cy - rp) * SS), int((cx + rp) * SS), int((cy + rp) * SS)),
                    outline=clr + (60,), width=2 * SS)
         ld.ellipse((int((cx - rp) * SS), int((cy - rp) * SS), int((cx + rp) * SS), int((cy + rp) * SS)),
                    outline=clr + (200,), width=SS)
-        ang = math.radians(-90 + 9 * math.sin(p * math.pi))     # 从正北缓摆
+        ang = math.radians(-90 + 9 * math.sin(p * math.pi))
         ax, ay = math.cos(ang), math.sin(ang)
-        px_, py_ = -ay, ax                                      # 垂直向
+        px_, py_ = -ay, ax
         for s, cc in ((1, (255, 238, 190)), (-1, (172, 46, 38))):
             tip = ((cx + s * rp * 0.86 * ax) * SS, (cy + s * rp * 0.86 * ay) * SS)
             mid = ((cx + s * rp * 0.10 * ax) * SS, (cy + s * rp * 0.10 * ay) * SS)
             wd = rp * 0.16 * SS
             ld.polygon([(int(tip[0]), int(tip[1])),
                         (int(mid[0] + px_ * wd), int(mid[1] + py_ * wd)),
-                        (int(mid[0] - px_ * wd), int(mid[1] - py_ * wd))],
-                       fill=cc + (235,))
-        ld.ellipse((int((cx - 1.6) * SS), int((cy - 1.6) * SS),
-                    int((cx + 1.6) * SS), int((cy + 1.6) * SS)), fill=clr + (230,))
+                        (int(mid[0] - px_ * wd), int(mid[1] - py_ * wd))], fill=cc + (235,))
+        layers += [glow.filter(ImageFilter.GaussianBlur(6)), line]
     else:
-        # ---- 浑天仪：支架 + 三环（独立倾角/转速）+ 极轴 + 中心地体 ----
-        by = cy + R * 1.18
-        ld.line([(int((cx - R * 0.52) * SS), int(by * SS)), (int((cx + R * 0.52) * SS), int(by * SS))],
-                fill=clr + (190,), width=2 * SS)
-        ld.line([(int((cx - R * 0.36) * SS), int((by + 4) * SS)), (int((cx + R * 0.36) * SS), int((by + 4) * SS))],
-                fill=clr + (120,), width=SS)
-        for s in (-1, 1):                                       # 叉柱：平缓斜线（无尖拐角）
-            ld.line([(int((cx + s * R * 0.42) * SS), int(by * SS)),
-                     (int((cx + s * R * 0.13) * SS), int((cy + R * 0.97) * SS))],
-                    fill=clr + (170,), width=SS)
-        # 三环依次入场（描线渐显），各自持续运转
-        a1 = fade * min(1.0, max(0.0, (p - 0.02) / 0.16))
-        a2 = fade * min(1.0, max(0.0, (p - 0.14) / 0.16))
-        a3 = fade * min(1.0, max(0.0, (p - 0.26) / 0.16))
-        _ring_layer(ld, gd, cx, cy, R, R, 0.0, 0.0, 0.10, p, clr, a1, nticks=36)          # 子午环（正圆）
-        _ring_layer(ld, gd, cx, cy, R * 0.97, R * 0.34, math.radians(18), 1.1, -0.16, p, clr, a2, nticks=24)  # 赤道环
-        _ring_layer(ld, gd, cx, cy, R * 0.52, R * 0.62, math.radians(-24), 2.4, 0.22, p, clr, a3, nticks=18)  # 二分环
-        ld.line([(int(cx * SS), int((cy - R * 1.06) * SS)), (int(cx * SS), int((cy + R * 1.06) * SS))],
-                fill=clr + (140,), width=max(1, SS))                                      # 极轴
-        for s in (-1, 1):                                       # 极轴两端轴帽
-            yv = cy + s * R * 1.06
-            ld.ellipse((int((cx - 2) * SS), int((yv - 2) * SS), int((cx + 2) * SS), int((yv + 2) * SS)),
-                       fill=clr + (210,))
-        r0 = R * 0.13                                           # 中心地体：暗芯 + 亮描边 + 赤道十字
-        ri = int(r0 * SS)
-        gd.ellipse((int(cx * SS) - ri, int(cy * SS) - ri, int(cx * SS) + ri, int(cy * SS) + ri), fill=clr + (130,))
-        ld.ellipse((int(cx * SS) - ri, int(cy * SS) - ri, int(cx * SS) + ri, int(cy * SS) + ri),
-                   fill=(16, 14, 18, 235), outline=clr + (235,), width=SS)
-        ld.line([(int((cx - r0 * 0.55) * SS), int(cy * SS)), (int((cx + r0 * 0.55) * SS), int(cy * SS))],
-                fill=clr + (170,), width=max(1, SS))
-    layers.append(line)
-    layers.append(glow.filter(ImageFilter.GaussianBlur(6)))
+        # ---- 双环交叉轨道粒子：两环 X 交叉、各自反向缓转 + 中心小亮核 ----
+        _center_halo(layers, cx, cy, R * 1.2, ease(p))
+        _fx_starfield(layers, beat, p)
+        pts, lum, rid = fx3d.orbital_rings(400, r=1.0, seed=beat.seed)
+        layer = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
+        d = ImageDraw.Draw(layer)
+        alpha = min(1.0, p * 3.0)
+        for k in (0, 1):
+            sel = rid == k
+            rp, rl = pts[sel], lum[sel]
+            # 环 0 缓转俯仰 0.30；环 1 反向缓转俯仰 -0.20（投影保持 X 交叉）
+            cur = fx3d.rotate(rp, _local * (0.5 if k == 0 else -0.44), 0.30 if k == 0 else -0.34)
+            sx, sy, dep, _ = fx3d.project(cur, cx, cy, scale=R * (1.0 if k == 0 else 0.64))
+            fx3d.draw_cloud(d, sx, sy, dep, rl, SS=SS, base_size=1.8, alpha=alpha)
+        # 中心小亮核（呼吸）：亮点 + 薄晕，不做大面积实心
+        cr = 4 + 1.2 * math.sin(p * math.pi)
+        d.ellipse((int((cx - cr * 2.2) * SS), int((cy - cr * 2.2) * SS), int((cx + cr * 2.2) * SS), int((cy + cr * 2.2) * SS)),
+                  fill=(255, 232, 168, int(55 * alpha)))
+        d.ellipse((int((cx - cr) * SS), int((cy - cr) * SS), int((cx + cr) * SS), int((cy + cr) * SS)),
+                  fill=(255, 246, 214, int(240 * alpha)))
+        layers.append(layer)
     _watermark(layers, beat.text, L("kw_size", 22), ease(p))
-    _ui_keyword(layers, beat.text, clr, x=None, y=L("kw_y", 68),
+    _ui_keyword(layers, beat.text, ASSET_COLOR, x=None, y=L("kw_y", 68),
                 size=L("kw_size", 22), pulse=p)
 
 

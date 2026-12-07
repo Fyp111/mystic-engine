@@ -153,6 +153,18 @@ def lint_style(spec):
     if len(slims) > 1:
         warnings.append(f"asset_slim 全片出现多个值 {sorted(slims)}——线稿线宽应统一（风格档 asset_norms.slim={STYLE['asset_norms']['slim']}）")
 
+    # R7 动效风格统一（2026-12-07 用户反馈「中间那块风格不统一，什么都有」）：
+    # 正文拍主视觉必须走 effects3d 粒子形态（visual_language.forms）；
+    # 血脉类具象原语（tree/heart/meridian/overflow）只允许在无 chapter 的叙事配方中使用
+    vl = STYLE.get("motion", {}).get("visual_language", {})
+    _PARTICLE_KINDS = {"gather", "container", "armillary", "flow", "hook"}
+    _LINEAGE_KINDS = set(vl.get("lineage_primitives", []))
+    if vl and getattr(spec, "chapter", 0):
+        for i, b in enumerate(beats):
+            if b.kind in _LINEAGE_KINDS:
+                warnings.append(f"beat{i}({b.kind}) 为血脉具象原语，不在统一粒子形态库——"
+                                f"道德经正文拍应改用 gather/container/armillary/flow/hook 粒子形态")
+
     # R6 题款统一（反馈：整个项目缺统一性）：正文拍应配全片统一题款
     if len(body) > 2 and not getattr(spec, "side_text", ""):
         warnings.append("配方无顶层 side_text——正文拍缺全片统一竖排题款（如「道经·第一章」）")
