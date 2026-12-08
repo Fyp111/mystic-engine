@@ -18,6 +18,7 @@ python -m mystic preview recipes/mozong.json --times 2 10 25 40
 
 # 2. 自动质检：时间轴 lint + 布局重叠检测 + 每拍静帧蒙太奇
 python -m mystic qc recipes/mozong.json
+python -m mystic qc recipes/                 # 批量 lint 所有配方（体检用，跳过蒙太奇）
 
 # 3. 渲染成片（--bgm 卡点律动 / --voice 旁白）
 python -m mystic render recipes/mozong.json -o output/mozong.mp4 --bgm audio/bgm.m4a --portrait
