@@ -1604,18 +1604,19 @@ def _p_tree(layers, beat, p):
     ly = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(ly)
     trunk_y = bot - 6
-    # 三代渠宽标尺：刻度线量在根系上，标签统一放右列（避根丛）
+    # 分支等级标尺：默认三代渠宽；叙事配方可覆盖标签与宽度（如地脉主/支/末）。
     root_top = top + (bot - top) * 0.52
     lab_x = cx + (bot - top) * 0.72
-    for i, (gen, width) in enumerate((("祖 10", 40), ("父 5", 20), ("孙 2.5", 10))):
+    scale_rows = L("tree_scale", [("祖 10", 40), ("父 5", 20), ("孙 2.5", 10)])
+    for i, (gen, width) in enumerate(scale_rows):
         y = root_top + 8 + i * 24
         d.line([(int(cx * SS), int(y * SS)), (int((cx + width) * SS), int(y * SS))],
                fill=(255, 130, 130, 200), width=SS)
         d.line([(int((cx + width) * SS), int(y * SS)), (int(lab_x * SS), int(y * SS))],
                fill=(255, 130, 130, 100), width=SS)
         d.text((int((lab_x + 3) * SS), int(y * SS)), gen, font=_kai(9), fill=INK + (225,), anchor="lm")
-    d.text((int(cx * SS), int((top - 14) * SS)), "明渠：天给", font=_kai(9), fill=GOLD_L + (225,), anchor="mm")
-    d.text((int(cx * SS), int((bot + 12) * SS)), "暗渠：血脉", font=_kai(9), fill=(255, 130, 130, 225), anchor="mm")
+    d.text((int(cx * SS), int((top - 14) * SS)), L("tree_top_label", "明渠：天给"), font=_kai(9), fill=GOLD_L + (225,), anchor="mm")
+    d.text((int(cx * SS), int((bot + 12) * SS)), L("tree_bot_label", "暗渠：血脉"), font=_kai(9), fill=(255, 130, 130, 225), anchor="mm")
     layers.append(ly)
     # 气运沿树干下流（金→红渐变粒子，只走主干中线±窄带）
     rnd = random.Random(beat.seed)

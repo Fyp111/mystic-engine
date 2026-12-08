@@ -896,6 +896,14 @@
       "use": "河图点阵（生数成数圈点）",
       "file": "assets/daoist/hetu/hetu_alpha.png",
       "coverage": "15.3%"
+    },
+    {
+      "slug": "lingmai",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "地脉网络：主脉、支脉与末梢（灵脉枯竭篇 tree 拍）",
+      "file": "assets/daoist/lingmai/lingmai_alpha.png",
+      "coverage": "12.7%"
     }
   ]
 }
