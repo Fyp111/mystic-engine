@@ -65,6 +65,7 @@ class Recipe:
     hud_label: str = ""       # 左侧能量条文字标签（默认无：标签与主体脱节显乱，用户反馈 2026-12-06）
     side_text: str = ""      # 右侧竖排题款（如「道经·第一章」）：全片统一，引擎自动注入正文拍
     chapter: int = 0         # 经典章号（道德经第 N 章）：QC 引文溯源校验用，无则跳过
+    subtitle_mode: str = "pair"  # pair=原文+释义逐字对校；narrative=自由叙事字幕（仍可用 chapter 做风格校验）
 
     def validate(self):
         if not self.beats:
@@ -97,6 +98,7 @@ def from_json(data):
         hud_label=str(data.get("hud_label", "")),
         side_text=str(data.get("side_text", "")),
         chapter=int(data.get("chapter", 0)),
+        subtitle_mode=str(data.get("subtitle_mode", "pair")),
     )
     r.validate()
     return r

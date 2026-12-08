@@ -872,14 +872,15 @@ def _ui_energy_bar(layers, value, label=""):
     layers.append(layer)
 
 
-def _ui_keyword(layers, text, color=GOLD, x=None, y=None, size=22, pulse=0.0, scale=1.0, alpha=1.0):
+def _ui_keyword(layers, text, color=GOLD, x=None, y=None, size=22, pulse=0.0, scale=1.0, alpha=1.0,
+                max_w=None):
     if not text:
         return
     text = _brush_sane(text)
     # 防溢出：毛笔字实际字宽用 getlength 实测（比字数估算准），超宽自动缩字号
     size = int(size)
     font = _brush(size)
-    max_w = MW * 0.88
+    max_w = max_w if max_w is not None else MW * 0.88
     real_w = font.getlength(text) / SS          # 逻辑像素宽
     if real_w > max_w:
         size = max(12, int(size * max_w / real_w))
@@ -1551,6 +1552,7 @@ def _p_keyword(layers, beat, p):
 
 
     # ---- 大字本体 ----
+    side = L("side_text", "")
     if variant == "column":
         # 竖排书法：右起单列，逐字浮现（自上而下，节奏感与正文横排区分）
         chs = list(_brush_sane(text))
@@ -1567,12 +1569,15 @@ def _p_keyword(layers, beat, p):
     else:
         # 横排金句：弹性入场（wobble 过冲）+ 淡入
         pop = _motion.get("wobble")(min(1.0, p * 1.35))
-        _ui_keyword(layers, text, col(beat.color, GOLD), x=cx, y=cy, size=size, pulse=p,
-                    scale=0.82 + 0.18 * pop, alpha=min(1.0, p * 2.6))
+        # 有右侧竖排题款时，横排金句须预留右槽，否则长句会压到题款/金框边缘
+        reserve = bool(side)
+        kw_cx = cx - MW * 0.06 if reserve else cx
+        kw_max_w = MW * 0.72 if reserve else None
+        _ui_keyword(layers, text, col(beat.color, GOLD), x=kw_cx, y=cy, size=size, pulse=p,
+                    scale=0.82 + 0.18 * pop, alpha=min(1.0, p * 2.6), max_w=kw_max_w)
         col_bot = cy + size * 1.1
 
     # ---- 朱红印章（题款落章位：竖排原文末端；无侧文时落在大字右下）----
-    side = L("side_text", "")
     seal_e = max(0.0, e * 1.5 - 0.5)
     if side:
         _ui_seal(layers, seal_e, L("side_x", MW - 30), L("side_y0", 84) + len(side) * 15 + 13,

@@ -187,7 +187,35 @@ def cmd_render(args):
 
 
 def cmd_qc(args):
-    report = qcmod.run_qc(args.recipe, portrait=not args.landscape,
+    """单配方或整目录质检。目录模式批量 lint 所有 *.json（跳过 *_qc 产物），
+    只渲染代表性静帧，避免每日体检一次生成几十张蒙太奇。"""
+    path = args.recipe
+    if os.path.isdir(path):
+        recipes = sorted(
+            os.path.join(path, f) for f in os.listdir(path)
+            if f.endswith(".json") and not f.endswith(".spec.json")
+        )
+        if not recipes:
+            print(f"  目录内无配方 JSON: {path}")
+            sys.exit(1)
+        print(f"  批量 QC: {len(recipes)} 份配方 | {path}")
+        failures = []
+        for r in recipes:
+            report = qcmod.run_qc(r, portrait=not args.landscape,
+                                  skip_montage=True)
+            tag = "OK" if report["passed"] else "FAIL"
+            print(f"  [{tag}] {os.path.basename(r)} | {report['beats']} beats "
+                  f"| {len(report['errors'])} errors / {len(report['warnings'])} warnings")
+            for e in report["errors"]:
+                print(f"      [ERROR] {e}")
+            if not report["passed"]:
+                failures.append(os.path.basename(r))
+        print(f"  批量结论: {len(recipes) - len(failures)}/{len(recipes)} 通过")
+        if failures:
+            print(f"  未通过: {', '.join(failures)}")
+            sys.exit(1)
+        return
+    report = qcmod.run_qc(path, portrait=not args.landscape,
                           montage_path=args.montage, report_path=args.report)
     print(f"  QC: {report['recipe']} | {report['beats']} beats | {report['duration']}s")
     for e in report["errors"]:

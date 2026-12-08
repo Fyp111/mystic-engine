@@ -113,5 +113,6 @@
     }
   ],
   "hud_label": "道",
-  "chapter": 8
+  "chapter": 8,
+  "subtitle_mode": "narrative"
 }

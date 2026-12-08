@@ -120,7 +120,9 @@ def lint_style(spec):
 
     # R2 字幕配对（每帧=一句原文+一句解释）：仅约束原文配对体（声明 chapter 的配方）；
     # 自由叙事配方（如魔宗故事篇）字幕是三行叙事文案，降级为提示，不阻断
-    strict = STYLE.get("qc", {}).get("subtitle_pairing", "error") == "error" and bool(getattr(spec, "chapter", 0))
+    strict = (STYLE.get("qc", {}).get("subtitle_pairing", "error") == "error"
+              and bool(getattr(spec, "chapter", 0))
+              and getattr(spec, "subtitle_mode", "pair") != "narrative")
     ch = None
     if getattr(spec, "chapter", 0):
         kj = os.path.join(_ROOT, "data", "daoist", "daodejing.json")
@@ -259,13 +261,15 @@ def montage(spec, renderer, path, per_beat=3, tile_w=270, tile_h=480, cols=6):
     return path
 
 
-def run_qc(recipe_path, portrait=True, montage_path=None, report_path=None):
-    """完整 QC。返回 dict 报告；errors 非空时 exit code 应为 1。"""
+def run_qc(recipe_path, portrait=True, montage_path=None, report_path=None,
+           skip_montage=False):
+    """完整 QC。返回 dict 报告；errors 非空时 exit code 应为 1。
+    skip_montage=True 时只跑静态 lint，适合批量筛查/每日体检。"""
     with open(recipe_path, encoding="utf-8") as f:
         spec = from_json(json.load(f))
     errors, warnings = lint_recipe(spec, portrait=portrait)
     montage_file = None
-    if not errors:
+    if not errors and not skip_montage:
         engine.set_canvas("portrait" if portrait else "landscape")
         renderer = MysticRenderer(spec)
         montage_file = montage(spec, renderer, montage_path or
