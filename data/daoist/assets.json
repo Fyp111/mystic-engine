@@ -634,6 +634,22 @@
       "coverage": "9.6%"
     },
     {
+      "slug": "lingmai",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "地脉网络：主脉、支脉与末梢（灵脉枯竭篇 tree 拍）",
+      "file": "assets/daoist/lingmai/lingmai_alpha.png",
+      "coverage": "12.7%"
+    },
+    {
+      "slug": "cave_contract",
+      "category": "自绘线稿",
+      "source": "项目自有(CC0)",
+      "use": "洞府法契：门庭、契印与四处产权支路（洞府产权篇 tree 拍）",
+      "file": "assets/daoist/cave_contract/cave_contract_alpha.png",
+      "coverage": "15.8%"
+    },
+    {
       "slug": "astrolabe",
       "category": "图标",
       "source": "game-icons(CC BY 3.0, caro-asercion)",
@@ -896,14 +912,6 @@
       "use": "河图点阵（生数成数圈点）",
       "file": "assets/daoist/hetu/hetu_alpha.png",
       "coverage": "15.3%"
-    },
-    {
-      "slug": "lingmai",
-      "category": "自绘线稿",
-      "source": "项目自有(CC0)",
-      "use": "地脉网络：主脉、支脉与末梢（灵脉枯竭篇 tree 拍）",
-      "file": "assets/daoist/lingmai/lingmai_alpha.png",
-      "coverage": "12.7%"
     }
   ]
 }

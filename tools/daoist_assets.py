@@ -109,6 +109,7 @@ ASSETS = {
     "tripod": ("tripod.svg", "自绘线稿", "项目自有(CC0)", "三足鼎（守中/鼎炉）"),
     "water_lines": ("water_lines.svg", "自绘线稿", "项目自有(CC0)", "水波三叠（水喻横幅装饰）"),
     "lingmai": ("lingmai.svg", "自绘线稿", "项目自有(CC0)", "地脉网络：主脉、支脉与末梢（灵脉枯竭篇 tree 拍）"),
+    "cave_contract": ("cave_contract.svg", "自绘线稿", "项目自有(CC0)", "洞府法契：门庭、契印与四处产权支路（洞府产权篇 tree 拍）"),
     # ==== 2026-12-06 罗盘/八卦扩充批 ====
     # -- game-icons 图标（luma）--
     "astrolabe": ("gi_astrolabe.svg", "图标", "game-icons(CC BY 3.0, caro-asercion)", "星盘（天运/浑天仪伴生）"),

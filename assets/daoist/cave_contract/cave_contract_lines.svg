@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M84 202c0-82 77-122 172-122s172 40 172 122v160c0 42-35 76-77 76H161c-42 0-77-34-77-76V202Z"/>
+  <path d="M118 202c0-61 60-91 138-91s138 30 138 91v145c0 26-21 47-47 47H165c-26 0-47-21-47-47V202Z"/>
+  <path d="M192 394V276c0-35 29-64 64-64s64 29 64 64v118"/>
+  <path d="M208 394V282c0-27 21-48 48-48s48 21 48 48v112"/>
+  <path d="M256 125v86M213 168h86"/>
+  <rect x="218" y="141" width="76" height="54" rx="7"/>
+  <path d="m236 168 14 12 28-27"/>
+  <path d="M84 260H40v-63h58M428 260h44v-63h-58"/>
+  <path d="M40 197v-34h58M472 197v-34h-58"/>
+  <circle cx="40" cy="151" r="9"/><circle cx="472" cy="151" r="9"/>
+  <path d="M84 322H39v70h66M428 322h45v70h-66"/>
+  <circle cx="39" cy="357" r="9"/><circle cx="473" cy="357" r="9"/>
+  <path d="M154 438v39h-51M358 438v39h51"/>
+  <circle cx="103" cy="477" r="9"/><circle cx="409" cy="477" r="9"/>
+  <path d="M154 92h-36M358 92h36M154 70h-22M358 70h22"/>
+  <path d="M198 454h116M214 470h84"/>
+</svg>
