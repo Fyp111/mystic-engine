@@ -13,3 +13,6 @@ audio/*.m4a
 references/
 .workbuddy/
 *.m4a
+
+# QC 蒙太奇产物（可再生成，避免仓库膨胀）
+recipes/*_qc.png

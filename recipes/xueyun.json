@@ -95,9 +95,7 @@
       "caption": "设定里：魔子陨落，运池被撕开——\n可他身上的气运没有散，\n它顺着血，流回了祖辈身上。",
       "layout": {
         "heart_cy": 148,
-        "heart_scale": 1.0,
-        "heart_kw_y": 52,
-        "heart_kw_size": 22
+        "heart_scale": 1.0
       }
     },
     {
@@ -109,10 +107,8 @@
       "text": "血脉暗渠",
       "caption": "气运走两条路：\n明渠在天上，是落下来的雨；\n暗渠在地下，藏在血脉里。",
       "layout": {
-        "tree_top": 92,
-        "tree_bot": 218,
-        "tree_kw_y": 50,
-        "tree_kw_size": 21
+        "tree_top": 102,
+        "tree_bot": 218
       }
     },
     {
@@ -124,10 +120,8 @@
       "text": "代代折半",
       "caption": "渠宽不是永久的：每传一代，折损一半。\n祖辈渠宽 10，父辈剩 5，\n到孙辈只剩 2.5——\n富不过三代，是流量问题。",
       "layout": {
-        "tree_top": 92,
-        "tree_bot": 218,
-        "tree_kw_y": 50,
-        "tree_kw_size": 21
+        "tree_top": 102,
+        "tree_bot": 218
       }
     },
     {
@@ -196,8 +190,7 @@
         "funnel_fall_y": 124,
         "funnel_fw": 46,
         "gather_person_cy": 192,
-        "gather_person_scale": 1.0,
-        "gather_kw_y": 28
+        "gather_person_scale": 1.0
       }
     },
     {

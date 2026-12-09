@@ -30,8 +30,6 @@
     "person_decor": false,
     "gather_person_cy": 205,
     "gather_person_scale": 2.15,
-    "gather_kw_y": 68,
-    "gather_kw_size": 22,
     "gather_funnel_y": 24,
     "funnel_fw": 62,
     "asset_slim": 7,
@@ -63,7 +61,6 @@
    "layout": {
     "flow_style": "rings",
     "flow_rings_cy": 205,
-    "flow_kw_y": 68,
     "flow_fork_src": 205,
     "flow_fork_drop": 70
    },
@@ -99,7 +96,6 @@
     "cont_top": 200,
     "cont_bot": 268,
     "side_text": "无名天地之始",
-    "cont_kw_y": 68,
     "cont_rain_y0": 66,
     "cont_rain_h": 130,
     "cont_rain_spread": 100
@@ -116,8 +112,6 @@
     "person_decor": false,
     "gather_person_cy": 205,
     "gather_person_scale": 2.15,
-    "gather_kw_y": 68,
-    "gather_kw_size": 22,
     "gather_funnel_y": 24,
     "funnel_fw": 62,
     "side_text": "有名万物之母",
@@ -139,8 +133,6 @@
     "armillary_style": "armillary",
     "armillary_cy": 205,
     "armillary_r": 95,
-    "armillary_kw_y": 68,
-    "armillary_kw_size": 21,
     "side_text": "故常无欲以观其妙"
    }
   },
@@ -158,7 +150,6 @@
     "cont_top": 200,
     "cont_bot": 268,
     "side_text": "常有欲以观其徼",
-    "cont_kw_y": 68,
     "cont_rain_y0": 66,
     "cont_rain_h": 130,
     "cont_rain_spread": 100
@@ -174,7 +165,6 @@
     "flow_style": "fork",
     "flow_fork_src": 205,
     "flow_fork_drop": 70,
-    "flow_kw_y": 68,
     "flow_rings_cy": 205,
     "side_text": "此两者同出而异名"
    },
@@ -207,8 +197,6 @@
     "armillary_style": "luopan",
     "armillary_cy": 205,
     "armillary_r": 95,
-    "armillary_kw_y": 68,
-    "armillary_kw_size": 22,
     "side_text": "玄之又玄，众妙之门"
    }
   },

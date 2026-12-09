@@ -94,10 +94,8 @@
       "text": "气运是什么",
       "caption": "为什么有人躺着就有机缘送上门？\n设定里，气运不是玄学——\n有容量、有水位、有流速。\n三分钟，讲透气运的底层逻辑。",
       "layout": {
-        "gather_kw_y": 28,
         "armillary_cy": 196,
-        "armillary_r": 58,
-        "armillary_kw_y": 30
+        "armillary_r": 58
       }
     },
     {
@@ -181,10 +179,8 @@
       "text": "运成",
       "caption": "养到极处，天上重新下雨：\n不用抢、不用借，\n气运自己往你身上落。",
       "layout": {
-        "gather_kw_y": 28,
         "armillary_cy": 196,
-        "armillary_r": 58,
-        "armillary_kw_y": 30
+        "armillary_r": 58
       }
     },
     {

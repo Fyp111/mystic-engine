@@ -102,9 +102,7 @@
       "caption": "上期说到：设定里人死后，\n气运顺着血脉流回祖辈。\n那魔宗为什么还要拼命招人？",
       "layout": {
         "heart_cy": 148,
-        "heart_scale": 1.0,
-        "heart_kw_y": 52,
-        "heart_kw_size": 22
+        "heart_scale": 1.0
       },
       "note": "开场钩子：承接血运篇结论，抛出反常识问题"
     },
@@ -172,7 +170,6 @@
       "layout": {
         "overflow_cy": 268,
         "overflow_scale": 1.75,
-        "overflow_kw_y": 148,
         "overflow_label": "抽走 3% / 周天"
       },
       "note": "量化抽水速率"
@@ -186,10 +183,8 @@
       "text": "渠宽分级",
       "caption": "渠宽就是等级：亲传 10，\n内门 5，外门 2.5。\n渠越宽，抽得越快。",
       "layout": {
-        "tree_top": 92,
-        "tree_bot": 218,
-        "tree_kw_y": 50,
-        "tree_kw_size": 21
+        "tree_top": 102,
+        "tree_bot": 218
       },
       "note": "用血运篇的三代渠宽标尺换语义：宗门层级"
     },
@@ -203,9 +198,7 @@
       "caption": "所以魔宗弟子多短命。\n不是死于仇杀——\n是池被抽干后的气运反噬。",
       "layout": {
         "heart_cy": 148,
-        "heart_scale": 1.0,
-        "heart_kw_y": 52,
-        "heart_kw_size": 22
+        "heart_scale": 1.0
       },
       "note": "情感高点：损耗的代价"
     },

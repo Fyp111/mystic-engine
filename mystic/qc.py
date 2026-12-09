@@ -118,11 +118,13 @@ def lint_style(spec):
         if not os.path.exists(p):
             errors.append(f"[字体] 风格档字体缺失: {STYLE['fonts'][key]}（回退字体不可接受）")
 
-    # R2 字幕配对（每帧=一句原文+一句解释）：仅约束原文配对体（声明 chapter 的配方）；
-    # 自由叙事配方（如魔宗故事篇）字幕是三行叙事文案，降级为提示，不阻断
-    strict = (STYLE.get("qc", {}).get("subtitle_pairing", "error") == "error"
-              and bool(getattr(spec, "chapter", 0))
-              and getattr(spec, "subtitle_mode", "pair") != "narrative")
+    # R2 字幕配对（每帧=一句原文+一句解释）：只约束「原文配对体」。
+    # 判据：配方声明了 chapter 且 subtitle_mode≠narrative。
+    # 自由叙事配方（chapter=None 或显式 narrative）字幕本来就是叙事文案，
+    # 逐拍报「非§原文配对」是噪音——直接跳过，只在配对体里按配置升 error/warn。
+    pairing_on = (bool(getattr(spec, "chapter", 0))
+                  and getattr(spec, "subtitle_mode", "pair") != "narrative")
+    hard = STYLE.get("qc", {}).get("subtitle_pairing", "error") == "error"
     ch = None
     if getattr(spec, "chapter", 0):
         kj = os.path.join(_ROOT, "data", "daoist", "daodejing.json")
@@ -130,12 +132,14 @@ def lint_style(spec):
             db = json.load(open(kj, encoding="utf-8"))
             ch = next((c for c in db["chapters"] if c.get("no") == spec.chapter), None)
     for i, b in enumerate(beats):
+        if not pairing_on:
+            break
         if b.kind in ("cover", "finale") or not b.caption:
             continue
         lines = b.caption.split("\n")
         if not lines[0].startswith("\u00a7") or len(lines) < 2 or not lines[1].strip():
             msg = f"beat{i}({b.kind}) 字幕非「§原文+释义」配对: {b.caption[:30]!r}"
-            (errors if strict else warnings).append(msg)
+            (errors if hard else warnings).append(msg)
             continue
         if ch:  # R3 引文溯源：原文/释义必须逐字出自数据（防策划夹带私货；释义可多行）
             orig_n, gloss_n = _norm_quote(lines[0][1:]), _norm_quote("\n".join(lines[1:]))
@@ -170,6 +174,16 @@ def lint_style(spec):
     # R6 题款统一（反馈：整个项目缺统一性）：正文拍应配全片统一题款
     if len(body) > 2 and not getattr(spec, "side_text", ""):
         warnings.append("配方无顶层 side_text——正文拍缺全片统一竖排题款（如「道经·第一章」）")
+
+    # R8 废弃布局键：统一关键词版式上线后引擎只读 kw_x/kw_y/kw_size，
+    # 旧配方的 tree_kw_y / gather_kw_size 之类已无人读取——写了不生效，最容易骗人
+    # （策划以为调过位置，实际关键词仍在默认槽）。抓到就提示改用统一键。
+    dead = re.compile(r"^(?!big_)[a-z]+_(?:kw_x|kw_y|kw_size)$")
+    for i, b in enumerate(beats):
+        for k in (b.layout or {}):
+            if dead.match(k):
+                warnings.append(f"beat{i}({b.kind}) 布局键 {k} 已废弃且不生效"
+                                f"（统一版式只读 kw_x/kw_y/kw_size）")
 
     return errors, warnings
 

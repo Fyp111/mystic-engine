@@ -3,7 +3,8 @@
 ## 三段式版式（竖屏 270×480 逻辑坐标）
 
 ```
-y 0-40    顶部：栏目名 + 页码 + 关键词（kw_y 50 上下）
+y 0-40    顶部：栏目名 + 页码
+y 48-80   关键词（kw_y 默认 68；低于 60 会压到金框顶线，别往下调）
 y 60-260  中部：主视觉（人形/池/树/心脏）
 y 380-460 底部：字幕（1-3 行，超出会自动向上排）
 ```
@@ -37,13 +38,21 @@ y 380-460 底部：字幕（1-3 行，超出会自动向上排）
 
 ## 常用 layout 参数
 
-- 通用：`kw_x`/`kw_y`/`kw_size`（关键词位置）
-- heart：`heart_cy` `heart_scale` `heart_kw_y` `heart_kw_size`
+- 通用：`kw_x`/`kw_y`/`kw_size`（关键词位置，**所有原语共用这一套键**）
+- heart：`heart_cy` `heart_scale`
 - container：`cont_top` `cont_bot` `cont_cw` `cont_rain_spread`
-- tree：`tree_top` `tree_bot` `tree_kw_y`；标尺标签硬编码「祖10/父5/孙2.5」语义可用
+- tree：`tree_top` `tree_bot`；标尺标签硬编码「祖10/父5/孙2.5」语义可用
+  （顶标「明渠：天给」画在 tree_top−14，而关键词底约 79 → `tree_top` 建议 ≥102，否则顶标被关键词压住）
 - overflow：`overflow_cy` `overflow_scale` `overflow_label`（引线标注文字，默认"池子浅"）
 - meridian：`merid_cy` `merid_scale` `merid_label`（默认"运池"）
 - gather：`gather_funnel_y` `gather_person_cy` `gather_person_scale`
+
+> ⚠️ 旧键 `tree_kw_y` / `heart_kw_y` / `gather_kw_size` 这类「原语前缀 + kw_*」已废弃：
+> 统一版式上线后引擎只读 `kw_x/kw_y/kw_size`，写了不生效（关键词仍落默认槽）。
+> QC 规则 R8 会告警，见到就删掉改用统一键。
+>
+> 竖屏下 `kw_y` 建议 ≥62：金框顶线在 56，关键词上沿 = kw_y − 字号/2，
+> 设 50/52 会横穿边框（2026-12-09 体检实测）。
 
 ## 卡点（BGM）
 
